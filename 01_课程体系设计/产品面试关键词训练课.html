@@ -1,0 +1,1047 @@
+<!doctype html>\n<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品面试关键词：建筑设计类比版</title>
+  <style>
+    :root {
+      --ink: #17212f;
+      --muted: #647084;
+      --paper: #fbf6ea;
+      --card: #fffdf7;
+      --line: #253246;
+      --blue: #2f6fd6;
+      --cyan: #2d9c9c;
+      --yellow: #f7c948;
+      --orange: #ed8a31;
+      --green: #3f8f5b;
+      --red: #d85b4a;
+      --shadow: 8px 8px 0 rgba(37, 50, 70, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; background: #ede2d1; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background:
+        linear-gradient(rgba(37,50,70,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,50,70,0.035) 1px, transparent 1px),
+        radial-gradient(circle at 18% 8%, rgba(47,111,214,0.12), transparent 26rem),
+        radial-gradient(circle at 88% 4%, rgba(237,138,49,0.16), transparent 24rem),
+        var(--paper);
+      background-size: 28px 28px, 28px 28px, auto, auto, auto;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid rgba(37,50,70,0.16);
+      border-radius: 16px;
+      background: rgba(255,253,247,0.9);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(37,50,70,0.14);
+    }
+
+    button {
+      min-height: 34px;
+      border: 0;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toggle {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid rgba(37,50,70,0.18);
+      color: var(--ink);
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #cbd3df;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.72);
+    }
+
+    body.editing .dot { background: var(--green); }
+
+    .save { background: #fff; color: var(--ink); border: 1px solid rgba(37,50,70,0.18); }
+    .export { background: var(--line); color: #fff; }
+
+    .wrap {
+      width: min(1180px, calc(100vw - 42px));
+      margin: 0 auto;
+      padding: 86px 0 70px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      gap: 36px;
+      align-items: center;
+      min-height: 78vh;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid rgba(37,50,70,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      margin-top: 18px;
+      max-width: 920px;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-top: 24px;
+      max-width: 780px;
+      color: #334155;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.65;
+      font-weight: 700;
+    }
+
+    .memory-line {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-left: 8px solid var(--orange);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.86);
+      box-shadow: 0 12px 28px rgba(37,50,70,0.08);
+      font-size: 19px;
+      line-height: 1.65;
+      font-weight: 850;
+    }
+
+    .blueprint {
+      position: relative;
+      min-height: 460px;
+      border: 3px solid var(--line);
+      border-radius: 26px;
+      background:
+        linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        #2f6fd6;
+      background-size: 24px 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .blueprint::before {
+      content: "";
+      position: absolute;
+      inset: 48px 42px;
+      border: 4px solid rgba(255,255,255,0.88);
+      border-radius: 4px;
+    }
+
+    .room {
+      position: absolute;
+      border: 3px solid rgba(255,255,255,0.9);
+      border-radius: 4px;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      text-align: center;
+      padding: 8px;
+      line-height: 1.35;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .r1 { left: 68px; top: 76px; width: 160px; height: 110px; }
+    .r2 { right: 70px; top: 76px; width: 150px; height: 180px; }
+    .r3 { left: 68px; bottom: 72px; width: 210px; height: 145px; }
+    .r4 { right: 70px; bottom: 72px; width: 150px; height: 105px; }
+
+    .pin {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%) rotate(-4deg);
+      padding: 12px 14px;
+      border: 3px solid var(--line);
+      border-radius: 16px;
+      background: #fff1b8;
+      box-shadow: 7px 7px 0 rgba(0,0,0,0.14);
+      font-weight: 950;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .section-head {
+      margin-top: 40px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .term-card {
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 20px;
+      min-height: 330px;
+      padding: 20px;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .visual {
+      min-height: 250px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: #f2eadb;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .content {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .term-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .term-title h3 {
+      font-size: 28px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .term-title span {
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .block {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(245,238,224,0.74);
+    }
+
+    .block strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #26364a;
+      font-size: 14px;
+    }
+
+    .block p {
+      color: #3d4a5f;
+      font-size: 15px;
+      line-height: 1.58;
+      font-weight: 680;
+    }
+
+    .say {
+      background: #e8f3ff;
+      border: 1px solid rgba(47,111,214,0.16);
+    }
+
+    .avoid {
+      background: #fff0e8;
+      border: 1px solid rgba(216,91,74,0.16);
+    }
+
+    .mini-doc,
+    .mini-phone,
+    .mini-flow,
+    .mini-check,
+    .mini-samples,
+    .mini-rules,
+    .mini-data,
+    .mini-edge,
+    .mini-dots,
+    .mini-error,
+    .mini-risk,
+    .mini-dify {
+      width: 132px;
+      height: 190px;
+      position: relative;
+    }
+
+    .mini-doc {
+      border: 3px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 6px 6px 0 rgba(37,50,70,0.12);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .mini-doc div {
+      height: 10px;
+      border-radius: 99px;
+      background: #d5dce6;
+    }
+    .mini-doc div:nth-child(1) { width: 78%; background: var(--yellow); }
+    .mini-doc div:nth-child(2) { width: 96%; }
+    .mini-doc div:nth-child(3) { width: 70%; }
+    .mini-doc div:nth-child(4) { width: 88%; }
+    .mini-doc div:nth-child(5) { width: 52%; }
+
+    .mini-phone {
+      border: 4px solid var(--line);
+      border-radius: 24px;
+      background: #fff;
+      padding: 20px 12px;
+    }
+    .mini-phone::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      width: 42px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+    .screen-line {
+      height: 14px;
+      border-radius: 8px;
+      background: #dce8ff;
+      margin: 12px 0;
+    }
+    .screen-btn {
+      height: 30px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #fff1b8;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .mini-flow {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+    }
+    .flow-node {
+      min-height: 34px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .flow-arrow { text-align: center; font-weight: 950; color: var(--blue); }
+
+    .mini-dify {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      align-content: center;
+    }
+    .dify-box {
+      min-height: 58px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .mini-check {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      align-items: center;
+      gap: 10px;
+      min-height: 34px;
+    }
+    .check-row span:first-child {
+      width: 30px;
+      height: 30px;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #dff3e6;
+      font-weight: 950;
+    }
+    .check-line {
+      height: 10px;
+      border-radius: 99px;
+      background: #cbd5e1;
+    }
+
+    .mini-samples {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .sample {
+      width: 48px;
+      height: 42px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 950;
+    }
+    .sample:nth-child(2n) { background: #dce8ff; }
+    .sample:nth-child(3n) { background: #ffe1c4; }
+
+    .mini-rules {
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+    .rule-row {
+      min-height: 36px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .rule-row span:last-child {
+      color: var(--green);
+    }
+
+    .mini-data {
+      display: grid;
+      align-content: end;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      height: 170px;
+      padding-top: 20px;
+    }
+    .bar {
+      border: 2px solid var(--line);
+      border-radius: 10px 10px 4px 4px;
+      background: #dce8ff;
+    }
+    .bar:nth-child(1) { height: 42px; }
+    .bar:nth-child(2) { height: 82px; background: #fff1b8; }
+    .bar:nth-child(3) { height: 62px; }
+    .bar:nth-child(4) { height: 116px; background: #dff3e6; }
+    .bar:nth-child(5) { height: 54px; background: #ffe1c4; }
+
+    .mini-edge {
+      display: grid;
+      place-items: center;
+    }
+    .edge-line {
+      width: 122px;
+      height: 12px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #dce8ff 0 46%, #253246 46% 54%, #ffe1c4 54% 100%);
+      position: relative;
+    }
+    .edge-line::after {
+      content: "样本";
+      position: absolute;
+      left: 50%;
+      top: -48px;
+      transform: translateX(-50%);
+      width: 66px;
+      height: 42px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      box-shadow: 4px 4px 0 rgba(37,50,70,0.12);
+    }
+
+    .mini-dots {
+      display: grid;
+      place-items: center;
+    }
+    .dots-phone {
+      width: 118px;
+      height: 170px;
+      border: 3px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      position: relative;
+    }
+    .tap {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--blue);
+      border-radius: 50%;
+      background: rgba(47,111,214,0.12);
+    }
+    .tap.t1 { left: 18px; top: 34px; }
+    .tap.t2 { right: 18px; top: 76px; }
+    .tap.t3 { left: 42px; bottom: 28px; }
+
+    .mini-error {
+      display: grid;
+      place-items: center;
+    }
+    .error-box {
+      width: 124px;
+      min-height: 118px;
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 950;
+      line-height: 1.35;
+      color: var(--red);
+    }
+    .error-box::before {
+      content: "!";
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: -8px;
+    }
+
+    .mini-ai-grade,
+    .mini-ai-sales,
+    .mini-platform,
+    .mini-cases,
+    .mini-persona,
+    .mini-vemus,
+    .mini-risk {
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+
+    .grade-row,
+    .sales-row,
+    .platform-row,
+    .persona-row,
+    .vemus-row {
+      min-height: 38px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 950;
+      gap: 8px;
+    }
+
+    .grade-row:nth-child(1),
+    .sales-row:nth-child(2),
+    .platform-row:nth-child(1),
+    .persona-row:nth-child(1),
+    .vemus-row:nth-child(2) { background: #dce8ff; }
+
+    .grade-row:nth-child(2),
+    .sales-row:nth-child(3),
+    .platform-row:nth-child(2),
+    .persona-row:nth-child(2),
+    .vemus-row:nth-child(1) { background: #fff1b8; }
+
+    .grade-row:nth-child(3),
+    .platform-row:nth-child(3),
+    .persona-row:nth-child(3) { background: #dff3e6; }
+
+    .mini-cases {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .case-chip {
+      width: 74px;
+      height: 48px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 950;
+    }
+
+    .case-chip:nth-child(1) { background: #dff3e6; }
+    .case-chip:nth-child(2) { background: #ffe1c4; }
+    .case-chip:nth-child(3) { background: #dce8ff; }
+    .risk-item {
+      min-height: 40px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 950;
+    }
+    .risk-item:nth-child(2) { background: #fff1b8; }
+    .risk-item:nth-child(3) { background: #ffe1c4; }
+
+    [contenteditable="true"] {
+      outline: 2px dashed rgba(47,111,214,0.4);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+    }
+    [contenteditable="true"]:focus {
+      background: rgba(47,111,214,0.06);
+      outline-color: var(--blue);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 20;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(23,33,47,0.94);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 850;
+      opacity: 0;
+      transform: translate(-50%, 70px);
+      transition: 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .term-grid { grid-template-columns: 1fr; }
+      .blueprint { min-height: 390px; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+        right: auto;
+        border-radius: 0 0 16px 16px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .wrap {
+        width: min(100vw - 26px, 560px);
+        padding-top: 42px;
+      }
+      h1 { font-size: 36px; }
+      h2 { font-size: 30px; }
+      .lead { font-size: 17px; }
+      .term-card {
+        grid-template-columns: 1fr;
+      }
+      .visual { min-height: 210px; }
+      .blueprint { min-height: 330px; }
+      .room { font-size: 12px; }
+      .r1 { left: 34px; top: 62px; width: 116px; height: 86px; }
+      .r2 { right: 32px; top: 62px; width: 108px; height: 128px; }
+      .r3 { left: 34px; bottom: 54px; width: 150px; height: 108px; }
+      .r4 { right: 32px; bottom: 54px; width: 106px; height: 80px; }
+      .pin { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" data-no-edit="">
+    <button class="toggle" id="editToggle" type="button" aria-pressed="false"><span class="dot"></span><span>编辑模式</span></button>
+    <button class="save" id="saveBtn" type="button">一键保存</button>
+    <button class="export" id="exportBtn" type="button">导出新 HTML</button>
+  </div>
+
+  <main class="wrap" id="content">
+    <section class="hero">
+      <div>
+        <div class="eyebrow" data-editable="">给建筑设计背景学生看的产品词翻译</div>
+        <h1 data-editable="">把产品名词，翻译成你熟悉的建筑设计语言</h1>
+        <p class="lead" data-editable="">这些词不是让你装成技术专家。你只需要做到：听得懂、能用自己的项目讲出来、被追问时不慌。</p>
+        <div class="memory-line" data-editable="">先记住一句话：产品里的很多工作，其实和建筑项目一样，都是把模糊需求变成清楚方案，再验证它能不能落地。</div>
+      </div>
+      <div class="blueprint" aria-label="建筑设计蓝图类比">
+        <div class="room r1" data-editable="">需求<br>像设计任务书</div>
+        <div class="room r2" data-editable="">原型<br>像平面草图</div>
+        <div class="room r3" data-editable="">测试<br>像施工前校对</div>
+        <div class="room r4" data-editable="">风险<br>像现场约束</div>
+        <div class="pin" data-editable="">产品词<br>不用怕</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-editable="">12 个高频词，用建筑类比讲明白</h2>
+        <p data-editable="">每张卡片都按同一个逻辑：先看图理解，再背一句面试话术，最后记住不要说过头。</p>
+      </div>
+
+      <div class="term-grid">
+        <article class="term-card">
+          <div class="visual"><div class="mini-doc"><div></div><div></div><div></div><div></div><div></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">PRD</h3><span data-editable="">像建筑项目的设计任务书 + 施工说明</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">PRD 就是把“为什么做、做什么、规则是什么、怎么验收”写清楚。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">就像设计任务书不能只写“做个好看的房子”，要写功能、尺寸、材料、交付标准。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我在 CRM 需求里主要把字段、筛选、导出和验收口径写清楚，帮助研发和测试对齐。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说“我负责整个系统设计”，说“我负责把这块需求规则讲清楚”。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-phone"><div class="screen-line"></div><div class="screen-line"></div><div class="screen-btn">点击筛选</div><div class="screen-line"></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">交互原型</h3><span data-editable="">像平面草图 / 动线图</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">交互原型就是把页面和操作步骤画出来，让大家知道用户怎么用。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">就像客户看平面图，能知道从门厅到客厅怎么走，每个空间在哪里。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我用原型表达字段展示和筛选方式，不是为了视觉好看，而是让团队提前对齐操作流程。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要把原型说成 UI 视觉设计，它更像低成本沟通工具。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-flow"><div class="flow-node">输入作业</div><div class="flow-arrow">↓</div><div class="flow-node">规则判断</div><div class="flow-arrow">↓</div><div class="flow-node">输出结果</div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">AI 工作流</h3><span data-editable="">像建筑项目的流程图</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">AI 工作流就是把一个 AI 任务拆成一串步骤：输入、判断、输出、复核。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像一个项目从需求沟通、出方案、校图、施工交底到现场复查，每一步都有输入和输出。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我主要看样本经过工作流后输出是否符合预期，发现不稳定样本再整理给团队优化。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己开发模型。你做的是规则验证和产品效果检查。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-dify"><div class="dify-box">提示词</div><div class="dify-box">规则</div><div class="dify-box">模型</div><div class="dify-box">结果</div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">Dify</h3><span data-editable="">像能搭流程的项目看板</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">Dify 是搭 AI 应用和 AI 工作流的平台，可以把提示词、规则、模型和输出串起来。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像把设计流程放进一张项目看板：谁先做、谁后做、每一步产出什么，都能串起来。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我对 Dify 的使用主要在验证层面，关注规则是否符合业务预期、迁移前后结果是否一致。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说“我精通 Dify 开发”，说“我参与规则调整和样本验证”。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-check"><div class="check-row"><span>✓</span><div class="check-line"></div></div><div class="check-row"><span>✓</span><div class="check-line"></div></div><div class="check-row"><span>✓</span><div class="check-line"></div></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">回归测试</h3><span data-editable="">像改完图纸后重新校对</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">改了规则后，用以前出过问题的样本再测一遍，确认没有引入新问题。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像图纸改完后，要重新检查门洞、尺寸、标注有没有因为这次改动出错。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我用 6 条历史命中样本复测，确认规则删除后输出结果符合预期。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说“测试覆盖很全面”，可以说“覆盖了历史出问题的典型样本”。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-samples"><div class="sample">正</div><div class="sample">反</div><div class="sample">合规</div><div class="sample">异常</div><div class="sample">边界</div><div class="sample">历史</div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">测试样本</h3><span data-editable="">像拿不同户型去检验方案</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">测试样本就是拿来验证规则是否正确的一批数据或案例。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">一个改造方案不能只看一种户型，要看小户型、大户型、特殊结构、限制条件下能不能成立。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我在迁移验证里规划 300 条样本，区分正 case、反 case、合规 case 来对比新旧环境输出。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要只强调数量，重点说清楚不同样本分别验证什么。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-rules"><div class="rule-row"><span>空白</span><span>转人工</span></div><div class="rule-row"><span>乱码</span><span>降级</span></div><div class="rule-row"><span>通过</span><span>评级</span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">规则策略</h3><span data-editable="">像设计规范 / 判断标准</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">规则策略就是提前定好：什么情况怎么判断，什么情况不能自动判断。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像消防、采光、尺寸规范，满足条件怎么处理，不满足条件要怎么调整。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我按课程类型拆规则，能自动判断的自动判断，不确定的转人工，避免误判。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己设计了 AI 算法，说自己梳理了业务判断规则。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-data"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">数据验证</h3><span data-editable="">像用实测数据检查方案是否靠谱</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">数据验证就是用真实数据或历史样本，看规则和输出是不是稳定、符合预期。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像方案不能只靠想象，还要看测量尺寸、现场条件、施工反馈是否支持。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我用 Python 批量跑数，对比多轮输出，把不稳定问题整理出来给团队判断优化方向。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己优化模型，说自己用数据发现和定位问题。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-edge"><div class="edge-line"></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">边界样本</h3><span data-editable="">像既像客厅又像开放书房的空间</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">边界样本就是不好判断、容易分错类的样本。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像一个空间既能当客厅延伸，也能当开放书房，分类不清时就容易沟通偏差。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我会把多轮输出不稳定的样本单独整理出来，标注为什么容易混淆，方便后续调整规则。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要讲分类器原理，讲你如何识别和整理不稳定样本就够。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-dots"><div class="dots-phone"><span class="tap t1"></span><span class="tap t2"></span><span class="tap t3"></span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">埋点指标</h3><span data-editable="">像记录人怎么走空间</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">埋点就是记录用户点了哪里、走到哪一步、有没有完成关键动作。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像观察人进门后怎么走、在哪停留、哪里绕路，用来判断动线是否合理。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我会围绕入口点击、生成完成、编辑修改、保存分享这些关键动作设计指标。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己做数据平台，说自己知道要观察哪些关键行为。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-error"><div class="error-box">生成失败<br>内容为空</div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">异常场景</h3><span data-editable="">像现场突发问题</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">异常场景就是事情没有按理想流程发生时，产品要怎么处理。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像现场发现墙体不能拆、尺寸不符、材料延迟，不能装作没发生，要有处理方案。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我在 PRD 里会补充失败、为空、误操作等情况，避免只写用户顺利完成任务的流程。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说异常都能解决，说你会提前识别并写清楚处理方式。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-risk"><div class="risk-item">模型能力</div><div class="risk-item">研发排期</div><div class="risk-item">数据质量</div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">风险依赖</h3><span data-editable="">像施工约束和外部条件</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">风险依赖就是这个需求能不能落地，会受哪些条件影响。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像设计方案再好，也会受结构、预算、审批、材料和施工周期影响。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我会把模型效果、数据质量、存储能力、前后端排期这类不确定因素提前写出来，方便团队评估。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己能解决所有风险，说自己能提前识别和同步风险。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-ai-grade"><div class="grade-row"><span>作业</span><span>AI 初判</span></div><div class="grade-row"><span>不确定</span><span>转人工</span></div><div class="grade-row"><span>结果</span><span>等级</span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">AI 批改</h3><span data-editable="">像先用规范初审图纸，再让老师复核</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">AI 批改就是让系统先判断作业结果，能判断的自动给等级，判断不了的交给人工。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像先按图纸规范做一轮初审：明显缺失、明显错误可以先标出来，复杂问题再交给资深设计师确认。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我主要梳理 AI 批改到人工复核的链路，并按课程类型设计自动评级和转人工规则。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己训练了批改模型，说自己梳理了批改规则和验证口径。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-ai-sales"><div class="sales-row"><span>线索</span><span>解析</span></div><div class="sales-row"><span>意向</span><span>分类</span></div><div class="sales-row"><span>结果</span><span>验证</span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">AI 销售</h3><span data-editable="">像帮销售先整理客户意向</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">AI 销售是用 AI 帮销售处理线索、判断客户意向或辅助后续跟进。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像客户来咨询装修，先判断他是随便问问、明确有预算，还是已经准备开工，再决定怎么跟进。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我参与的是 AI 销售工作流效果验证，用样本对比多轮输出，定位解析波动和分类不稳定问题。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己设计了销售模型，说自己验证了输出效果并整理问题样本。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-platform"><div class="platform-row"><span>旧平台</span><span>Dify</span></div><div class="platform-row"><span>迁移</span><span>对比</span></div><div class="platform-row"><span>新平台</span><span>TOB</span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">Dify-TOB 新平台</h3><span data-editable="">像项目从旧系统迁到新协作平台</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">Dify-TOB 新平台就是面向企业使用的新环境，需要确认旧平台工作流迁过去后结果是否一致。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像设计资料从旧图纸系统迁到新协作平台，不能只看文件搬过去了，还要看标注、版本、权限和输出有没有变化。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我编写新旧环境切换验证方案，明确样本口径和对比逻辑，为后续迁移测试做准备。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己负责平台迁移开发，说自己负责迁移验证方案和测试口径。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-cases"><div class="case-chip">正 case</div><div class="case-chip">反 case</div><div class="case-chip">合规 case</div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">反 case、正 case、合规 case</h3><span data-editable="">像拿不同现场情况检查方案</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">case 就是测试用例。正 case 看正常情况能不能通过，反 case 看错误情况能不能拦住，合规 case 看是否符合规则要求。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像校验图纸时既要看正常户型，也要看不能拆墙、尺寸不符、审批限制这类特殊情况。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我在迁移验证方案里区分正、反、合规 case，是为了从不同角度确认新旧环境输出是否符合预期。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要把 case 讲复杂，记住它就是“拿不同情况来测试规则”。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-persona"><div class="persona-row"><span>谁</span><span>年轻用户</span></div><div class="persona-row"><span>场景</span><span>情绪表达</span></div><div class="persona-row"><span>需求</span><span>轻创作</span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">用户画像</h3><span data-editable="">像先弄清楚业主是谁、怎么住</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">用户画像就是把目标用户的特征、场景、需求和偏好总结出来，帮助判断产品该优先服务谁。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">做住宅设计前要知道业主是一人住、三口之家、老人同住还是养宠物，不同人群方案完全不同。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我在网易云 AI 写歌项目里通过问卷分析用户画像，明确年轻高频音乐用户、情绪表达型用户和轻创作者。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说画像一定精准，它是基于样本分析出来的目标人群假设。</p></div>
+          </div>
+        </article>
+
+        <article class="term-card">
+          <div class="visual"><div class="mini-vemus"><div class="vemus-row"><span>网易云</span><span>AI 写歌</span></div><div class="vemus-row"><span>VEMUS</span><span>未音</span></div><div class="vemus-row"><span>对比</span><span>找差异</span></div></div></div>
+          <div class="content">
+            <div class="term-title"><h3 data-editable="">VEMUS 未音</h3><span data-editable="">像竞品里的参考案例</span></div>
+            <div class="block"><strong data-editable="">一句人话</strong><p data-editable="">VEMUS 未音是 AI 音乐创作相关竞品，用来对比网易云 AI 写歌在流程、功能和定位上的差异。</p></div>
+            <div class="block"><strong data-editable="">建筑类比</strong><p data-editable="">像做住宅方案前看同类优秀案例，不是照抄，而是看它怎么解决入口、流程、表达和交付问题。</p></div>
+            <div class="block say"><strong data-editable="">面试背这句</strong><p data-editable="">我把 VEMUS 未音作为竞品之一，主要看它的产品结构、核心流程和创作体验，用来反推网易云功能优化方向。</p></div>
+            <div class="block avoid"><strong data-editable="">不要说过头</strong><p data-editable="">不要说自己深度研究整个音乐行业，说自己做了功能和流程层面的竞品对比。</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast show" id="toast" data-no-edit="">编辑模式已关闭</div>
+
+  <script>
+    (function () {
+      var content = document.getElementById('content');
+      var editToggle = document.getElementById('editToggle');
+      var saveBtn = document.getElementById('saveBtn');
+      var exportBtn = document.getElementById('exportBtn');
+      var toast = document.getElementById('toast');
+      var storageKey = 'architecture-product-keywords-' + location.pathname;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 1600);
+      }
+
+      function editableNodes() {
+        return content.querySelectorAll('[data-editable]');
+      }
+
+      function setEditing(on) {
+        document.body.classList.toggle('editing', on);
+        editToggle.setAttribute('aria-pressed', String(on));
+        editableNodes().forEach(function (node) {
+          if (on) node.setAttribute('contenteditable', 'true');
+          else node.removeAttribute('contenteditable');
+        });
+        showToast(on ? '编辑模式已开启' : '编辑模式已关闭');
+      }
+
+      function saveContent() {
+        localStorage.setItem(storageKey, content.innerHTML);
+        showToast('已保存到当前浏览器');
+      }
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function stamp() {
+        var d = new Date();
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+      }
+
+      function exportHtml() {
+        setEditing(false);
+        var cloned = document.documentElement.cloneNode(true);
+        cloned.querySelectorAll('[contenteditable]').forEach(function (node) {
+          node.removeAttribute('contenteditable');
+        });
+        cloned.querySelector('body').classList.remove('editing');
+        var html = '<!doctype html>\\n' + cloned.outerHTML;
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '产品面试关键词-建筑设计类比版-' + stamp() + '.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已导出新的 HTML');
+      }
+
+      var saved = localStorage.getItem(storageKey);
+      if (saved) content.innerHTML = saved;
+
+      editToggle.addEventListener('click', function () {
+        setEditing(!document.body.classList.contains('editing'));
+      });
+      saveBtn.addEventListener('click', saveContent);
+      exportBtn.addEventListener('click', exportHtml);
+    })();
+  </script>
+
+
+</body></html>

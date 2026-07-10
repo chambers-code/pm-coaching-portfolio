@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品简历课：三段式讲解</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #667085;
+      --paper: #fffaf1;
+      --paper-2: #f7efe0;
+      --line: #2b3a4a;
+      --blue: #276ef1;
+      --teal: #0e8f7e;
+      --orange: #f08a24;
+      --red: #d84a3a;
+      --green: #3a8f49;
+      --shadow: 0 18px 46px rgba(32, 40, 52, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: #1b2430;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(240, 138, 36, 0.16), transparent 28rem),
+        radial-gradient(circle at 88% 14%, rgba(39, 110, 241, 0.14), transparent 26rem),
+        linear-gradient(180deg, #fffaf1 0%, #f6efe2 48%, #fffaf1 100%);
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid rgba(43, 58, 74, 0.16);
+      border-radius: 16px;
+      background: rgba(255, 250, 241, 0.88);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 30px rgba(32, 40, 52, 0.14);
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(43, 58, 74, 0.18);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #c9d1dc;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.72);
+    }
+
+    body.editing .toggle-dot { background: var(--green); }
+
+    .action {
+      min-height: 34px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--line);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action.secondary {
+      background: #ffffff;
+      color: var(--line);
+      border: 1px solid rgba(43, 58, 74, 0.16);
+    }
+
+    .deck {
+      width: min(1180px, calc(100vw - 44px));
+      margin: 0 auto;
+    }
+
+    .slide {
+      min-height: 100vh;
+      padding: 86px 0 56px;
+      display: grid;
+      align-content: center;
+      gap: 28px;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(43, 58, 74, 0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .slide-kicker::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      max-width: 920px;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 1.04;
+      letter-spacing: 0;
+      color: #18202b;
+    }
+
+    h2 {
+      font-size: clamp(36px, 4.5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 860px;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.65;
+      color: #364152;
+      font-weight: 650;
+    }
+
+    .screen-one {
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(380px, 1.06fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .big-idea {
+      display: grid;
+      gap: 20px;
+    }
+
+    .paper-stack {
+      position: relative;
+      min-height: 540px;
+      display: grid;
+      place-items: center;
+    }
+
+    .resume-paper {
+      position: relative;
+      width: min(430px, 100%);
+      min-height: 520px;
+      padding: 28px;
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transform: rotate(-1.6deg);
+    }
+
+    .resume-paper::before,
+    .resume-paper::after {
+      content: "";
+      position: absolute;
+      inset: 12px -12px -12px 12px;
+      z-index: -1;
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      background: #f5e2be;
+    }
+
+    .resume-paper::after {
+      inset: 24px -24px -24px 24px;
+      background: #d9e8ff;
+    }
+
+    .paper-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #e8edf3;
+    }
+
+    .paper-title strong {
+      font-size: 24px;
+    }
+
+    .score-badge {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border: 3px solid var(--line);
+      border-radius: 50%;
+      background: #f9cf63;
+      font-weight: 900;
+      font-size: 19px;
+      transform: rotate(8deg);
+    }
+
+    .resume-lines {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .line {
+      height: 12px;
+      border-radius: 99px;
+      background: #e6ebf0;
+    }
+
+    .line.short { width: 58%; }
+    .line.mid { width: 74%; }
+    .line.long { width: 94%; }
+
+    .keyword-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-weight: 850;
+      box-shadow: 4px 4px 0 rgba(43, 58, 74, 0.12);
+    }
+
+    .tag.hot { background: #ffe1b8; }
+    .tag.blue { background: #d9e8ff; }
+    .tag.green { background: #dff1df; }
+
+    .radar {
+      position: absolute;
+      top: 24px;
+      right: -8px;
+      width: 150px;
+      height: 150px;
+      border: 3px solid rgba(39, 110, 241, 0.4);
+      border-radius: 50%;
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(39, 110, 241, 0.22) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(39, 110, 241, 0.22) 50%, transparent 51%),
+        radial-gradient(circle, rgba(39, 110, 241, 0.12) 0 18%, transparent 19% 36%, rgba(39, 110, 241, 0.10) 37% 38%, transparent 39%);
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+
+    .radar::after {
+      content: "";
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      left: 50%;
+      top: 0;
+      border-radius: 0 100% 0 0;
+      background: conic-gradient(from 260deg, rgba(39, 110, 241, 0.50), transparent 62deg);
+      transform-origin: left bottom;
+      animation: spin 4.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe { 50% { transform: scale(1.04); } }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .flow-card {
+      position: relative;
+      min-height: 168px;
+      padding: 20px;
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.78);
+      box-shadow: 8px 8px 0 rgba(43, 58, 74, 0.08);
+    }
+
+    .flow-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -25px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+      font-weight: 900;
+      transform: translateY(-50%);
+    }
+
+    .flow-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      background: #f9cf63;
+      border: 2px solid var(--line);
+      font-size: 22px;
+    }
+
+    .flow-card:nth-child(2) .flow-icon { background: #d9e8ff; }
+    .flow-card:nth-child(3) .flow-icon { background: #dff1df; }
+    .flow-card:nth-child(4) .flow-icon { background: #ffd8d1; }
+
+    .flow-card p {
+      margin-top: 8px;
+      color: #4b5565;
+      line-height: 1.55;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .lesson-note {
+      padding: 20px 22px;
+      border-left: 8px solid var(--orange);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.84);
+      box-shadow: 0 12px 28px rgba(32, 40, 52, 0.08);
+      font-size: 19px;
+      line-height: 1.65;
+      font-weight: 750;
+    }
+
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid rgba(43, 58, 74, 0.16);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.78);
+      box-shadow: 0 14px 32px rgba(32, 40, 52, 0.08);
+    }
+
+    .module-card .num {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: var(--line);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .module-card p {
+      margin-top: 10px;
+      color: #4b5565;
+      line-height: 1.7;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .thinking-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .thinking-card {
+      min-height: 270px;
+      padding: 24px;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 9px 9px 0 rgba(43, 58, 74, 0.08);
+    }
+
+    .thinking-card:nth-child(1) { background: #fff3cc; }
+    .thinking-card:nth-child(2) { background: #e4f0ff; }
+    .thinking-card:nth-child(3) { background: #e4f5e4; }
+    .thinking-card:nth-child(4) { background: #ffe4df; }
+
+    .thinking-card .word {
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .thinking-card .question {
+      margin-top: 22px;
+      color: #2f3a4a;
+      font-size: 19px;
+      line-height: 1.55;
+      font-weight: 850;
+    }
+
+    .thinking-card .hint {
+      margin-top: 16px;
+      color: #5a6677;
+      font-size: 15px;
+      line-height: 1.7;
+      font-weight: 650;
+    }
+
+    .soft-reminder {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 22px;
+      border: 1px solid rgba(43, 58, 74, 0.16);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 14px 32px rgba(32, 40, 52, 0.08);
+    }
+
+    .soft-reminder .mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: #dff1df;
+      border: 2px solid var(--line);
+      font-size: 24px;
+      font-weight: 950;
+    }
+
+    .soft-reminder p {
+      color: #364152;
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed rgba(39, 110, 241, 0.36);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:focus {
+      outline-color: var(--blue);
+      background: rgba(39, 110, 241, 0.06);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 20;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(28, 36, 48, 0.92);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      transform: translate(-50%, 80px);
+      opacity: 0;
+      transition: 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        left: 12px;
+        right: 12px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+
+      .deck { width: min(100vw - 28px, 760px); }
+      .slide { padding-top: 126px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .paper-stack { min-height: 460px; }
+      .resume-paper { width: min(410px, calc(100vw - 72px)); min-height: 450px; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow-card:not(:last-child)::after { display: none; }
+      .structure-grid { grid-template-columns: 1fr 1fr; }
+      .thinking-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+        border-radius: 0 0 16px 16px;
+      }
+
+      .slide { min-height: auto; padding: 54px 0; }
+      h1 { font-size: 38px; }
+      h2 { font-size: 34px; }
+      .lead { font-size: 17px; }
+      .flow,
+      .structure-grid,
+      .thinking-grid { grid-template-columns: 1fr; }
+      .thinking-card { min-height: auto; }
+      .paper-stack { min-height: 420px; }
+      .radar { width: 118px; height: 118px; right: -4px; }
+      .resume-paper { padding: 22px; }
+      .action, .toggle { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" data-no-edit>
+    <button class="toggle" id="editToggle" type="button" aria-pressed="false">
+      <span class="toggle-dot"></span>
+      <span>编辑模式</span>
+    </button>
+    <button class="action secondary" id="saveBtn" type="button">一键保存</button>
+    <button class="action" id="exportBtn" type="button">导出新 HTML</button>
+  </div>
+
+  <main class="deck" id="deck">
+    <section class="slide screen-one">
+      <div class="hero-grid">
+        <div class="big-idea">
+          <div class="slide-kicker" data-editable>第一块：修改简历的目的</div>
+          <h1 data-editable>让 HR 在最短时间内看中你这张纸</h1>
+          <p class="lead" data-editable>简历不是自我介绍大全，而是一张“岗位匹配说明书”。业务部门给 HR 一份想招的人说明，HR 会拿里面的关键词去找简历。</p>
+          <div class="lesson-note" data-editable>关键词命中越多、表达越像岗位语言，HR 越容易判断：这份简历值得进入下一轮。</div>
+        </div>
+
+        <div class="paper-stack" aria-label="简历关键词匹配示意">
+          <div class="resume-paper">
+            <div class="radar" data-no-edit></div>
+            <div class="paper-title">
+              <strong data-editable>一份简历</strong>
+              <div class="score-badge" data-editable>匹配!</div>
+            </div>
+            <div class="resume-lines" data-no-edit>
+              <div class="line long"></div>
+              <div class="line mid"></div>
+              <div class="line short"></div>
+              <div class="line long"></div>
+              <div class="line mid"></div>
+            </div>
+            <div class="keyword-cloud">
+              <span class="tag hot" data-editable>用户需求</span>
+              <span class="tag blue" data-editable>产品思维</span>
+              <span class="tag green" data-editable>项目推进</span>
+              <span class="tag" data-editable>原型</span>
+              <span class="tag hot" data-editable>沟通协同</span>
+              <span class="tag blue" data-editable>问题拆解</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <article class="flow-card">
+          <div class="flow-icon" data-no-edit>①</div>
+          <h3 data-editable>业务部门要人</h3>
+          <p data-editable>真实需求来自业务：缺什么能力、要解决什么问题、希望候选人能做什么。</p>
+        </article>
+        <article class="flow-card">
+          <div class="flow-icon" data-no-edit>②</div>
+          <h3 data-editable>HR 拿到关键词</h3>
+          <p data-editable>HR 未必懂所有专业词，但会识别岗位说明里的高频关键词。</p>
+        </article>
+        <article class="flow-card">
+          <div class="flow-icon" data-no-edit>③</div>
+          <h3 data-editable>简历被快速扫描</h3>
+          <p data-editable>教育、项目、技能、成果都会被快速扫一遍，先判断像不像目标人选。</p>
+        </article>
+        <article class="flow-card">
+          <div class="flow-icon" data-no-edit>④</div>
+          <h3 data-editable>进入下一轮</h3>
+          <p data-editable>匹配感足够强，才有机会被业务进一步细看和面试。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <div class="slide-kicker" data-editable>第二块：正常简历的架构</div>
+        <h2 data-editable>每个模块都要回答一个问题</h2>
+      </div>
+      <p class="lead" data-editable>简历不是把经历排上去就结束，而是让 HR 按顺序得到答案：你是谁、投什么、背景够不够、做过什么、能不能上手。</p>
+
+      <div class="structure-grid">
+        <article class="module-card">
+          <span class="num" data-no-edit>01</span>
+          <h3 data-editable>姓名与求职方向</h3>
+          <p data-editable>让 HR 第一眼知道你是谁，以及你想投哪个岗位。</p>
+        </article>
+        <article class="module-card">
+          <span class="num" data-no-edit>02</span>
+          <h3 data-editable>教育背景</h3>
+          <p data-editable>建立基础门槛和专业背景，名校、专业、课程要为目标岗位服务。</p>
+        </article>
+        <article class="module-card">
+          <span class="num" data-no-edit>03</span>
+          <h3 data-editable>个人介绍</h3>
+          <p data-editable>用 3 到 5 行在 10 秒内建立岗位匹配感，不写空泛评价。</p>
+        </article>
+        <article class="module-card">
+          <span class="num" data-no-edit>04</span>
+          <h3 data-editable>项目 / 实习经历</h3>
+          <p data-editable>证明你真的做过类似事情，重点写背景、动作、产出和可讲细节。</p>
+        </article>
+        <article class="module-card">
+          <span class="num" data-no-edit>05</span>
+          <h3 data-editable>技能工具</h3>
+          <p data-editable>不是堆软件名，而是告诉对方这些工具能支持你完成什么工作。</p>
+        </article>
+        <article class="module-card">
+          <span class="num" data-no-edit>06</span>
+          <h3 data-editable>补充信息</h3>
+          <p data-editable>语言、奖项、作品集等只保留对岗位加分的内容。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <div class="slide-kicker" data-editable>第三块：产品简历的特点</div>
+        <h2 data-editable>产品简历重要的不是“像产品”，而是有产品思维</h2>
+      </div>
+      <p class="lead" data-editable>产品岗位看的是你能不能理解用户、拆清场景、发现问题，并推动一个更合理的解决方案。</p>
+
+      <div class="thinking-grid">
+        <article class="thinking-card">
+          <div class="word" data-editable>用户</div>
+          <p class="question" data-editable>谁遇到了问题？</p>
+          <p class="hint" data-editable>不要只写“我做了什么”，要说明服务对象是谁、他们在意什么。</p>
+        </article>
+        <article class="thinking-card">
+          <div class="word" data-editable>场景</div>
+          <p class="question" data-editable>问题在哪里发生？</p>
+          <p class="hint" data-editable>把时间、流程、使用环境讲清楚，经历才会变得具体可信。</p>
+        </article>
+        <article class="thinking-card">
+          <div class="word" data-editable>问题</div>
+          <p class="question" data-editable>为什么值得解决？</p>
+          <p class="hint" data-editable>产品表达要能讲出痛点、影响范围和优先级，而不是只写任务清单。</p>
+        </article>
+        <article class="thinking-card">
+          <div class="word" data-editable>方案</div>
+          <p class="question" data-editable>你怎么推动解决？</p>
+          <p class="hint" data-editable>写清楚你如何整理需求、协调沟通、输出方案或推动下一步。</p>
+        </article>
+      </div>
+
+      <div class="soft-reminder">
+        <div class="mark" data-no-edit>✓</div>
+        <p data-editable>跨专业学生不需要假装自己做过成熟产品项目。更稳的做法，是把真实经历翻译成产品岗位能理解的能力：需求理解、问题拆解、方案表达、协同推进。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" data-no-edit>已保存</div>
+
+  <script>
+    (function () {
+      var deck = document.getElementById('deck');
+      var editToggle = document.getElementById('editToggle');
+      var saveBtn = document.getElementById('saveBtn');
+      var exportBtn = document.getElementById('exportBtn');
+      var toast = document.getElementById('toast');
+      var storageKey = 'resume-lesson-html-' + location.pathname;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        window.setTimeout(function () {
+          toast.classList.remove('show');
+        }, 1600);
+      }
+
+      function editableNodes() {
+        return deck.querySelectorAll('[data-editable]');
+      }
+
+      function setEditing(on) {
+        document.body.classList.toggle('editing', on);
+        editToggle.setAttribute('aria-pressed', String(on));
+        editableNodes().forEach(function (node) {
+          if (on) {
+            node.setAttribute('contenteditable', 'true');
+          } else {
+            node.removeAttribute('contenteditable');
+          }
+        });
+        showToast(on ? '编辑模式已开启，点击文字即可修改' : '编辑模式已关闭');
+      }
+
+      function saveContent() {
+        localStorage.setItem(storageKey, deck.innerHTML);
+        showToast('已保存到当前浏览器');
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function timestamp() {
+        var d = new Date();
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+      }
+
+      function exportHtml() {
+        setEditing(false);
+        var cloned = document.documentElement.cloneNode(true);
+        cloned.querySelectorAll('[contenteditable]').forEach(function (node) {
+          node.removeAttribute('contenteditable');
+        });
+        cloned.querySelector('body').classList.remove('editing');
+        var html = '<!doctype html>\\n' + cloned.outerHTML;
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '产品简历课-三段式讲解-' + timestamp() + '.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已导出新的 HTML');
+      }
+
+      var saved = localStorage.getItem(storageKey);
+      if (saved) {
+        deck.innerHTML = saved;
+      }
+
+      editToggle.addEventListener('click', function () {
+        setEditing(!document.body.classList.contains('editing'));
+      });
+      saveBtn.addEventListener('click', saveContent);
+      exportBtn.addEventListener('click', exportHtml);
+    })();
+  </script>
+</body>
+</html>

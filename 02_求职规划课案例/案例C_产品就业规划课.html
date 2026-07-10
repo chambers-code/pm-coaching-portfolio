@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-07-09_案例C候选人_产品就业规划课</title>
+  <style>
+    :root {
+      --bg: #fbfaf8;
+      --paper: #ffffff;
+      --warm: #f4f1ec;
+      --warm-2: #eef6f1;
+      --ink: rgba(25, 24, 22, 0.94);
+      --muted: #68625c;
+      --soft: #9b948c;
+      --line: rgba(35, 31, 27, 0.10);
+      --blue: #2f7dbd;
+      --blue-soft: #edf6ff;
+      --green: #2f8b68;
+      --green-soft: #edf8f2;
+      --orange: #b86f2b;
+      --orange-soft: #fff4e8;
+      --shadow: 0 18px 55px rgba(52, 43, 32, 0.06), 0 4px 18px rgba(52, 43, 32, 0.05), 0 1px 3px rgba(52, 43, 32, 0.04);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(47, 125, 189, 0.08), transparent 30vw),
+        radial-gradient(circle at 85% 8%, rgba(47, 139, 104, 0.10), transparent 24vw),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+    .page { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; padding: 84px 0 96px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(251, 250, 248, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #2f7dbd, #6db795); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45); }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .nav a { text-decoration: none; font-size: 13px; font-weight: 650; color: var(--muted); padding: 7px 10px; border-radius: 999px; }
+    .nav a:hover { background: var(--warm); color: var(--ink); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 34px; align-items: stretch;
+      padding: 46px; border: 1px solid var(--line); border-radius: 34px; background: rgba(255,255,255,0.78); box-shadow: var(--shadow);
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 13px; font-weight: 750; letter-spacing: 0.02em; }
+    h1, h2, h3 { margin: 0; letter-spacing: -0.045em; line-height: 1.08; }
+    h1 { font-size: clamp(38px, 5vw, 70px); margin-top: 22px; max-width: 850px; }
+    h2 { font-size: clamp(30px, 3.6vw, 48px); }
+    h3 { font-size: 24px; letter-spacing: -0.025em; }
+    h4 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    .lead { margin-top: 24px; font-size: 20px; color: var(--muted); max-width: 760px; font-weight: 520; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .pill { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-weight: 680; font-size: 14px; }
+    .pill.primary { background: var(--green); color: #fff; border-color: transparent; }
+    .summary-card { background: var(--warm-2); border: 1px solid rgba(47, 139, 104, 0.18); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+    .summary-card .label { color: var(--green); font-weight: 800; font-size: 13px; letter-spacing: 0.08em; }
+    .summary-card .big { font-size: 28px; font-weight: 800; line-height: 1.22; letter-spacing: -0.03em; }
+    .summary-card .small { color: var(--muted); font-size: 15px; }
+
+    section { margin-top: 72px; scroll-margin-top: 90px; }
+    .section-head { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 28px; align-items: end; margin-bottom: 26px; }
+    .section-head p { color: var(--muted); font-size: 18px; max-width: 620px; }
+    .card, .soft-panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(52, 43, 32, 0.045); }
+    .card { padding: 24px; }
+    .soft-panel { padding: 30px; background: rgba(255,255,255,0.74); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .muted { color: var(--muted); }
+    .tiny { font-size: 13px; color: var(--soft); }
+    .tag { display: inline-flex; align-items: center; width: fit-content; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--warm); color: var(--muted); font-weight: 750; font-size: 12px; }
+    .tag.blue { background: var(--blue-soft); color: var(--blue); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.orange { background: var(--orange-soft); color: var(--orange); }
+    .list { display: grid; gap: 10px; margin-top: 16px; }
+    .list-item { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; color: var(--muted); }
+    .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--warm); color: var(--green); font-weight: 850; font-size: 13px; flex: none; }
+
+    .profile-card { min-height: 196px; display: flex; flex-direction: column; gap: 12px; }
+    .profile-card h3 { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .profile-card .number { color: var(--blue); font-size: 18px; font-weight: 850; letter-spacing: 0; }
+    .decision { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 18px; }
+    .decision .card { position: relative; overflow: hidden; }
+    .decision .card::after { content: ""; position: absolute; right: -34px; top: -34px; width: 110px; height: 110px; border-radius: 50%; background: rgba(47,125,189,0.08); }
+    .role-metaphors { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .metaphor { padding: 26px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 22px; align-items: stretch; }
+    .metaphor .role-intro { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .metaphor .icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 26px; background: var(--warm); }
+    .metaphor:nth-child(1) .icon { background: var(--blue-soft); }
+    .metaphor:nth-child(2) .icon { background: var(--orange-soft); }
+    .metaphor:nth-child(3) .icon { background: var(--green-soft); }
+    .scene-panel { display: grid; gap: 10px; }
+    .scene-line { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; background: #fff; }
+    .scene-line strong { display: block; margin-bottom: 4px; font-size: 13px; color: var(--blue); letter-spacing: 0.02em; }
+    .scene-line.user strong { color: var(--orange); }
+    .scene-line.output strong { color: var(--green); }
+    .scene-line p { color: var(--muted); font-size: 15px; }
+    .scene-mini { margin-top: 12px; padding: 14px 16px; border-radius: 18px; background: var(--warm-2); color: var(--muted); font-size: 15px; }
+    .analogy-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .analogy { padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.78); border: 1px solid var(--line); }
+    .analogy b { display: block; margin-bottom: 6px; color: var(--ink); }
+
+    .day-line { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .time-card { padding: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+    .time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--blue); font-size: 13px; font-weight: 850; margin-bottom: 8px; }
+
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+    .flow-step { position: relative; padding: 22px; border-radius: 22px; border: 1px solid var(--line); background: #fff; min-height: 190px; }
+    .flow-step::before { counter-increment: step; content: counter(step); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 850; margin-bottom: 14px; }
+
+    .case-board { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 28px; box-shadow: var(--shadow); }
+    .case-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .case-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .case-card { cursor: pointer; border: 1px solid var(--line); background: linear-gradient(180deg, #fff, #fbfaf8); border-radius: 20px; padding: 18px; min-height: 190px; transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+    .case-card:hover, .case-card:focus { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(52,43,32,0.08); border-color: rgba(47,125,189,0.28); outline: none; }
+    .case-card .more { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; }
+    .case-card.open .more { display: block; }
+    .case-card .step-no { color: var(--green); font-weight: 850; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .evidence-map { display: grid; gap: 14px; }
+    .evidence-row { display: grid; grid-template-columns: 0.8fr 1.2fr 1.1fr; gap: 14px; align-items: stretch; }
+    .evidence-cell { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+    .evidence-cell strong { display: block; margin-bottom: 6px; }
+
+    .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .score-card { padding: 24px; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+    .bar { height: 10px; border-radius: 999px; background: var(--warm); overflow: hidden; margin: 16px 0 12px; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green), var(--blue)); }
+
+    .timeline { position: relative; display: grid; gap: 14px; }
+    .timeline::before { content: ""; position: absolute; left: 17px; top: 12px; bottom: 12px; width: 2px; background: var(--line); }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 54px 1fr; gap: 14px; }
+    .timeline-dot { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--green); font-weight: 850; z-index: 1; }
+    .timeline-content { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+
+    .week-plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .week { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .week .week-no { color: var(--blue); font-weight: 850; margin-bottom: 10px; }
+
+    .questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .question-card { border-radius: 24px; padding: 24px; background: var(--warm); border: 1px solid var(--line); min-height: 210px; }
+    .question-card:nth-child(2) { background: var(--blue-soft); }
+    .question-card:nth-child(3) { background: var(--green-soft); }
+
+    .footer-cta { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 34px; box-shadow: var(--shadow); padding: 42px; }
+    .footer-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; text-align: left; }
+
+    .edit-toolbar {
+      position: fixed; z-index: 200; top: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; align-items: center; padding: 8px; border: 1px solid rgba(35,31,27,0.12); border-radius: 999px;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); box-shadow: 0 12px 34px rgba(52,43,32,0.12);
+    }
+    .edit-toolbar button { border: 0; border-radius: 999px; min-height: 38px; padding: 0 14px; font-weight: 800; color: var(--ink); background: var(--warm); cursor: pointer; }
+    .edit-toolbar button:hover { background: #e9e4dd; }
+    .edit-toolbar button.active { background: var(--blue); color: #fff; }
+    .toast { position: fixed; z-index: 220; top: 72px; left: 50%; transform: translateX(-50%) translateY(-10px); opacity: 0; pointer-events: none; transition: all .2s ease; padding: 10px 14px; border-radius: 999px; color: #fff; background: var(--green); font-weight: 800; box-shadow: 0 12px 34px rgba(52,43,32,0.16); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .edit-banner { position: fixed; z-index: 190; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; padding: 12px 18px; border-radius: 999px; color: #fff; background: rgba(47,125,189,0.96); box-shadow: 0 12px 34px rgba(52,43,32,0.16); font-weight: 850; }
+    body.editing .edit-banner { display: block; }
+    body.editing [contenteditable="true"] { outline: 1px dashed rgba(47,125,189,0.35); outline-offset: 3px; border-radius: 6px; }
+    body.editing [contenteditable="true"]:hover, body.editing [contenteditable="true"]:focus { background: rgba(47,125,189,0.08); outline-color: rgba(47,125,189,0.7); }
+
+    @media (max-width: 980px) {
+      .hero, .section-head, .decision, .role-metaphors, .metaphor, .analogy-strip, .grid-2, .grid-3, .grid-4, .score-grid, .week-plan, .questions, .footer-steps { grid-template-columns: 1fr; }
+      .day-line, .flow, .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .evidence-row { grid-template-columns: 1fr; }
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+      .hero { padding: 30px; }
+    }
+    @media (max-width: 640px) {
+      .page { width: min(100% - 24px, var(--max)); padding-top: 46px; }
+      .day-line, .flow, .case-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .edit-toolbar { top: auto; bottom: 14px; width: calc(100% - 24px); justify-content: center; }
+      .edit-banner { bottom: 70px; width: calc(100% - 24px); text-align: center; border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      .topbar, .edit-toolbar, .edit-banner, .toast { display: none !important; }
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      section { break-inside: avoid; margin-top: 36px; }
+      .card, .soft-panel, .hero, .case-board, .footer-cta { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="edit-toolbar" data-edit-artifact="true">
+    <button id="editToggle" type="button" aria-pressed="false">编辑模式</button>
+    <button id="saveAs" type="button">另存为</button>
+  </div>
+  <div id="toast" class="toast" data-edit-artifact="true">✓ 已保存</div>
+  <div class="edit-banner" data-edit-artifact="true">编辑模式已开启：点击文字可直接修改，按 Esc 退出。</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark"></span><span>案例C候选人｜产品就业规划课</span></div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#role">产品岗位</a>
+        <a href="#thinking">产品思维</a>
+        <a href="#evidence">经历转化</a>
+        <a href="#timeline">27届路径</a>
+        <a href="#action">4周计划</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <article class="hero" id="top">
+      <div>
+        <span class="eyebrow">2027届 · 产品方向 · 就业规划</span>
+        <h1>用管理与金融数据经历做底盘，转向互联网产品方向。</h1>
+        <p class="lead">这节课的目标，是让你真正理解产品岗位在解决什么问题，并把你已有的教育背景、实习经历和语言优势，整理成适合产品投递的成长路径。</p>
+        <div class="hero-actions">
+          <span class="pill primary">主线：产品助理 / 产品实习 / 产品管培</span>
+          <span class="pill">备线：产品运营 / 用户运营 / 商业分析助理</span>
+          <span class="pill">阶段目标：先补一段产品相关实习证据</span>
+        </div>
+      </div>
+      <aside class="summary-card">
+        <div class="label">一句话结论</div>
+        <div class="big">你并不是从零开始转产品，而是在把“管理、数据、报告、跨学科理解”组合成产品能力。</div>
+        <p class="small">27届的关键不是立刻追求最完美岗位，而是先用 2026 秋季到 2027 春季，拿到能证明产品能力的项目或实习。</p>
+      </aside>
+    </article>
+
+    <section id="profile">
+      <div class="section-head">
+        <h2>先看你的起点</h2>
+        <p>你现在的材料不是“单一专业路线”，更像一组可以拼成产品故事的积木：商业管理、金融数据、财务流程、环境管理和英语能力。</p>
+      </div>
+      <div class="grid-4">
+        <div class="card profile-card"><span class="tag blue">教育背景</span><h3>曼大管理本科<span class="number">01</span></h3><p class="muted">Finance、Quantitative Methods、Accounting、Economy 等课程，适合支撑商业理解与数据分析。</p></div>
+        <div class="card profile-card"><span class="tag green">硕士方向</span><h3>香港大学环境管理<span class="number">02</span></h3><p class="muted">2026 年 9 月入读香港大学，可延展到 ESG、可持续消费、城市治理、能源环保、企业服务合规等场景。</p></div>
+        <div class="card profile-card"><span class="tag orange">实习经历</span><h3>行政、证券、财务<span class="number">03</span></h3><p class="muted">这些经历可转化为流程协作、数据风险、报表核验、严谨交付等证据。</p></div>
+        <div class="card profile-card"><span class="tag">基础技能</span><h3>英语与工具<span class="number">04</span></h3><p class="muted">雅思 7.5、Excel、PPT、PS/PR/AE，适合做调研、表达、数据整理和材料呈现。</p></div>
+      </div>
+    </section>
+
+    <section id="direction">
+      <div class="section-head">
+        <h2>方向怎么选</h2>
+        <p>产品方向可以作为主线，但一开始要选择更匹配你背景的产品入口，而不是直接冲高技术门槛的后台平台岗位。</p>
+      </div>
+      <div class="decision">
+        <div class="card"><span class="tag green">主选方向</span><h3 style="margin-top:14px;">产品助理 / 产品实习 / 产品管培</h3><div class="list"><div class="list-item"><span class="dot">✓</span><p>优先看商业化、内容社区、用户增长、数据策略、行业解决方案型产品。</p></div><div class="list-item"><span class="dot">✓</span><p>这些岗位更看重用户理解、业务判断、数据意识和沟通协作。</p></div></div></div>
+        <div class="card"><span class="tag blue">辅助入口</span><h3 style="margin-top:14px;">产品运营 / 用户运营 / 商业分析助理</h3><div class="list"><div class="list-item"><span class="dot">✓</span><p>用于提高前期实习机会，也能补充产品证据。</p></div><div class="list-item"><span class="dot">✓</span><p>后续可以用用户反馈、活动数据、需求整理转回产品表达。</p></div></div></div>
+        <div class="card"><span class="tag orange">收敛重心</span><h3 style="margin-top:14px;">把经历当作能力证据</h3><div class="list"><div class="list-item"><span class="dot">→</span><p>金融、财务、行政经历更适合放在“数据、流程、严谨性、协作”里讲。</p></div><div class="list-item"><span class="dot">→</span><p>求职叙事要围绕“我能理解问题并推动解决”。</p></div></div></div>
+      </div>
+    </section>
+
+    <section id="role">
+      <div class="section-head">
+        <h2>产品岗位到底是什么</h2>
+        <p>产品经理不是单纯画页面的人。更准确地说，产品经理负责把用户问题、业务目标、技术实现和数据反馈连接起来。</p>
+      </div>
+      <div class="role-metaphors">
+        <div class="card metaphor">
+          <div class="role-intro"><div><div class="icon">🗣️</div><h3 style="margin-top:18px;">像翻译官</h3><p class="muted" style="margin-top:10px;">产品经理先把一句模糊抱怨，翻译成“谁、在什么场景、卡在哪里、先解决哪一步”。</p></div><span class="tag blue">听懂真实需求</span></div>
+          <div class="scene-panel">
+            <div class="scene-line user"><strong>用户原话</strong><p>“学校活动报名太麻烦了，每次都在群里接龙，最后名单还容易错。”</p></div>
+            <div class="scene-line"><strong>产品翻译</strong><p>真正问题不是“做个报名页面”，而是报名信息收集、人数确认、提醒通知、名单导出这条流程不稳定。</p></div>
+            <div class="scene-line output"><strong>变成可执行需求</strong><p>报名表必填项、名额上限、报名成功提醒、负责人一键导出名单、活动前自动提醒。</p></div>
+          </div>
+        </div>
+        <div class="card metaphor">
+          <div class="role-intro"><div><div class="icon">🎬</div><h3 style="margin-top:18px;">像导演</h3><p class="muted" style="margin-top:10px;">产品经理不是自己把所有事做完，而是让设计、研发、测试、运营都知道“这场戏怎么拍”。</p></div><span class="tag orange">推动协作落地</span></div>
+          <div class="scene-panel">
+            <div class="scene-line user"><strong>同一个需求，四类人关注点不同</strong><p>设计关心页面怎么简单；研发关心规则能否实现；测试关心边界情况；运营关心上线后怎么用。</p></div>
+            <div class="scene-line"><strong>产品要做的事</strong><p>把流程图、页面字段、异常规则、上线顺序讲清楚，避免大家各做各的。</p></div>
+            <div class="scene-line output"><strong>最后产出</strong><p>一份需求说明 + 一个流程图 + 一组验收标准：什么情况算报名成功，什么情况要提示修改。</p></div>
+          </div>
+        </div>
+        <div class="card metaphor">
+          <div class="role-intro"><div><div class="icon">📈</div><h3 style="margin-top:18px;">像小老板</h3><p class="muted" style="margin-top:10px;">产品经理会追问：功能上线以后，真的让用户更方便了吗？有没有带来业务结果？</p></div><span class="tag green">关注结果反馈</span></div>
+          <div class="scene-panel">
+            <div class="scene-line user"><strong>上线不是终点</strong><p>报名功能做出来，只能说明“有功能了”，还不能说明“问题解决了”。</p></div>
+            <div class="scene-line"><strong>产品要看结果</strong><p>报名完成率有没有提升？负责人统计名单耗时有没有下降？活动前忘记签到的人有没有减少？</p></div>
+            <div class="scene-line output"><strong>下一步迭代</strong><p>如果很多人卡在填写手机号，就优化提示；如果取消报名很多，就增加候补名单和自动补位。</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="analogy-strip">
+        <div class="analogy"><b>从“我觉得麻烦”到“问题定义”</b><span class="muted">这是产品思维的第一步：先听懂，而不是急着做页面。</span></div>
+        <div class="analogy"><b>从“我要一个功能”到“完整流程”</b><span class="muted">产品要考虑前后环节：谁填写、谁审核、谁收到提醒、谁看结果。</span></div>
+        <div class="analogy"><b>从“功能上线”到“效果变好”</b><span class="muted">产品最终看的是完成率、效率、满意度、成本，而不是页面数量。</span></div>
+      </div>
+    </section>
+
+    <section id="day">
+      <div class="section-head">
+        <h2>产品经理的一天</h2>
+        <p>产品工作不是每天灵感爆发，而是在不同信息之间做判断：哪些问题值得做、怎么做、谁来做、上线后怎么看效果。</p>
+      </div>
+      <div class="day-line">
+        <div class="time-card"><div class="time">09:30</div><h4>看数据与反馈</h4><p class="muted">查看用户反馈、转化数据、客服记录，找出体验卡点。</p></div>
+        <div class="time-card"><div class="time">11:00</div><h4>确认问题</h4><p class="muted">和运营、销售或用户沟通，判断这是个别情况还是普遍问题。</p></div>
+        <div class="time-card"><div class="time">14:00</div><h4>设计方案</h4><p class="muted">写需求说明、画流程、比较方案成本和收益。</p></div>
+        <div class="time-card"><div class="time">16:00</div><h4>协作评审</h4><p class="muted">和研发、设计、测试对齐边界、规则、排期和验收标准。</p></div>
+        <div class="time-card"><div class="time">18:30</div><h4>复盘推进</h4><p class="muted">跟进进度，记录风险，上线后看数据是否变好。</p></div>
+      </div>
+    </section>
+
+    <section id="zero-one">
+      <div class="section-head">
+        <h2>一个需求从 0 到 1</h2>
+        <p>产品能力可以理解成一条链路：从发现问题开始，到方案上线，再回到数据和用户反馈。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><h4>用户问题</h4><p class="muted">谁遇到了什么困难？频率高不高？影响大不大？</p></div>
+        <div class="flow-step"><h4>需求判断</h4><p class="muted">为什么现在值得做？对用户和业务有什么价值？</p></div>
+        <div class="flow-step"><h4>方案设计</h4><p class="muted">流程怎么走？页面怎么呈现？规则怎么定义？</p></div>
+        <div class="flow-step"><h4>协作落地</h4><p class="muted">研发能否实现？测试怎么验收？运营怎么使用？</p></div>
+        <div class="flow-step"><h4>数据复盘</h4><p class="muted">上线后看转化率、完成率、投诉率、留存等指标。</p></div>
+      </div>
+    </section>
+
+    <section id="thinking">
+      <div class="section-head">
+        <h2>产品思维小案例</h2>
+        <p>以“校园活动报名小程序”为例，看看产品经理如何从一个模糊想法，拆成能执行、能验证的方案。点击卡片可展开例子。</p>
+      </div>
+      <div class="case-board">
+        <div class="case-title"><div><span class="tag green">案例：校园活动报名</span><h3 style="margin-top:12px;">从“报名很乱”到“报名流程清楚”</h3></div><p class="tiny">点击每一步查看讲解</p></div>
+        <div class="case-grid">
+          <button class="case-card" type="button"><div class="step-no">01</div><h4>用户是谁</h4><p class="muted">学生、社团负责人、学校老师。</p><div class="more">学生想快速报名并收到提醒；负责人想知道人数和名单；老师关注活动安全与秩序。</div></button>
+          <button class="case-card" type="button"><div class="step-no">02</div><h4>痛点是什么</h4><p class="muted">群接龙容易乱、信息漏填、重复统计。</p><div class="more">真正的问题不是“缺一个页面”，而是信息收集、确认、提醒、统计这一串流程不稳定。</div></button>
+          <button class="case-card" type="button"><div class="step-no">03</div><h4>为什么现在做</h4><p class="muted">活动多、人数多、人工统计成本高。</p><div class="more">产品经理要判断价值：减少负责人统计时间，提升学生报名成功率，降低临时变更带来的混乱。</div></button>
+          <button class="case-card" type="button"><div class="step-no">04</div><h4>方案怎么选</h4><p class="muted">先做报名表、名额限制、提醒和名单导出。</p><div class="more">第一版先解决高频刚需，复杂功能如积分、评价、活动推荐可以后续再做。</div></button>
+          <button class="case-card" type="button"><div class="step-no">05</div><h4>怎么验证</h4><p class="muted">找 1-2 个活动试用，收集反馈。</p><div class="more">看学生能否独立完成报名，负责人是否能直接导出名单，老师是否能看到关键安全信息。</div></button>
+          <button class="case-card" type="button"><div class="step-no">06</div><h4>看什么数据</h4><p class="muted">报名完成率、取消率、提醒触达、统计耗时。</p><div class="more">数据能帮助判断产品有没有真正改善流程，而不只是“功能上线了”。</div></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="section-head">
+        <h2>你的经历如何转成产品证据</h2>
+        <p>求职表达的关键，是把过去做过的事翻译成产品岗位能理解的能力，而不是简单罗列经历名称。</p>
+      </div>
+      <div class="evidence-map">
+        <div class="evidence-row"><div class="evidence-cell"><strong>行政人事实习</strong><span class="muted">入离职、物资、活动、文案</span></div><div class="evidence-cell"><strong>可转化能力</strong><span class="muted">流程意识、跨部门协作、用户服务、信息整理</span></div><div class="evidence-cell"><strong>产品表达</strong><span class="muted">我能把多人协作流程梳理清楚，并推动事项按节点完成。</span></div></div>
+        <div class="evidence-row"><div class="evidence-cell"><strong>证券投资部门实习</strong><span class="muted">现金流、风险指标、压力测试、披露文件</span></div><div class="evidence-cell"><strong>可转化能力</strong><span class="muted">数据敏感度、风险判断、政策理解、报告输出</span></div><div class="evidence-cell"><strong>产品表达</strong><span class="muted">我能基于数据和规则做判断，适合商业化、数据策略、风控相关产品场景。</span></div></div>
+        <div class="evidence-row"><div class="evidence-cell"><strong>财务部门实习</strong><span class="muted">报表、结算、核对、凭证归档</span></div><div class="evidence-cell"><strong>可转化能力</strong><span class="muted">严谨性、流程规范、异常核查、表格能力</span></div><div class="evidence-cell"><strong>产品表达</strong><span class="muted">我适合处理规则清晰、数据准确性要求高的业务系统和内部工具。</span></div></div>
+        <div class="evidence-row"><div class="evidence-cell"><strong>环境管理硕士</strong><span class="muted">可持续、环境治理、跨学科视角</span></div><div class="evidence-cell"><strong>可转化能力</strong><span class="muted">行业理解、政策敏感度、长期议题洞察</span></div><div class="evidence-cell"><strong>产品表达</strong><span class="muted">我可以在 ESG、环保、消费品牌可持续等领域形成差异化理解。</span></div></div>
+      </div>
+    </section>
+
+    <section id="competition">
+      <div class="section-head">
+        <h2>竞争力评估</h2>
+        <p>当前最强的是综合背景和表达基础，最需要补的是产品项目证据、岗位认知和持续执行节奏。</p>
+      </div>
+      <div class="score-grid">
+        <div class="score-card"><span class="tag green">优势</span><h3 style="margin-top:14px;">跨学科与数据基础</h3><div class="bar"><span style="width:78%"></span></div><p class="muted">管理、金融、财务、环境方向能组合出“商业 + 数据 + 行业”的故事。</p></div>
+        <div class="score-card"><span class="tag blue">待补强</span><h3 style="margin-top:14px;">产品证据不足</h3><div class="bar"><span style="width:48%"></span></div><p class="muted">需要尽快补一段产品相关实习、课程项目或可展示的小作品。</p></div>
+        <div class="score-card"><span class="tag orange">关键动作</span><h3 style="margin-top:14px;">把执行节奏固定下来</h3><div class="bar"><span style="width:62%"></span></div><p class="muted">每周固定产出：岗位分析、简历优化、投递复盘、面试表达训练。</p></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head">
+        <h2>27届时间线</h2>
+        <p>从 2026 年夏天开始，重点是先补产品相关证据，再根据毕业时间选择春招、秋招和实习节奏。</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot">1</div><div class="timeline-content"><h3>2026.7 - 2026.9｜建立岗位地图</h3><p class="muted">理解产品岗位分类，完成简历主线，准备 2-3 个产品表达故事，开始投产品实习和产品运营实习。</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">2</div><div class="timeline-content"><h3>2026.9 - 2026.12｜在香港学习期间持续投递</h3><p class="muted">利用无时差优势，保持每周投递、复盘、面试训练，优先寻找远程、寒假或可衔接的实习机会。</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">3</div><div class="timeline-content"><h3>2027.1 - 2027.4｜争取一段产品相关实习</h3><p class="muted">若能进入产品、运营、商业分析相关岗位，就把工作内容沉淀成可写进简历的项目成果。</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">4</div><div class="timeline-content"><h3>2027.5 - 2027.7｜根据毕业时间选择投递窗口</h3><p class="muted">若选择 2027.7 毕业，需要更早进入正式岗位投递；若选择 2027 年底毕业，可再补一段实习提高确定性。</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">5</div><div class="timeline-content"><h3>2027 秋招｜作为备选窗口</h3><p class="muted">如果毕业时间允许，可用秋招补充选择，重点投更匹配背景的互联网、消费、ESG、企业服务相关岗位。</p></div></div>
+      </div>
+    </section>
+
+    <section id="action">
+      <div class="section-head">
+        <h2>接下来 4 周怎么做</h2>
+        <p>执行力可以靠外部结构来支撑：把“想找产品工作”拆成每周可完成的小任务。</p>
+      </div>
+      <div class="week-plan">
+        <div class="week"><div class="week-no">第 1 周</div><h3>认知与岗位地图</h3><p class="muted">整理 20 个目标岗位 JD，标出高频能力词，区分产品、产品运营、商业分析的差异。</p></div>
+        <div class="week"><div class="week-no">第 2 周</div><h3>简历与项目故事</h3><p class="muted">把三段实习改写成“问题—动作—结果—能力”，准备校园活动或环保产品小案例。</p></div>
+        <div class="week"><div class="week-no">第 3 周</div><h3>投递与复盘</h3><p class="muted">开始投递，记录岗位、公司、反馈、卡点，每 3 天调整一次简历关键词。</p></div>
+        <div class="week"><div class="week-no">第 4 周</div><h3>面试表达训练</h3><p class="muted">练习自我介绍、转产品动机、产品案例分析、实习经历追问和未来规划。</p></div>
+      </div>
+    </section>
+
+    <section id="interaction">
+      <div class="section-head">
+        <h2>课堂互动问题</h2>
+        <p>下面三个问题可以帮助你把“我想做产品”变成更具体的表达。</p>
+      </div>
+      <div class="questions">
+        <div class="question-card"><span class="tag">问题 1</span><h3 style="margin-top:14px;">你最想解决哪类人群的问题？</h3><p class="muted" style="margin-top:10px;">比如学生、消费者、商家、企业内部员工、环保行业从业者。</p></div>
+        <div class="question-card"><span class="tag blue">问题 2</span><h3 style="margin-top:14px;">哪段经历最能证明产品能力？</h3><p class="muted" style="margin-top:10px;">选择一段经历，尝试讲清楚用户、问题、动作、结果。</p></div>
+        <div class="question-card"><span class="tag green">问题 3</span><h3 style="margin-top:14px;">下一段实习要补什么？</h3><p class="muted" style="margin-top:10px;">优先补用户调研、需求整理、数据分析、跨团队协作或产品文档能力。</p></div>
+      </div>
+    </section>
+
+    <section id="close">
+      <div class="footer-cta">
+        <span class="eyebrow">课后 3 件事</span>
+        <h2 style="margin-top:18px;">把方向变成行动，把经历变成证据。</h2>
+        <div class="footer-steps">
+          <div class="card"><h3>1. 完成岗位地图</h3><p class="muted">选 20 个岗位，标注高频能力与岗位差异。</p></div>
+          <div class="card"><h3>2. 改写简历主线</h3><p class="muted">围绕产品能力重写实习经历和项目表达。</p></div>
+          <div class="card"><h3>3. 做一个小案例</h3><p class="muted">用校园活动报名或环保回收场景，练习产品 0 到 1 分析。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const editButton = document.getElementById('editToggle');
+      const saveButton = document.getElementById('saveAs');
+      const toast = document.getElementById('toast');
+      const editableSelector = 'h1,h2,h3,h4,p,span:not(.brand-mark),a,.tag,.pill,.eyebrow,.label,.big,.small,.time,.week-no,.step-no,.tiny,strong';
+      const originalFileName = '2026-07-09_案例C候选人_产品就业规划课';
+
+      function setEditing(active) {
+        document.body.classList.toggle('editing', active);
+        editButton.classList.toggle('active', active);
+        editButton.setAttribute('aria-pressed', String(active));
+        editButton.textContent = active ? '退出编辑' : '编辑模式';
+        document.querySelectorAll(editableSelector).forEach((el) => {
+          if (el.closest('[data-edit-artifact="true"]')) return;
+          if (active) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+          } else {
+            el.removeAttribute('contenteditable');
+            el.removeAttribute('spellcheck');
+          }
+        });
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1600);
+      }
+
+      function saveAsHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+        clone.querySelectorAll('[spellcheck]').forEach((el) => el.removeAttribute('spellcheck'));
+        clone.querySelectorAll('.editing').forEach((el) => el.classList.remove('editing'));
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = originalFileName + '_已编辑.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 500);
+        showToast('✓ 已保存');
+      }
+
+      document.querySelectorAll('.case-card').forEach((card) => {
+        card.addEventListener('click', () => card.classList.toggle('open'));
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            card.classList.toggle('open');
+          }
+        });
+      });
+
+      editButton.addEventListener('click', () => setEditing(!document.body.classList.contains('editing')));
+      saveButton.addEventListener('click', saveAsHtml);
+
+      document.addEventListener('keydown', (event) => {
+        if (document.activeElement && document.activeElement.contentEditable === 'true') return;
+        if (event.key === 'e' || event.key === 'E') setEditing(true);
+        if (event.key === 'Escape') setEditing(false);
+      });
+    })();
+  </script>
+</body>
+</html>

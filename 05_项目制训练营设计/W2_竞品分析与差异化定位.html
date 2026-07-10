@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W2 竞品分析与差异化定位 · 大众点评评价激励</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:#08090a;color:#d0d6e0;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+:root{
+  --bg-deep:#08090a;--bg-panel:#0f1011;--bg-surface:#191a1b;--bg-hover:#28282c;
+  --text-primary:#f7f8f8;--text-secondary:#d0d6e0;--text-tertiary:#8a8f98;--text-quaternary:#62666d;
+  --accent:#5e6ad2;--accent-bright:#7170ff;--accent-hover:#828fff;--accent-glow:rgba(94,106,210,0.2);
+  --green:#27a644;--green-bright:#10b981;--amber:#f59e0b;
+  --border-subtle:rgba(255,255,255,0.05);--border-standard:rgba(255,255,255,0.08);
+  --radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:22px;
+  --max-width:1100px;
+}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:600;letter-spacing:-0.04em;color:var(--text-primary);line-height:1.15}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);line-height:1.2}
+h3{font-size:1.2rem;font-weight:600;color:var(--text-primary)}
+.accent-text{color:var(--accent-bright)}
+.muted{color:var(--text-tertiary)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-quaternary)}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3rem,7vw,5rem) 0;position:relative}
+.section-divider{height:1px;background:var(--border-subtle);max-width:var(--max-width);margin:0 auto}
+.section-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;font-size:0.75rem;font-weight:500;color:var(--accent-bright);background:rgba(94,106,210,0.08);border:1px solid rgba(94,106,210,0.2);margin-bottom:1rem}
+.section-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-bright)}
+
+/* Hero */
+.hero-section{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(94,106,210,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-kicker{display:inline-block;padding:6px 16px;border-radius:9999px;font-size:0.8rem;font-weight:500;color:var(--accent-bright);background:rgba(94,106,210,0.1);border:1px solid rgba(94,106,210,0.2);margin-bottom:2rem}
+.hero-title{margin-bottom:1.5rem}
+.hero-subtitle{font-size:1.1rem;color:var(--text-tertiary);line-height:1.7;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-meta{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-size:0.85rem;color:var(--text-quaternary)}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:0.75rem;color:var(--text-quaternary);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{opacity:0.4;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(8px)}}
+
+/* Blockquote */
+.blockquote{border-left:2px solid var(--accent);padding:1rem 1.5rem;margin:1.5rem 0;font-size:1.1rem;color:var(--text-secondary);line-height:1.7;background:rgba(94,106,210,0.04);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.blockquote strong{color:var(--accent-bright)}
+
+/* Flip Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2rem;perspective:2000px}
+.flip-card{height:340px;cursor:pointer}
+.flip-card-inner{position:relative;width:100%;height:100%;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}
+.flip-card-front,.flip-card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);display:flex;flex-direction:column;padding:1.5rem}
+.flip-card-front{background:rgba(255,255,255,0.02);transition:all 0.2s}
+.flip-card-front:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.flip-card-back{background:rgba(94,106,210,0.06);border-color:rgba(94,106,210,0.15);transform:rotateY(180deg);justify-content:flex-start;overflow-y:auto}
+.flip-card .card-number{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--accent-bright);margin-bottom:0.75rem;letter-spacing:0.05em}
+.flip-card h3{font-size:1.05rem;margin-bottom:0.5rem}
+.flip-card p{font-size:0.85rem;color:var(--text-tertiary);line-height:1.6}
+.flip-card .flip-hint{position:absolute;bottom:1rem;right:1rem;font-size:0.7rem;color:var(--text-quaternary);display:flex;align-items:center;gap:4px;transition:color 0.3s}
+.flip-card.flipped .flip-hint{color:var(--accent-bright)}
+.flip-card-back .dim-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-quaternary);margin-bottom:0.25rem}
+.flip-card-back .dim-item{font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.35rem;padding-left:0.5rem;border-left:2px solid rgba(94,106,210,0.3);line-height:1.5}
+
+/* Competitor Tabs */
+.comp-section{margin-top:2rem}
+.comp-tabs{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.comp-tab{padding:0.6rem 1.25rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:transparent;color:var(--text-tertiary);font-family:inherit;font-size:0.88rem;font-weight:500;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.comp-tab:hover{background:rgba(255,255,255,0.03);color:var(--text-secondary)}
+.comp-tab.active{background:rgba(94,106,210,0.12);border-color:rgba(94,106,210,0.3);color:var(--accent-bright)}
+.comp-panel{display:none;opacity:0;transition:opacity 0.3s ease}
+.comp-panel.active{display:block;opacity:1}
+.comp-panel-inner{background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.5rem}
+.comp-panel-inner .comp-name{font-size:1.2rem;font-weight:600;color:var(--text-primary);margin-bottom:0.25rem}
+.comp-panel-inner .comp-tagline{font-size:0.85rem;color:var(--text-tertiary);margin-bottom:1rem}
+.comp-row{display:grid;grid-template-columns:120px 1fr;gap:0.5rem;padding:0.6rem 0;border-bottom:1px solid var(--border-subtle);font-size:0.85rem}
+.comp-row:last-child{border-bottom:none}
+.comp-row .row-label{color:var(--text-quaternary);font-weight:500;font-size:0.78rem}
+.comp-row .row-value{color:var(--text-secondary)}
+.comp-row .row-highlight{color:var(--accent-bright);font-weight:500}
+
+/* Matrix */
+.matrix-container{position:relative;margin-top:2rem;aspect-ratio:1;max-width:600px;margin-left:auto;margin-right:auto}
+.matrix-bg{position:absolute;inset:0;background:rgba(255,255,255,0.01);border:1px solid var(--border-subtle);border-radius:var(--radius-lg)}
+.matrix-axis-x{position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--border-standard)}
+.matrix-axis-y{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--border-standard)}
+.matrix-label{position:absolute;font-size:0.7rem;color:var(--text-quaternary);font-weight:500}
+.matrix-label.top{top:-1.5rem;left:50%;transform:translateX(-50%)}
+.matrix-label.bottom{bottom:-1.5rem;left:50%;transform:translateX(-50%)}
+.matrix-label.left{left:-0.75rem;top:50%;transform:translate(-100%,-50%) rotate(-90deg);white-space:nowrap}
+.matrix-label.right{right:-0.75rem;top:50%;transform:translate(100%,-50%) rotate(90deg);white-space:nowrap}
+.matrix-zone{position:absolute;padding:0.6rem;border-radius:var(--radius-sm);cursor:pointer;transition:all 0.3s;font-size:0.72rem;line-height:1.4;border:1px solid transparent}
+.matrix-zone:hover{transform:scale(1.05);z-index:2}
+.matrix-zone.q1{top:8%;left:55%;right:5%;bottom:55%;background:rgba(94,106,210,0.1);border-color:rgba(94,106,210,0.25)}
+.matrix-zone.q1 .zone-label{color:var(--accent-bright);font-weight:600}
+.matrix-zone.q2{top:8%;left:5%;right:55%;bottom:55%;background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.06)}
+.matrix-zone.q2 .zone-label{color:var(--text-secondary);font-weight:600}
+.matrix-zone.q3{bottom:8%;left:5%;right:55%;top:55%;background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.15)}
+.matrix-zone.q3 .zone-label{color:var(--amber);font-weight:600}
+.matrix-zone.q4{bottom:8%;left:55%;right:5%;top:55%;background:rgba(39,166,68,0.06);border-color:rgba(39,166,68,0.15)}
+.matrix-zone.q4 .zone-label{color:var(--green-bright);font-weight:600}
+.matrix-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent-bright);transform:translate(-50%,-50%);box-shadow:0 0 16px var(--accent-glow);cursor:pointer;transition:all 0.3s;z-index:3}
+.matrix-dot:hover{width:14px;height:14px;box-shadow:0 0 24px rgba(94,106,210,0.4)}
+.matrix-dot-tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--bg-surface);border:1px solid var(--border-standard);border-radius:var(--radius-sm);padding:4px 10px;font-size:0.7rem;color:var(--text-primary);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.2s}
+.matrix-dot:hover .matrix-dot-tooltip{opacity:1}
+
+/* Homework */
+.homework-card{background:linear-gradient(135deg,rgba(94,106,210,0.08) 0%,rgba(94,106,210,0.02) 100%);border:1px solid rgba(94,106,210,0.15);border-radius:var(--radius-lg);padding:2rem;margin-top:2rem;position:relative;overflow:hidden}
+.homework-card::before{content:'';position:absolute;top:0;right:0;width:150px;height:150px;background:radial-gradient(circle,rgba(94,106,210,0.1) 0%,transparent 70%);pointer-events:none}
+.homework-card h3{display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;position:relative}
+.homework-card ul{list-style:none;position:relative}
+.homework-card li{padding:0.5rem 0 0.5rem 1.5rem;font-size:0.9rem;color:var(--text-secondary);position:relative}
+.homework-card li::before{content:'•';position:absolute;left:0;color:var(--accent-bright);font-weight:bold}
+
+/* Review highlight */
+.review-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:9999px;font-size:0.72rem;font-weight:500;margin-bottom:0.75rem}
+.review-badge.good{background:rgba(39,166,68,0.1);color:var(--green-bright)}
+.review-badge.bad{background:rgba(245,158,11,0.1);color:var(--amber)}
+
+/* Progress */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--accent-bright);z-index:300;transition:width 0.1s linear}
+
+/* Edit Toolbar */
+.edit-toolbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(15,16,17,0.95);backdrop-filter:blur(12px);border:1px solid var(--border-standard);border-radius:14px;padding:8px 16px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:border-color 0.3s,box-shadow 0.3s}
+.edit-toolbar.editing{border-color:rgba(245,158,11,0.4);box-shadow:0 8px 32px rgba(245,158,11,0.15)}
+.edit-toolbar .toolbar-label{font-size:13px;color:var(--text-quaternary);margin-right:4px}
+.edit-toolbar .toolbar-btn{padding:7px 16px;border-radius:8px;border:1px solid var(--border-standard);background:transparent;color:var(--text-tertiary);font-size:13px;font-family:inherit;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.edit-toolbar .toolbar-btn:hover{background:rgba(255,255,255,0.04);color:var(--text-primary);border-color:rgba(255,255,255,0.12)}
+.edit-toolbar .toolbar-btn.active{background:rgba(245,158,11,0.12);color:#fbbf24;border-color:rgba(245,158,11,0.35)}
+.edit-toolbar .toolbar-btn.save-btn{background:rgba(94,106,210,0.1);color:var(--accent-bright);border-color:rgba(94,106,210,0.25)}
+.edit-toolbar .toolbar-btn.save-btn:hover{background:rgba(94,106,210,0.18);border-color:rgba(94,106,210,0.4)}
+.edit-toolbar .toolbar-divider{width:1px;height:20px;background:var(--border-standard)}
+.edit-toolbar .save-toast{font-size:12px;color:var(--green-bright);opacity:0;transition:opacity 0.3s;white-space:nowrap}
+.edit-toolbar .save-toast.show{opacity:1}
+body.edit-mode [contenteditable="true"]{outline:1px dashed rgba(245,158,11,0.3);outline-offset:4px;border-radius:4px;cursor:text;transition:outline-color 0.2s,background 0.2s}
+body.edit-mode [contenteditable="true"]:hover{outline-color:rgba(245,158,11,0.6);background:rgba(245,158,11,0.03)}
+body.edit-mode [contenteditable="true"]:focus{outline:2px solid #f59e0b;outline-offset:4px;background:rgba(245,158,11,0.05)}
+
+.footer{text-align:center;padding:3rem 1rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-quaternary)}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .hero-meta{gap:1rem}
+  .card-grid{grid-template-columns:1fr}
+  .comp-row{grid-template-columns:80px 1fr}
+  .matrix-container{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Edit Toolbar -->
+<div class="edit-toolbar" id="editToolbar">
+  <span class="toolbar-label">🛠</span>
+  <button class="toolbar-btn" id="editToggle" onclick="toggleEditMode()">
+    <span id="editIcon">✏️</span>
+    <span id="editText">编辑模式</span>
+  </button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn save-btn" onclick="saveHTML()">💾 另存为</button>
+  <span class="save-toast" id="saveToast">✓ 已保存</span>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero-section section">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-kicker">📋 第2周 · 竞品分析与差异化定位</div>
+    <h1 class="hero-title">
+      竞品分析不是<br><span class="accent-text">功能罗列</span>——是做因果判断
+    </h1>
+    <p class="hero-subtitle">
+      为什么小红书用户疯狂发笔记，而点评用户不愿意写评价？<br>
+      不是「谁有XX功能」，而是<strong style="color:var(--text-primary)">「为什么同样的需求，不同产品选了不同的解法」</strong>。
+    </p>
+    <div class="hero-meta">
+      <span>📅 周日 19:00-21:00</span>
+      <span>⏰ 120 分钟</span>
+      <span>🎯 竞品分析方法论</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ 开始探索 ↓</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 1: 上周回顾 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 1 · 15分钟</div>
+    <h2>上周调研回顾<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">你们发现了什么？</span></h2>
+
+    <div class="blockquote fade-in">
+      <strong>🔍 学生发现 #1：</strong>"有个沉默用户说'我不写是因为我觉得我的评价没价值，我不是美食家'——这不只是懒，是<strong>自我效能感低</strong>"<br><br>
+      <strong>🔍 学生发现 #2：</strong>"有个重度用户把点评当朋友圈用，每条评价都配9张图——她写评价是为了<strong>社交表达</strong>，不是为了积分"
+    </div>
+
+    <p style="margin-top:1.5rem;font-size:0.9rem;color:var(--text-tertiary)">今天的问题是：<strong style="color:var(--text-primary)">其他产品怎么解决「让用户贡献内容」这个问题的？点评能学什么、不能学什么？</strong></p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 2: 四维分析框架 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 2 · 25分钟</div>
+    <h2>竞品四维分析框架<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">点击卡片翻转，看每个维度的分析逻辑</span></h2>
+
+    <div class="card-grid">
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">维度 01</div>
+            <h3>内容贡献者是谁？</h3>
+            <p>搞清楚谁在写、为什么写——不同产品的内容贡献者画像完全不同。</p>
+            <div class="flip-hint">👆 翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="dim-label">分析要点</div>
+            <h3>内容贡献者</h3>
+            <div class="dim-item">小红书：普通用户想当博主，人设驱动</div>
+            <div class="dim-item">抖音：达人/商家，流量变现驱动</div>
+            <div class="dim-item">Google Maps：热心用户，功能性驱动</div>
+            <div class="dim-item">Yelp：精英写手，社区认同驱动</div>
+            <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--accent-bright)">→ 点评的用户是谁？他们是消费者，不是创作者。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">维度 02</div>
+            <h3>激励方式是什么？</h3>
+            <p>外部奖励还是内部满足？不同的激励方式吸引不同的人，产出不同的内容质量。</p>
+            <div class="flip-hint">👆 翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="dim-label">分析要点</div>
+            <h3>激励方式</h3>
+            <div class="dim-item">外部奖励：积分/红包/流量 → 量大但质量参差</div>
+            <div class="dim-item">内部满足：认同/表达/帮助他人 → 质量高但门槛高</div>
+            <div class="dim-item">身份驱动：等级/勋章/精英圈子 → 持续性最好</div>
+            <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--accent-bright)">→ 点评的VIP1-8是消费身份，不是内容身份。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">维度 03</div>
+            <h3>对内容质量的影响？</h3>
+            <p>每种激励方式都会塑造内容生态——是催生高质量还是催生水内容？</p>
+            <div class="flip-hint">👆 翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="dim-label">分析要点</div>
+            <h3>质量影响</h3>
+            <div class="dim-item">红包激励 → 大量凑字数评价，破坏信任</div>
+            <div class="dim-item">流量激励 → 标题党、滤镜过度、真实性下降</div>
+            <div class="dim-item">身份激励 → 精英化、优质但覆盖面窄</div>
+            <div class="dim-item">工具激励 → 实用但缺乏情感连接</div>
+            <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--accent-bright)">→ 点评的核心资产是「真实」，任何牺牲真实的做法都是自杀。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">维度 04</div>
+            <h3>可学 vs 不可学？</h3>
+            <p>不是所有好方案都能照搬。点评的基因决定了什么能做、什么不能做。</p>
+            <div class="flip-hint">👆 翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="dim-label">分析要点</div>
+            <h3>可学与不可学</h3>
+            <div class="dim-item" style="border-left-color:var(--green-bright)">✅ 可学：Google Local Guide等级体系 → 内容贡献身份</div>
+            <div class="dim-item" style="border-left-color:var(--green-bright)">✅ 可学：Yelp Elite社区运营 → 精英点评团</div>
+            <div class="dim-item" style="border-left-color:var(--amber)">❌ 不可学：小红书流量分配 → 点评没有内容Feed</div>
+            <div class="dim-item" style="border-left-color:var(--amber)">❌ 不可学：抖音电商分佣 → 点评不是交易平台</div>
+            <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--accent-bright)">→ 点评的独特资产：14年数据库 + 商户生态 + 消费闭环</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 3: 竞品对比视图 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 3 · 30分钟</div>
+    <h2>竞品地图<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">点击切换竞品，对比四个平台的内容激励策略</span></h2>
+
+    <div class="comp-section fade-in">
+      <div class="comp-tabs">
+        <button class="comp-tab active" onclick="switchComp('xiaohongshu',this)">📕 小红书笔记</button>
+        <button class="comp-tab" onclick="switchComp('douyin',this)">🎵 抖音探店</button>
+        <button class="comp-tab" onclick="switchComp('google',this)">🗺️ Google Maps</button>
+        <button class="comp-tab" onclick="switchComp('yelp',this)">⭐ Yelp</button>
+      </div>
+
+      <div class="comp-panel active" id="comp-xiaohongshu">
+        <div class="comp-panel-inner">
+          <div class="comp-name">📕 小红书</div>
+          <div class="comp-tagline">泛生活方式社区 · 人设驱动型内容</div>
+          <div class="comp-row"><span class="row-label">内容形态</span><span class="row-value">图文/视频笔记</span></div>
+          <div class="comp-row"><span class="row-label">激励方式</span><span class="row-highlight">流量分配 + 商业变现（接广告/带货）</span></div>
+          <div class="comp-row"><span class="row-label">核心差异</span><span class="row-value">「人人都是博主」——内容即人设，分享即自我表达</span></div>
+          <div class="comp-row"><span class="row-label">点评能学吗</span><span class="row-value" style="color:var(--amber)">⚠️ 不能照搬流量分配体系——点评没有内容Feed，用户心智是「查评价」而非「刷内容」</span></div>
+        </div>
+      </div>
+
+      <div class="comp-panel" id="comp-douyin">
+        <div class="comp-panel-inner">
+          <div class="comp-name">🎵 抖音探店</div>
+          <div class="comp-tagline">短视频娱乐平台 · 达人经济驱动</div>
+          <div class="comp-row"><span class="row-label">内容形态</span><span class="row-value">短视频探店</span></div>
+          <div class="comp-row"><span class="row-label">激励方式</span><span class="row-highlight">流量 + 电商分佣 + 团购带货</span></div>
+          <div class="comp-row"><span class="row-label">核心差异</span><span class="row-value">「探店=内容创作职业」——娱乐化表达，算法推荐决定曝光</span></div>
+          <div class="comp-row"><span class="row-label">点评能学吗</span><span class="row-value" style="color:var(--amber)">⚠️ 娱乐化与点评的「工具属性」冲突——用户打开点评是要做消费决策，不是来娱乐</span></div>
+        </div>
+      </div>
+
+      <div class="comp-panel" id="comp-google">
+        <div class="comp-panel-inner">
+          <div class="comp-name">🗺️ Google Maps</div>
+          <div class="comp-tagline">地图工具 · 功能性激励</div>
+          <div class="comp-row"><span class="row-label">内容形态</span><span class="row-value">星级 + 文字 + 图片评价</span></div>
+          <div class="comp-row"><span class="row-label">激励方式</span><span class="row-highlight">Local Guide 等级体系 + 功能权益（早期访问、徽章）</span></div>
+          <div class="comp-row"><span class="row-label">核心差异</span><span class="row-value">「帮助他人导航世界」——工具属性强，评价是地理位置信息的补充</span></div>
+          <div class="comp-row"><span class="row-label">点评能学吗</span><span class="row-value" style="color:var(--green-bright)">✅ Local Guide等级体系的设计思路——用内容贡献量定义身份，而非消费金额</span></div>
+        </div>
+      </div>
+
+      <div class="comp-panel" id="comp-yelp">
+        <div class="comp-panel-inner">
+          <div class="comp-name">⭐ Yelp</div>
+          <div class="comp-tagline">本地生活点评 · 社区认同驱动</div>
+          <div class="comp-row"><span class="row-label">内容形态</span><span class="row-value">长文评价</span></div>
+          <div class="comp-row"><span class="row-label">激励方式</span><span class="row-highlight">Elite Squad 精英身份 + 线下活动 + 社区认同</span></div>
+          <div class="comp-row"><span class="row-label">核心差异</span><span class="row-value">「成为Elite是一种荣誉」——精英圈子文化，社区归属感极强</span></div>
+          <div class="comp-row"><span class="row-label">点评能学吗</span><span class="row-value" style="color:var(--green-bright)">✅ Elite社群运营思路——创建「点评鉴赏家」身份，线下活动增强归属感</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 4: 差异化机会矩阵 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 4 · 30分钟</div>
+    <h2>差异化机会矩阵<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">点评的独特机会到底在哪？</span></h2>
+
+    <div class="matrix-container fade-in">
+      <div class="matrix-bg"></div>
+      <div class="matrix-axis-x"></div>
+      <div class="matrix-axis-y"></div>
+      <div class="matrix-label top" style="color:var(--accent-bright)">▲ 高质量内容</div>
+      <div class="matrix-label bottom" style="color:var(--text-quaternary)">▼ 低质量内容</div>
+      <div class="matrix-label left">◀ 高门槛</div>
+      <div class="matrix-label right">低门槛 ▶</div>
+
+      <div class="matrix-dot" style="top:20%;left:75%" title="小红书">
+        <div class="matrix-dot-tooltip">小红书 · 流量激励</div>
+      </div>
+      <div class="matrix-dot" style="top:75%;left:20%" title="抖音">
+        <div class="matrix-dot-tooltip">抖音 · 流量+电商</div>
+      </div>
+      <div class="matrix-dot" style="top:25%;left:25%" title="Yelp">
+        <div class="matrix-dot-tooltip">Yelp · 社区身份</div>
+      </div>
+      <div class="matrix-dot" style="top:35%;left:55%" title="机会">
+        <div class="matrix-dot-tooltip">⭐ 点评的独特机会</div>
+      </div>
+
+      <div class="matrix-zone q1"><span class="zone-label">第一象限</span><br>高门槛 × 高质量<br>→ Yelp式精英路线<br><span style="color:var(--text-quaternary);font-size:0.65rem">点评可局部借鉴</span></div>
+      <div class="matrix-zone q2"><span class="zone-label">第二象限</span><br>高门槛 × 低质量<br>→ 不可持续区域<br><span style="color:var(--text-quaternary);font-size:0.65rem">避免进入</span></div>
+      <div class="matrix-zone q3"><span class="zone-label">第三象限</span><br>低门槛 × 低质量<br>→ 抖音式流量驱动<br><span style="color:var(--text-quaternary);font-size:0.65rem">点评不适合</span></div>
+      <div class="matrix-zone q4"><span class="zone-label">第四象限</span><br>低门槛 × 高质量<br>→ ⭐ 点评的独特机会！<br><span style="color:var(--green-bright);font-size:0.68rem">身份激励+结构化引导</span></div>
+    </div>
+
+    <div class="blockquote fade-in" style="margin-top:2rem">
+      <strong>🎯 核心判断：</strong>点评不能也不该走「流量激励」路线（没有内容Feed，用户心智不匹配）。点评的独特资产是<strong>14年真实评价数据库 + 商户生态 + 消费闭环</strong>。机会在于：用<strong>身份激励（内容贡献者身份）+ 工具降低门槛（结构化/AI辅助评价）</strong>，在低门槛区域做出高质量内容。
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ HOMEWORK ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>本周作业</div>
+    <h2>课后实战任务</h2>
+
+    <div class="homework-card fade-in">
+      <h3>📝 竞品分析作业</h3>
+      <ul>
+        <li><strong>完成一份竞品分析报告</strong>（≥1000字），结构：</li>
+        <li>① 竞品选择理由（至少选2个竞品，说明为什么选它们）</li>
+        <li>② 按四个维度逐个分析（内容贡献者/激励方式/对质量的影响/点评可学什么）</li>
+        <li>③ 差异化机会矩阵（点评应该在哪做差异化？哪块不能碰？）</li>
+        <li>④ <strong>一个核心假设</strong>："如果点评做了XXX，可能会发生YYY"（这是你下周产品设计的基础）</li>
+        <li>截止：周六中午12:00前提交，周六晚19:00一对一评审</li>
+      </ul>
+    </div>
+
+    <div class="homework-card fade-in" style="margin-top:1rem;background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,rgba(245,158,11,0.01) 100%);border-color:rgba(245,158,11,0.15)">
+      <h3>🔍 下周预告：产品设计与激励规则</h3>
+      <p style="font-size:0.9rem;color:var(--text-secondary);position:relative">基于你的竞品分析和核心假设，下周我们将进入设计阶段——设计激励规则、评价编辑器交互、身份体系。准备好你的差异化假设！</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>互联派 · 产品经理求职训练营 · 大众点评评价激励项目</p>
+    <p class="muted" style="margin-top:0.25rem">第2周 / 共5周 · Chenbo 制作</p>
+  </div>
+</footer>
+
+<script>
+/* Progress */
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width=(st/sh)*100+'%';
+});
+
+/* Fade */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelector('.hero-content').classList.add('visible'),100);
+
+/* Competitor Tabs */
+function switchComp(name,btn){
+  document.querySelectorAll('.comp-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.comp-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('comp-'+name).classList.add('active');
+}
+
+/* Edit Mode */
+let editMode=false;
+const editableSelectors='h1, h2, h3, p, .comp-name, .comp-tagline, .row-label, .row-value, .row-highlight, .dim-label, .dim-item, .zone-label, .blockquote, .hero-kicker, .homework-card li, .card-number, .flip-hint, .footer p, .footer .muted, .toolbar-label, .section-badge, .hero-scroll, .hero-meta span';
+
+function toggleEditMode(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  document.getElementById('editToolbar').classList.toggle('editing',editMode);
+  document.getElementById('editToggle').classList.toggle('active',editMode);
+  document.getElementById('editIcon').textContent=editMode?'✅':'✏️';
+  document.getElementById('editText').textContent=editMode?'退出编辑':'编辑模式';
+  document.querySelectorAll(editableSelectors).forEach(el=>{
+    if(editMode)el.setAttribute('contenteditable','true');
+    else el.removeAttribute('contenteditable');
+  });
+  if(editMode)document.activeElement.blur();
+}
+
+function saveHTML(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  clone.body.classList.remove('edit-mode');
+  const tb=clone.querySelector('#editToolbar');
+  if(tb)tb.classList.remove('editing');
+  const tg=clone.querySelector('#editToggle');
+  if(tg)tg.classList.remove('active');
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const now=new Date();
+  const ts=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  a.href=url;a.download=`${ts}_W2_竞品分析与差异化定位_已编辑.html`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  const toast=document.getElementById('saveToast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),2000);
+}
+
+document.addEventListener('keydown',e=>{
+  if((e.key==='e'||e.key==='E')&&!editMode&&document.activeElement.contentEditable!=='true'){e.preventDefault();toggleEditMode();}
+  if(e.key==='Escape'&&editMode){editMode=false;toggleEditMode();}
+});
+</script>
+</body>
+</html>

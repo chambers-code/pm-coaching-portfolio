@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W1 用户调研与需求分析 · 大众点评评价激励</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:#08090a;color:#d0d6e0;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+:root{
+  --bg-deep:#08090a;--bg-panel:#0f1011;--bg-surface:#191a1b;--bg-hover:#28282c;
+  --text-primary:#f7f8f8;--text-secondary:#d0d6e0;--text-tertiary:#8a8f98;--text-quaternary:#62666d;
+  --accent:#5e6ad2;--accent-bright:#7170ff;--accent-hover:#828fff;--accent-glow:rgba(94,106,210,0.2);
+  --green:#27a644;--green-bright:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --border-subtle:rgba(255,255,255,0.05);--border-standard:rgba(255,255,255,0.08);
+  --radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:22px;
+  --max-width:1100px;
+}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:600;letter-spacing:-0.04em;color:var(--text-primary);line-height:1.15}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);line-height:1.2}
+h3{font-size:1.2rem;font-weight:600;color:var(--text-primary)}
+.accent-text{color:var(--accent-bright)}
+.muted{color:var(--text-tertiary)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-quaternary)}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3rem,7vw,5rem) 0;position:relative}
+.section-divider{height:1px;background:var(--border-subtle);max-width:var(--max-width);margin:0 auto}
+
+/* Badge */
+.section-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;font-size:0.75rem;font-weight:500;color:var(--accent-bright);background:rgba(94,106,210,0.08);border:1px solid rgba(94,106,210,0.2);margin-bottom:1rem}
+.section-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-bright)}
+
+/* Hero */
+.hero-section{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(94,106,210,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-kicker{display:inline-block;padding:6px 16px;border-radius:9999px;font-size:0.8rem;font-weight:500;color:var(--accent-bright);background:rgba(94,106,210,0.1);border:1px solid rgba(94,106,210,0.2);margin-bottom:2rem}
+.hero-title{margin-bottom:1.5rem}
+.hero-subtitle{font-size:1.1rem;color:var(--text-tertiary);line-height:1.7;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-meta{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-size:0.85rem;color:var(--text-quaternary)}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:0.75rem;color:var(--text-quaternary);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{opacity:0.4;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(8px)}}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:2rem}
+.method-card{background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.75rem;transition:all 0.3s;cursor:default}
+.method-card:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.method-card .method-icon{font-size:2rem;margin-bottom:1rem}
+.method-card h3{font-size:1.05rem;margin-bottom:0.5rem}
+.method-card .method-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent-bright);margin-bottom:0.5rem}
+.method-card p{font-size:0.88rem;color:var(--text-tertiary);line-height:1.65}
+.method-card .dp-example{margin-top:1rem;padding:0.75rem;background:rgba(94,106,210,0.06);border-radius:var(--radius-sm);font-size:0.82rem;color:var(--text-secondary);line-height:1.55;border-left:2px solid rgba(94,106,210,0.3)}
+
+/* Expandable Tree */
+.tree-section{margin-top:2rem}
+.tree-node{margin-bottom:0.5rem}
+.tree-toggle{display:flex;align-items:center;gap:0.5rem;padding:0.85rem 1rem;background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;font-size:0.95rem;color:var(--text-secondary);width:100%;text-align:left;transition:all 0.2s}
+.tree-toggle:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.tree-toggle .arrow{transition:transform 0.3s;font-size:0.7rem;color:var(--text-quaternary)}
+.tree-toggle.open .arrow{transform:rotate(90deg)}
+.tree-toggle .tree-label{font-weight:500;color:var(--text-primary)}
+.tree-toggle .tree-count{font-size:0.75rem;color:var(--text-quaternary);margin-left:auto}
+.tree-children{max-height:0;overflow:hidden;margin-left:2rem;border-left:1px solid var(--border-subtle);padding:0 0 0 1.5rem;transition:max-height 0.4s ease,padding 0.4s ease,opacity 0.3s ease;opacity:0}
+.tree-children.open{max-height:800px;padding:0.5rem 0 0.5rem 1.5rem;opacity:1}
+.tree-toggle.open{background:rgba(94,106,210,0.06);border-color:rgba(94,106,210,0.2)}
+.tree-leaf{padding:0.6rem 0.8rem;margin-bottom:0.25rem;font-size:0.85rem;color:var(--text-tertiary);border-radius:var(--radius-sm);transition:all 0.2s;display:flex;align-items:flex-start;gap:0.5rem}
+.tree-leaf:hover{background:rgba(94,106,210,0.06);color:var(--text-secondary)}
+.tree-leaf .leaf-icon{flex-shrink:0;margin-top:2px}
+.tree-leaf .leaf-tag{font-size:0.68rem;padding:2px 6px;border-radius:4px;font-weight:500;flex-shrink:0}
+
+/* Quiz / Interaction */
+.quiz-block{background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem;margin-top:1.5rem}
+.quiz-block h3{font-size:1.1rem;margin-bottom:0.5rem}
+.quiz-scenario{padding:1rem;background:rgba(94,106,210,0.05);border-radius:var(--radius-sm);margin-bottom:1.25rem;font-size:0.9rem;color:var(--text-secondary);line-height:1.7;border:1px solid rgba(94,106,210,0.12)}
+.quiz-scenario .speaker{color:var(--accent-bright);font-weight:600;font-size:0.8rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.65rem}
+.quiz-option{display:flex;align-items:center;gap:0.75rem;padding:0.9rem 1rem;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);cursor:pointer;transition:all 0.2s;background:transparent;font-family:inherit;font-size:0.9rem;color:var(--text-secondary);text-align:left;width:100%}
+.quiz-option:hover{background:rgba(255,255,255,0.03);border-color:var(--border-standard)}
+.quiz-option.selected{background:rgba(94,106,210,0.08);border-color:rgba(94,106,210,0.3);color:var(--text-primary)}
+.quiz-option.correct{background:rgba(39,166,68,0.1);border-color:rgba(39,166,68,0.3);color:var(--green-bright)}
+.quiz-option .letter{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;border:1px solid var(--border-standard);color:var(--text-quaternary)}
+.quiz-option.selected .letter{background:var(--accent);border-color:var(--accent);color:#fff}
+.quiz-feedback{margin-top:1rem;padding:0.8rem 1rem;border-radius:var(--radius-sm);font-size:0.85rem;display:none;opacity:0;transform:translateY(-6px);transition:opacity 0.3s ease,transform 0.3s ease}
+.quiz-feedback.show{display:block;opacity:1;transform:translateY(0)}
+.quiz-feedback.info{background:rgba(94,106,210,0.08);border:1px solid rgba(94,106,210,0.2);color:var(--text-secondary)}
+
+/* Homework Card */
+.homework-card{background:linear-gradient(135deg,rgba(94,106,210,0.08) 0%,rgba(94,106,210,0.02) 100%);border:1px solid rgba(94,106,210,0.15);border-radius:var(--radius-lg);padding:2rem;margin-top:2rem;position:relative;overflow:hidden}
+.homework-card::before{content:'';position:absolute;top:0;right:0;width:150px;height:150px;background:radial-gradient(circle,rgba(94,106,210,0.1) 0%,transparent 70%);pointer-events:none}
+.homework-card h3{display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;position:relative}
+.homework-card ul{list-style:none;position:relative}
+.homework-card li{padding:0.5rem 0 0.5rem 1.5rem;font-size:0.9rem;color:var(--text-secondary);position:relative}
+.homework-card li::before{content:'•';position:absolute;left:0;color:var(--accent-bright);font-weight:bold}
+
+/* Quote */
+.blockquote{border-left:2px solid var(--accent);padding:1rem 1.5rem;margin:1.5rem 0;font-size:1.1rem;color:var(--text-secondary);line-height:1.7;background:rgba(94,106,210,0.04);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.blockquote strong{color:var(--accent-bright)}
+
+/* Two Column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+@media(max-width:768px){.two-col{grid-template-columns:1fr}}
+
+/* Progress */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--accent-bright);z-index:300;transition:width 0.1s linear}
+
+/* Edit Toolbar */
+.edit-toolbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(15,16,17,0.95);backdrop-filter:blur(12px);border:1px solid var(--border-standard);border-radius:14px;padding:8px 16px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:border-color 0.3s,box-shadow 0.3s}
+.edit-toolbar.editing{border-color:rgba(245,158,11,0.4);box-shadow:0 8px 32px rgba(245,158,11,0.15)}
+.edit-toolbar .toolbar-label{font-size:13px;color:var(--text-quaternary);margin-right:4px}
+.edit-toolbar .toolbar-btn{padding:7px 16px;border-radius:8px;border:1px solid var(--border-standard);background:transparent;color:var(--text-tertiary);font-size:13px;font-family:inherit;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.edit-toolbar .toolbar-btn:hover{background:rgba(255,255,255,0.04);color:var(--text-primary);border-color:rgba(255,255,255,0.12)}
+.edit-toolbar .toolbar-btn.active{background:rgba(245,158,11,0.12);color:#fbbf24;border-color:rgba(245,158,11,0.35)}
+.edit-toolbar .toolbar-btn.save-btn{background:rgba(94,106,210,0.1);color:var(--accent-bright);border-color:rgba(94,106,210,0.25)}
+.edit-toolbar .toolbar-btn.save-btn:hover{background:rgba(94,106,210,0.18);border-color:rgba(94,106,210,0.4)}
+.edit-toolbar .toolbar-divider{width:1px;height:20px;background:var(--border-standard)}
+.edit-toolbar .save-toast{font-size:12px;color:var(--green-bright);opacity:0;transition:opacity 0.3s;white-space:nowrap}
+.edit-toolbar .save-toast.show{opacity:1}
+body.edit-mode [contenteditable="true"]{outline:1px dashed rgba(245,158,11,0.3);outline-offset:4px;border-radius:4px;cursor:text;transition:outline-color 0.2s,background 0.2s}
+body.edit-mode [contenteditable="true"]:hover{outline-color:rgba(245,158,11,0.6);background:rgba(245,158,11,0.03)}
+body.edit-mode [contenteditable="true"]:focus{outline:2px solid #f59e0b;outline-offset:4px;background:rgba(245,158,11,0.05)}
+
+/* Footer */
+.footer{text-align:center;padding:3rem 1rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-quaternary)}
+
+/* Fade */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-meta{gap:1rem}
+  .card-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Edit Toolbar -->
+<div class="edit-toolbar" id="editToolbar">
+  <span class="toolbar-label">🛠</span>
+  <button class="toolbar-btn" id="editToggle" onclick="toggleEditMode()">
+    <span id="editIcon">✏️</span>
+    <span id="editText">编辑模式</span>
+  </button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn save-btn" onclick="saveHTML()">💾 另存为</button>
+  <span class="save-toast" id="saveToast">✓ 已保存</span>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero-section section" id="sec-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-kicker">📋 第1周 · 用户调研与需求分析</div>
+    <h1 class="hero-title">
+      你确定你知道<br><span class="accent-text">用户为什么不写评价</span>吗？
+    </h1>
+    <p class="hero-subtitle">
+      产品经理的第一课不是画原型，不是写PRD——<br>
+      是<strong style="color:var(--text-primary)">放下假设，走进用户的真实世界</strong>。
+    </p>
+    <div class="hero-meta">
+      <span>📅 周日 19:00-21:00</span>
+      <span>⏰ 120 分钟</span>
+      <span>🎯 用户调研方法论</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ 开始探索 ↓</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 1: 调研方法 ═══════════════ -->
+<section class="section" id="sec-methods">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 1 · 30分钟</div>
+    <h2>产品经理怎么理解用户？<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">不是「问用户想要什么」，而是观察他们在什么场景下、遇到了什么阻碍</span></h2>
+
+    <div class="card-grid">
+      <div class="method-card fade-in">
+        <div class="method-icon">👀</div>
+        <div class="method-label">方法一</div>
+        <h3>行为观察法</h3>
+        <p>不是问用户"你觉得怎么样"，而是<strong style="color:var(--text-primary)">看着他怎么做</strong>。用户在自然状态下的行为，远比他们说出来的更真实。</p>
+        <div class="dp-example">
+          <strong style="color:var(--accent-bright)">📍 大众点评场景：</strong><br>
+          打开点评App → 看首页推荐 → 你为什么会点这条评价看？哪些信息让你信任它？看评论时你眼球先落在哪里？
+        </div>
+      </div>
+
+      <div class="method-card fade-in">
+        <div class="method-icon">🎯</div>
+        <div class="method-label">方法二</div>
+        <h3>关键事件法</h3>
+        <p>让用户回忆<strong style="color:var(--text-primary)">一次极端体验</strong>——最好或最差的那次。极端事件能暴露用户最深层的动机和情绪。</p>
+        <div class="dp-example">
+          <strong style="color:var(--accent-bright)">📍 大众点评场景：</strong><br>
+          "你写过的最长的一条评价，是在什么情况下写的？" → 用5-Why一直追问到根因。你会发现用户自己都没意识到的动机。
+        </div>
+      </div>
+
+      <div class="method-card fade-in">
+        <div class="method-icon">📊</div>
+        <div class="method-label">方法三</div>
+        <h3>问卷调查法</h3>
+        <p>验证假设，量化趋势。<strong style="color:var(--text-primary)">先有假设再做问卷</strong>，而不是用问卷来"发现"问题。</p>
+        <div class="dp-example">
+          <strong style="color:var(--accent-bright)">📍 大众点评场景：</strong><br>
+          假设"用户不写是因为觉得没人看" → 设计3道选择题发群里 → 发现80%的人选了"写了也没人赞"，验证了你的假设。
+        </div>
+      </div>
+    </div>
+
+    <div class="blockquote fade-in" style="margin-top:2.5rem">
+      <strong>💡 记住：</strong>用户调研不是收集需求清单，而是理解<strong>「用户在什么场景下、产生了什么动机、遇到了什么阻碍」</strong>。调研之前，先写下你的假设——然后让用户的真实行为来检验它。
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 2: 动机三层模型 ═══════════════ -->
+<section class="section" id="sec-motivation">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 2 · 40分钟</div>
+    <h2>评价行为动机三层模型<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">点击每一层展开，看用户在评价前的真实心理活动</span></h2>
+
+    <div class="tree-section fade-in">
+      <!-- Layer 1 -->
+      <div class="tree-node">
+        <button class="tree-toggle" onclick="toggleTree(this)">
+          <span class="arrow">▶</span>
+          <span class="tree-label">🔔 第一层：外部触发</span>
+          <span class="tree-count">是什么「推」了用户一把？</span>
+        </button>
+        <div class="tree-children">
+          <div class="tree-leaf"><span class="leaf-icon">✅</span> 消费后弹窗提醒——"刚吃完这家，写条评价吧"<span class="leaf-tag" style="background:rgba(39,166,68,0.12);color:var(--green-bright)">有效</span></div>
+          <div class="tree-leaf"><span class="leaf-icon">⚠️</span> 商家送券/送菜求好评——激励了用户，但也催生了水评价<span class="leaf-tag" style="background:rgba(245,158,11,0.12);color:var(--amber)">灰色地带</span></div>
+          <div class="tree-leaf"><span class="leaf-icon">✅</span> 朋友点赞/评论带来的社交反馈——「有人看我的评价了」<span class="leaf-tag" style="background:rgba(39,166,68,0.12);color:var(--green-bright)">强激励</span></div>
+        </div>
+      </div>
+
+      <!-- Layer 2 -->
+      <div class="tree-node">
+        <button class="tree-toggle" onclick="toggleTree(this)">
+          <span class="arrow">▶</span>
+          <span class="tree-label">❤️ 第二层：内在动机</span>
+          <span class="tree-count">用户「自己为什么想写」？</span>
+        </button>
+        <div class="tree-children">
+          <div class="tree-leaf"><span class="leaf-icon">📝</span> <strong style="color:var(--text-primary)">记录生活：</strong>"以后自己还能回看，这家的这道菜真好吃"</div>
+          <div class="tree-leaf"><span class="leaf-icon">🛡️</span> <strong style="color:var(--text-primary)">帮助他人：</strong>"帮别人避雷，这家态度太差了"</div>
+          <div class="tree-leaf"><span class="leaf-icon">👑</span> <strong style="color:var(--text-primary)">表达自我：</strong>"我是美食专家，我懂吃，听我的没错"</div>
+          <div class="tree-leaf"><span class="leaf-icon">🤝</span> <strong style="color:var(--text-primary)">互惠心理：</strong>"看了别人那么多评价，我也该贡献一点"</div>
+        </div>
+      </div>
+
+      <!-- Layer 3 -->
+      <div class="tree-node">
+        <button class="tree-toggle" onclick="toggleTree(this)">
+          <span class="arrow">▶</span>
+          <span class="tree-label">🚧 第三层：阻碍因素</span>
+          <span class="tree-count">是什么「拦住了」用户？</span>
+        </button>
+        <div class="tree-children">
+          <div class="tree-leaf"><span class="leaf-icon">😴</span> <strong style="color:var(--text-primary)">懒：</strong>写评价太麻烦了，要打字、要打分、要上传图片……算了</div>
+          <div class="tree-leaf"><span class="leaf-icon">😨</span> <strong style="color:var(--text-primary)">怕：</strong>写了差评商家打电话骚扰怎么办？个人信息安全吗？</div>
+          <div class="tree-leaf"><span class="leaf-icon">🤷</span> <strong style="color:var(--text-primary)">不值：</strong>写了也没人看，我写的评价有什么用呢？</div>
+          <div class="tree-leaf"><span class="leaf-icon">😵</span> <strong style="color:var(--text-primary)">不会：</strong>不知道写什么、怎么写——"我不是美食家，没资格评价"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blockquote fade-in" style="margin-top:2rem">
+      <strong>🔑 关键洞察：</strong>多数产品只关注了第一层（弹窗、送券），但<strong>真正让用户持续写评价的，是第二层的内在动机</strong>。而<strong>最大的机会在第三层——每减少一个阻碍，就多一批用户愿意开口</strong>。
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 3: 5-Why互动练习 ═══════════════ -->
+<section class="section" id="sec-5why">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 3 · 30分钟</div>
+    <h2>访谈核心技巧：5-Why 追问法<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">不断追问「为什么」，直到挖出用户自己都没意识到的根因</span></h2>
+
+    <div class="quiz-block fade-in" id="whyQuiz">
+      <h3>🎬 互动练习：如果你是PM，下一句问什么？</h3>
+      <div class="quiz-scenario" id="scenario1">
+        <p><span class="speaker">👤 用户（沉默消费者，用了点评3年但从没写过评价）：</span></p>
+        <p style="margin-top:0.5rem">"我不写评价……因为我觉得我写的没什么价值。我又不是那种很懂吃的人，写了也没人看。"</p>
+      </div>
+
+      <p style="font-size:0.85rem;color:var(--text-tertiary);margin-bottom:0.75rem"><strong style="color:var(--accent-bright)">第1问：</strong>作为PM，你会怎么追问？选一个最能深入挖掘的方向：</p>
+
+      <div class="quiz-options" id="whyOptions1">
+        <button class="quiz-option" data-next="a" onclick="advanceWhy(this,'a','whyOptions1','scenario1','feedback1')">
+          <span class="letter">A</span> "那你觉得什么样的人写的评价才有价值呢？"
+        </button>
+        <button class="quiz-option" data-next="b" onclick="advanceWhy(this,'b','whyOptions1','scenario1','feedback1')">
+          <span class="letter">B</span> "你平时会看别人的评价吗？看的时候心里怎么想？"
+        </button>
+        <button class="quiz-option" data-next="c" onclick="advanceWhy(this,'c','whyOptions1','scenario1','feedback1')">
+          <span class="letter">C</span> "如果现在给你10块钱让你写一条，你愿意写吗？"
+        </button>
+        <button class="quiz-option" data-next="d" onclick="advanceWhy(this,'d','whyOptions1','scenario1','feedback1')">
+          <span class="letter">D</span> "那你觉得点评应该怎么改，你才愿意写？"
+        </button>
+      </div>
+      <div class="quiz-feedback info" id="feedback1"></div>
+    </div>
+
+    <div class="blockquote fade-in" style="margin-top:2rem">
+      <strong>🎓 5-Why 心法：</strong><br>
+      ① 不问「你觉得产品应该怎么改」（用户不是PM）<br>
+      ② 追问「为什么」时保持好奇而非审问的语气<br>
+      ③ 追问到<strong>用户沉默了、开始真正思考</strong>的时候——你就挖到金矿了<br>
+      ④ 好的追问能让用户说出「你这么一问，我好像从来没想过这个问题……」
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ HOMEWORK ═══════════════ -->
+<section class="section" id="sec-homework">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>本周作业</div>
+    <h2>课后实战任务</h2>
+
+    <div class="homework-card fade-in">
+      <h3>📝 用户调研作业</h3>
+      <ul>
+        <li><strong>访谈 5-8 个大众点评用户</strong>，覆盖三类人群：<br>
+          <span style="color:var(--text-tertiary)">A类（重度评价者，10条以上）· B类（沉默消费者，从不写）· C类（偶尔写，只在极端好/坏时写）</span>
+        </li>
+        <li>使用<strong>5-Why追问法</strong>，每次访谈至少追问3层，录音并整理关键引语</li>
+        <li><strong>产出：</strong>用户访谈记录 + 动机分析报告（≥800字），必须包含：<br>
+          <span style="color:var(--text-tertiary)">① 三类用户的核心动机差异 · ② 最大的阻碍因素 · ③ 一个让你意外的发现</span>
+        </li>
+        <li>截止：周六中午12:00前提交，周六晚19:00一对一评审</li>
+      </ul>
+    </div>
+
+    <div class="homework-card fade-in" style="margin-top:1rem;background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,rgba(245,158,11,0.01) 100%);border-color:rgba(245,158,11,0.15)">
+      <h3>🔍 下周预告：竞品分析与差异化定位</h3>
+      <p style="font-size:0.9rem;color:var(--text-secondary);position:relative">提前看看小红书笔记功能、抖音探店视频、Google Maps的评价机制——带着「他们怎么激励用户贡献内容」这个问题去看。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>互联派 · 产品经理求职训练营 · 大众点评评价激励项目</p>
+    <p class="muted" style="margin-top:0.25rem">第1周 / 共5周 · Chenbo 制作</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════ PROGRESS BAR ═══════════════ */
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width=(st/sh)*100+'%';
+});
+
+/* ═══════════════ FADE IN ═══════════════ */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelector('.hero-content').classList.add('visible'),100);
+
+/* ═══════════════ TREE TOGGLE ═══════════════ */
+function toggleTree(btn){
+  btn.classList.toggle('open');
+  const children=btn.nextElementSibling;
+  if(children)children.classList.toggle('open');
+  const arrow=btn.querySelector('.arrow');
+  if(arrow)arrow.textContent=btn.classList.contains('open')?'▼':'▶';
+}
+
+/* ═══════════════ 5-WHY INTERACTION ═══════════════ */
+function advanceWhy(el,choice,optGroupId,scenarioId,feedbackId){
+  const parent=el.parentElement;
+  parent.querySelectorAll('.quiz-option').forEach(o=>{o.classList.remove('selected')});
+  el.classList.add('selected');
+  const fb=document.getElementById(feedbackId);
+  
+  const responses={
+    a:{text:'✅ <strong>好的追问！</strong>你正在挖掘用户的"自我效能感"——他认为自己不够格。第2问可以继续："那你觉得需要具备什么条件，一个人的评价才有价值？"这样你就能找到产品可以"赋能"用户的方向。<br><small style="color:var(--text-quaternary)">💡 你可以随时改选其他选项</small>',cls:'info show'},
+    b:{text:'⚠️ <strong>方向偏了。</strong>这个问题能了解用户行为，但没有追问"为什么你觉得没价值"这个核心痛点。更好的追问是A——顺着用户说的"我没价值"继续挖。<br><small style="color:var(--text-quaternary)">💡 你可以随时改选其他选项</small>',cls:'info show'},
+    c:{text:'❌ <strong>不要这样问。</strong>给钱是外部激励，而用户说的是"内在价值感缺失"。这个问题跳到了解决方案层。<br><small style="color:var(--text-quaternary)">💡 你可以随时改选其他选项</small>',cls:'info show'},
+    d:{text:'⚠️ <strong>问早了。</strong>用户不是PM，让用户设计方案得不到有效信息。你应该先追问"为什么觉得没价值"，把根因挖透。<br><small style="color:var(--text-quaternary)">💡 你可以随时改选其他选项</small>',cls:'info show'}
+  };
+  
+  fb.className='quiz-feedback '+responses[choice].cls;
+  fb.innerHTML=responses[choice].text;
+}
+
+/* ═══════════════ EDIT MODE ═══════════════ */
+let editMode=false;
+const editableSelectors='h1, h2, h3, p, .tree-label, .tree-count, .tree-leaf, .method-label, .dp-example, .speaker, .blockquote, .quiz-scenario p, .hero-kicker, .homework-card li, .homework-card p, .footer p, .footer .muted, .toolbar-label, .section-badge, .hero-scroll, .hero-meta span';
+
+function toggleEditMode(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  document.getElementById('editToolbar').classList.toggle('editing',editMode);
+  document.getElementById('editToggle').classList.toggle('active',editMode);
+  document.getElementById('editIcon').textContent=editMode?'✅':'✏️';
+  document.getElementById('editText').textContent=editMode?'退出编辑':'编辑模式';
+  document.querySelectorAll(editableSelectors).forEach(el=>{
+    if(editMode)el.setAttribute('contenteditable','true');
+    else el.removeAttribute('contenteditable');
+  });
+  if(editMode)document.activeElement.blur();
+}
+
+function saveHTML(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  clone.body.classList.remove('edit-mode');
+  const tb=clone.querySelector('#editToolbar');
+  if(tb)tb.classList.remove('editing');
+  const tg=clone.querySelector('#editToggle');
+  if(tg)tg.classList.remove('active');
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const now=new Date();
+  const ts=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  a.href=url;a.download=`${ts}_W1_用户调研与需求分析_已编辑.html`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  const toast=document.getElementById('saveToast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),2000);
+}
+
+document.addEventListener('keydown',e=>{
+  if((e.key==='e'||e.key==='E')&&!editMode&&document.activeElement.contentEditable!=='true'){e.preventDefault();toggleEditMode();}
+  if(e.key==='Escape'&&editMode){editMode=false;toggleEditMode();}
+});
+</script>
+</body>
+</html>

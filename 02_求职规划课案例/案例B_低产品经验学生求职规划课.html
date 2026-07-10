@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例B候选人 · 求职规划课</title>
+<style>
+:root {
+  --bg:#f0f2f5; --card:#fff; --navy:#0b1a30; --gold:#e8a817; --blue:#2563eb;
+  --emerald:#059669; --rose:#e11d48; --slate:#64748b; --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:#1e293b;-webkit-font-smoothing:antialiased}
+
+.nav{position:sticky;top:0;z-index:100;background:rgba(11,26,48,.94);backdrop-filter:blur(16px);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{color:var(--gold);font-weight:800;font-size:15px}
+.nav-links{display:flex;gap:4px;overflow-x:auto}
+.nav-links a{color:rgba(255,255,255,.55);text-decoration:none;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;transition:.2s}
+.nav-links a:hover,.nav-links a.on{color:#fff;background:rgba(255,255,255,.1)}
+
+.sec{padding:80px 24px}
+.sec-inner{max-width:880px;margin:0 auto}
+.sec-tag{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--blue);margin-bottom:12px}
+.sec-head{font-size:38px;font-weight:900;letter-spacing:-1px;margin-bottom:60px;color:#0f172a;line-height:1.2}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 20%,#1a2d4a 0%,#0b1a30 70%);color:#fff;position:relative;overflow:hidden;padding:100px 24px}
+.hero-inner{max-width:800px;text-align:center;position:relative;z-index:2}
+.hero .pre{font-size:15px;color:var(--gold);font-weight:700;letter-spacing:3px;margin-bottom:24px}
+.hero h1{font-size:64px;font-weight:900;line-height:1.1;margin-bottom:20px;letter-spacing:-2px}
+.hero h1 span{color:var(--gold)}
+.hero .sub{font-size:22px;color:rgba(255,255,255,.55);margin-bottom:24px;font-weight:400}
+.hero-quote{font-size:28px;font-weight:800;color:var(--gold);margin-bottom:48px;letter-spacing:-.5px;font-style:italic;text-shadow:0 2px 20px rgba(232,168,23,.2)}
+.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.hc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px}
+.hc .hci{font-size:36px;margin-bottom:12px}
+.hc h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.hc p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.6}
+.hc.highlight{background:rgba(232,168,23,.1);border-color:rgba(232,168,23,.2)}
+
+/* Profile */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.pcard.full{grid-column:1/-1}
+.pcard h3{font-size:18px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.prow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.prow .l{color:var(--slate)}.prow .v{font-weight:600;text-align:right}
+.tag{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;margin:2px 3px}
+.tag-b{background:#dbeafe;color:#1d4ed8}.tag-g{background:#fef3c7;color:#92400e}.tag-e{background:#d1fae5;color:#065f46}
+.esig{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #f1f5f9}
+.esig:last-child{border-bottom:none}
+.esig .ei{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ei.fin{background:#e0f2fe}.ei.cons{background:#fce7f3}.ei.prod{background:#d1fae5}.ei.biz{background:#fef3c7}
+.esig .et{font-size:14px;line-height:1.5}
+.esig .et strong{font-size:15px}
+
+/* Directions */
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dc{background:var(--card);border-radius:var(--radius);padding:36px;box-shadow:0 1px 3px rgba(0,0,0,.04);position:relative}
+.dc.prime{border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(232,168,23,.08)}
+.dc .rank{position:absolute;top:-16px;left:28px;padding:5px 16px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px}
+.rank.pri{background:var(--gold);color:#0f172a}.rank.sec{background:var(--blue);color:#fff}
+.rank.bak{background:#e2e8f0;color:#475569}.rank.skip{background:#ffe4e6;color:#be123c}
+.dc h3{font-size:24px;font-weight:900;margin:14px 0 8px}
+.dc .dsub{font-size:14px;color:var(--slate);margin-bottom:18px}
+.dc .dpts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dc .dpts li{font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;background:#f8fafc}
+.dc .dwhy{font-size:14px;color:var(--slate);line-height:1.7}
+.dc .dmatch{margin-top:16px;padding-top:14px;border-top:1px solid #f1f5f9;font-size:14px}
+.dc .dmatch b{color:var(--emerald)}
+.whybox{margin-top:32px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:40px}
+.whybox h3{font-size:22px;margin-bottom:24px}
+.whybox .why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center}
+.whybox .wg-item .wgn{font-size:48px;font-weight:900;color:var(--gold)}
+.whybox .wg-item .wgl{font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.5}
+
+/* Ability */
+.ability-grid{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+.radar-box{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ability-bars{display:flex;flex-direction:column;gap:12px}
+.abar{background:var(--card);border-radius:14px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.abar .ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.abar .ahn{font-weight:800;font-size:14px}
+.abar .ahs{font-size:22px;font-weight:900}
+.ahs.g{color:var(--emerald)}.ahs.y{color:var(--gold)}.ahs.r{color:var(--rose)}
+.abar .ab{height:6px;border-radius:3px;background:#f1f5f9;overflow:hidden}
+.abar .abf{height:100%;border-radius:3px;transition:width 1.2s ease}
+.weak-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.wc{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.04);border-left:4px solid var(--rose)}
+.wc h4{font-size:15px;font-weight:800;color:var(--rose);margin-bottom:8px}
+.wc .wi{font-size:13px;color:var(--slate);margin-bottom:10px}
+.wc .wf{font-size:13px;line-height:1.6}
+.wc .wf b{color:var(--emerald)}
+
+/* ─── FinPM Category Cards ─── */
+.cat-hint{text-align:center;font-size:14px;color:var(--slate);margin-bottom:24px}
+.cat-hint span{background:var(--gold);color:#0f172a;padding:2px 8px;border-radius:4px;font-weight:700}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.cc{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 1px 3px rgba(0,0,0,.04);text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s;border:2px solid transparent;position:relative}
+.cc:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.cc.reco{border-color:var(--gold)}
+.cc .ci{font-size:44px;margin-bottom:12px}
+.cc h4{font-size:16px;font-weight:800;margin-bottom:6px}
+.cc .cex{font-size:13px;color:var(--slate);margin-bottom:8px}
+.cc .cf{font-size:14px;font-weight:700}
+.cf.hi{color:var(--emerald)}.cf.mi{color:var(--gold)}
+.cc .cc-arrow{position:absolute;bottom:12px;right:16px;font-size:14px;color:var(--slate);opacity:.5;transition:opacity .2s}
+.cc:hover .cc-arrow{opacity:1}
+.cc.active{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+
+/* ─── Detail Panel ─── */
+.detail-panel{display:none;margin-bottom:40px;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);animation:fadeIn .3s ease}
+.detail-panel.open{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.dp-header{background:var(--navy);color:#fff;padding:32px;display:flex;align-items:center;gap:20px}
+.dp-header .dph-icon{font-size:52px}
+.dp-header .dph-info h3{font-size:26px;font-weight:900;margin-bottom:6px}
+.dp-header .dph-info .dph-sub{font-size:15px;color:rgba(255,255,255,.6)}
+.dp-close{background:rgba(255,255,255,.1);border:none;color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;margin-left:auto;transition:.2s}
+.dp-close:hover{background:rgba(255,255,255,.2)}
+.dp-body{padding:32px}
+.dp-section{margin-bottom:36px}
+.dp-section:last-child{margin-bottom:0}
+.dp-section h4{font-size:18px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dp-section h4 .dps-icon{font-size:22px}
+
+/* Daily work */
+.daily-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.daily-card{background:#f8fafc;border-radius:14px;padding:20px;text-align:center}
+.daily-card .dk-icon{font-size:32px;margin-bottom:8px}
+.daily-card .dk-title{font-weight:800;font-size:14px;margin-bottom:6px}
+.daily-card .dk-desc{font-size:13px;color:var(--slate);line-height:1.6}
+
+/* Company cards */
+.co-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.co-card{background:#f8fafc;border-radius:14px;padding:20px;border-left:3px solid var(--blue)}
+.co-card.reco-co{border-left-color:var(--gold)}
+.co-card .coname{font-weight:800;font-size:15px;margin-bottom:6px;color:#0f172a}
+.co-card .coinfo{font-size:13px;color:var(--slate);line-height:1.6;margin-bottom:12px}
+.co-card .cosalary{font-size:13px;font-weight:700;color:var(--emerald);margin-bottom:8px}
+.co-card .cojd{font-size:12px;color:var(--slate);line-height:1.7}
+.co-card .cojd b{color:#0f172a}
+
+/* Flow */
+.flow-box{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:40px}
+.flow-box h4{font-size:20px;font-weight:800;margin-bottom:24px}
+.flow-row{display:flex;gap:8px;align-items:center}
+.fs{flex:1;text-align:center;padding:20px 12px;border-radius:14px;background:#f8fafc;font-size:13px;font-weight:700}
+.fs .fsi{font-size:28px;margin-bottom:8px}
+.fs .fsd{font-weight:400;color:var(--slate);font-size:12px;margin-top:4px}
+.flow-arr{color:#cbd5e1;font-size:20px;flex-shrink:0}
+
+/* Company table */
+.co-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:40px}
+.co-table thead th{background:var(--navy);color:#fff;padding:16px;font-size:13px;font-weight:700;text-align:left}
+.co-table td{padding:14px 16px;border-bottom:1px solid #f1f5f9;font-size:14px}
+.co-table tr:last-child td{border-bottom:none}
+.lvl{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:800}
+.lvl-1{background:#fef3c7;color:#92400e}.lvl-2{background:#dbeafe;color:#1d4ed8}.lvl-3{background:#e0e7ff;color:#3730a3}
+
+/* Match */
+.match-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border-radius:var(--radius);padding:36px;border:1px solid #a7f3d0}
+.match-box h4{font-size:20px;font-weight:800;margin-bottom:20px;color:#065f46}
+.match-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #d1fae5;align-items:flex-start}
+.match-row:last-child{border-bottom:none}
+.match-row .my{flex:1;font-weight:700;font-size:14px;color:var(--emerald)}
+.match-row .mn{flex:1;font-weight:700;font-size:14px;color:#0f172a}
+.match-row .mw{flex:2;font-size:13px;color:var(--slate);line-height:1.6}
+
+/* Timeline */
+.tl{display:flex;flex-direction:column;gap:32px}
+.tw{position:relative;padding-left:44px}
+.tw::before{content:'';position:absolute;left:8px;top:6px;bottom:-32px;width:2px;background:#dbeafe}
+.tw:last-child::before{display:none}
+.tw::after{content:'';position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--blue);border:4px solid #dbeafe}
+.tw.cur::after{background:var(--gold);border-color:#fef3c7}
+.tw h4{font-size:20px;font-weight:900;margin-bottom:16px}
+.tw .tt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tw .ti{background:var(--card);border-radius:12px;padding:16px 20px;font-size:14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ti .td{width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;flex-shrink:0}
+
+/* Edit toolbar */
+.etb{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:200;display:flex;gap:8px;background:rgba(11,26,48,.92);backdrop-filter:blur(16px);padding:8px 18px;border-radius:30px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.etb button{background:transparent;border:none;color:#fff;padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.etb button:hover{background:rgba(255,255,255,.12)}
+.etb button.on{background:var(--gold);color:#0f172a}
+.eban{position:fixed;bottom:0;left:0;right:0;background:var(--gold);text-align:center;padding:10px;font-size:13px;font-weight:800;z-index:199;display:none}
+body.ed .eban{display:block}
+body.ed [data-e]{outline:2px dashed rgba(37,99,235,.4);outline-offset:2px;cursor:text}
+body.ed [data-e]:focus{outline:2px solid var(--blue)}
+.toast{position:fixed;top:120px;left:50%;transform:translateX(-50%);background:var(--emerald);color:#fff;padding:10px 28px;border-radius:24px;font-weight:800;font-size:14px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.s{opacity:1}
+
+@media(max-width:768px){
+  .hero h1{font-size:36px}
+  .hero-cards,.profile-grid,.dirs,.ability-grid,.cat-grid,.weak-grid,.tt,.daily-cards,.co-cards{grid-template-columns:1fr}
+  .flow-row{flex-direction:column}
+  .whybox .why-grid{grid-template-columns:repeat(2,1fr)}
+  .sec-head{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-brand">案例B候选人 · 求职规划</span>
+  <div class="nav-links">
+    <a href="#s1">结论</a><a href="#s2">画像</a><a href="#s3">方向</a><a href="#s4">能力</a><a href="#s5">金融PM</a><a href="#s6">计划</a>
+  </div>
+</nav>
+
+<div class="etb">
+  <button id="be" onclick="te()">✏️ 编辑</button>
+  <button onclick="sv()">💾 另存</button>
+</div>
+<div class="eban">编辑模式 · 点击文字修改 · Esc 退出</div>
+<div class="toast" id="toast"></div>
+
+<!-- ═══ S1 ═══ -->
+<section class="hero" id="s1">
+<div class="hero-inner">
+  <div class="pre">课前结论</div>
+  <h1 data-e>金融<span>×</span>产品<br>才是你的赛道</h1>
+  <p class="sub" data-e>剑桥经济学硕士 · 债券承做 · AI产品实践 → 金融科技产品经理</p>
+  <div class="hero-quote" data-e>你的武器不是"我做过产品"，而是"我懂金融业务"。</div>
+  <div class="hero-cards">
+    <div class="hc highlight"><div class="hci">🎯</div><h3 data-e>你不是"泛PM"的竞争者</h3><p data-e>你是"金融×产品"交叉赛道上的稀缺人才。简历在泛产品池里"还行"，在金融PM池里"难得"。</p></div>
+    <div class="hc"><div class="hci">💎</div><h3 data-e>最大武器</h3><p data-e>债券+信用分析+计量建模+经济学。全国应届生里同时有这四样的极少。</p></div>
+    <div class="hc"><div class="hci">💰</div><h3 data-e>薪资翻倍的关键</h3><p data-e>泛产品18-22k，金融科技第一梯队25-40k。方向选对，比什么都重要。</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ S2 ═══ -->
+<section class="sec" id="s2" style="background:#fff;">
+<div class="sec-inner">
+  <div class="sec-tag">PART 2</div>
+  <div class="sec-head" data-e>学生画像</div>
+  <div class="profile-grid">
+    <div class="pcard">
+      <h3>🎓 <span data-e>基本背景</span></h3>
+      <div class="prow"><span class="l">最高学历</span><span class="v" data-e>剑桥大学 经济学硕士（2026.10）</span></div>
+      <div class="prow"><span class="l">硕士GPA</span><span class="v" data-e>70/100（排名40/89）</span></div>
+      <div class="prow"><span class="l">本科</span><span class="v" data-e>华威大学 经济学 一等荣誉学位</span></div>
+      <div class="prow"><span class="l">语言</span><span class="v" data-e>英语近母语 · 中文母语</span></div>
+      <div class="prow"><span class="l">目标薪资</span><span class="v" data-e>22k+/月</span></div>
+      <div class="prow"><span class="l">时间线</span><span class="v" data-e>8月中下旬回国 · base天津</span></div>
+      <div class="prow"><span class="l">目标城市</span><span class="v"><span class="tag tag-b">上海</span><span class="tag tag-b">北京</span><span class="tag tag-b">深圳</span><span class="tag tag-b">杭州</span><span class="tag tag-b">广州</span></span></div>
+    </div>
+    <div class="pcard">
+      <h3>📋 <span data-e>求职现状</span></h3>
+      <div class="prow"><span class="l">首选行业</span><span class="v"><span class="tag tag-e">科技×Any</span><span class="tag tag-b">AI赛道</span></span></div>
+      <div class="prow"><span class="l">首选岗位</span><span class="v" data-e style="color:var(--rose);">不确定怎么定义 ⚠️</span></div>
+      <div class="prow"><span class="l">备选岗位</span><span class="v"><span class="tag tag-g">产品</span><span class="tag tag-b">运营</span><span class="tag tag-b">咨询</span><span class="tag tag-b">金融</span></span></div>
+      <div class="prow"><span class="l">最大困难</span><span class="v" data-e>薪资不够高 · 不确定适合什么岗能拿22k+</span></div>
+      <div class="prow"><span class="l">面试经历</span><span class="v" data-e>互联网 + 金融企业</span></div>
+      <div class="prow"><span class="l">内推</span><span class="v" data-e>未使用</span></div>
+      <div class="prow"><span class="l">社保</span><span class="v"><span class="tag tag-e">无 → 应届通道 ✓</span></span></div>
+    </div>
+    <div class="pcard full">
+      <h3>🔍 <span data-e>经历信号</span></h3>
+      <div class="esig"><div class="ei fin">🏦</div><div class="et"><strong data-e>恒泰长财证券 · 债券部实习</strong><br>公司债执行 · 信用分析 · 募集说明书 → <span class="tag tag-g">金融业务</span></div></div>
+      <div class="esig"><div class="ei cons">📊</div><div class="et"><strong data-e>Oxera Consulting · 经济咨询</strong><br>计量建模 · 行业对标 · 客户汇报 → <span class="tag tag-b">数据分析</span></div></div>
+      <div class="esig"><div class="ei prod">📱</div><div class="et"><strong data-e>居家健身App · AI 产品项目</strong><br>调研→PRD→Demo (v0+Codex) → <span class="tag tag-e">产品流程</span><span class="tag tag-b">AI实践</span></div></div>
+      <div class="esig"><div class="ei biz">💼</div><div class="et"><strong data-e>星禾教育BD + i-Teams咨询</strong><br>产品设计定价 + 15+利益方访谈 → <span class="tag tag-g">0→1</span><span class="tag tag-b">需求挖掘</span></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ S3 ═══ -->
+<section class="sec" id="s3">
+<div class="sec-inner">
+  <div class="sec-tag">PART 3</div>
+  <div class="sec-head" data-e>方向选择</div>
+  <div class="dirs">
+    <div class="dc prime"><div class="rank pri">🥇 主攻</div><h3 data-e>金融产品经理</h3><div class="dsub" data-e>Fintech PM · 互联网金融</div><ul class="dpts"><li>💰 25-40k</li><li>📉 竞争池小</li><li>🎓 专业壁垒高</li><li>📈 越老越值钱</li></ul><div class="dwhy" data-e>债券+信用分析+经济学，天然锁定金融PM。别人补这个至少半年。</div><div class="dmatch">⭐ <b data-e>极强匹配</b> · 推荐：<b data-e>信贷PM / 证券科技PM</b></div></div>
+    <div class="dc"><div class="rank sec">🥈 主攻二</div><h3 data-e>AI 产品经理</h3><div class="dsub" data-e>AI PM · 应用方向</div><ul class="dpts"><li>💎 薪资最顶</li><li>📱 Side Project直接加分</li><li>🔧 不要求CS背景</li></ul><div class="dwhy" data-e>AI应用层看重"用AI解决问题"。剑桥学历+AI项目=有力信号。</div><div class="dmatch">⭐ <b data-e>高匹配</b> · 金融PM优先，AI PM并行</div></div>
+    <div class="dc"><div class="rank bak">🔄 备选</div><h3 data-e>商业分析</h3><div class="dsub" data-e>BA · 战略分析</div><div class="dwhy" data-e>Oxera + i-Teams + 经济学 = 零成本备选。不需额外准备。</div><div class="dmatch">⭐ <b data-e>中高匹配</b> · 稳妥兜底</div></div>
+    <div class="dc"><div class="rank skip">⚠️ 不建议</div><h3 data-e>纯运营 / 市场</h3><div class="dwhy" data-e>与经济学训练和22k+薪资不匹配，稀释个人品牌。</div></div>
+  </div>
+  <div class="whybox">
+    <h3 data-e>五个理由：为什么金融PM是你的最优解</h3>
+    <div class="why-grid">
+      <div class="wg-item"><div class="wgn">🏰</div><div class="wgl" data-e>专业壁垒<br>别人补不了</div></div>
+      <div class="wg-item"><div class="wgn">🏊</div><div class="wgl" data-e>竞争池小<br>你是大鱼</div></div>
+      <div class="wg-item"><div class="wgn">💸</div><div class="wgl" data-e>薪资封顶高<br>25-40k</div></div>
+      <div class="wg-item"><div class="wgn">🛡️</div><div class="wgl" data-e>越老越吃香<br>非青春饭</div></div>
+      <div class="wg-item"><div class="wgn">📝</div><div class="wgl" data-e>简历零成本<br>不用编造</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ S4 ═══ -->
+<section class="sec" id="s4" style="background:#fff;">
+<div class="sec-inner">
+  <div class="sec-tag">PART 4</div>
+  <div class="sec-head" data-e>能力评估</div>
+  <div class="ability-grid">
+    <div class="radar-box"><canvas id="rc" width="280" height="280"></canvas></div>
+    <div class="ability-bars">
+      <div class="abar"><div class="ah"><span class="ahn" data-e>学历与专业</span><span class="ahs g">5</span></div><div class="ab"><div class="abf" style="width:100%;background:var(--emerald)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>金融领域知识</span><span class="ahs g">4</span></div><div class="ab"><div class="abf" style="width:80%;background:var(--emerald)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>英语与国际化</span><span class="ahs g">5</span></div><div class="ab"><div class="abf" style="width:100%;background:var(--emerald)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>数据分析能力</span><span class="ahs g">4</span></div><div class="ab"><div class="abf" style="width:80%;background:var(--blue)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>相关经历</span><span class="ahs y">3</span></div><div class="ab"><div class="abf" style="width:60%;background:var(--gold)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>产品方法论</span><span class="ahs r">2</span></div><div class="ab"><div class="abf" style="width:40%;background:var(--rose)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>跨职能协作</span><span class="ahs r">2</span></div><div class="ab"><div class="abf" style="width:40%;background:var(--rose)"></div></div></div>
+      <div class="abar"><div class="ah"><span class="ahn" data-e>面试准备度</span><span class="ahs r">2</span></div><div class="ab"><div class="abf" style="width:40%;background:var(--rose)"></div></div></div>
+    </div>
+  </div>
+  <div class="weak-grid">
+    <div class="wc"><h4 data-e>🔴 无正式产品实习</h4><div class="wi" data-e>简历关可能被过滤</div><div class="wf" data-e><b>→</b> Side Project补充用户验证+数据指标 · 找远程产品实习 · 用债券跨部门故事类比</div></div>
+    <div class="wc"><h4 data-e>🔴 产品方法论弱</h4><div class="wi" data-e>"怎么排优先级"可能卡住</div><div class="wf" data-e><b>→</b> 深度拆解2-3款金融产品写竞品分析 · 学RICE/AB测试框架</div></div>
+    <div class="wc"><h4 data-e>🟡 缺跨职能协作证据</h4><div class="wi" data-e>"跟工程师怎么协作？"</div><div class="wf" data-e><b>→</b> 参加黑客松体验协作 · 用BD/债券跨部门故事类比</div></div>
+    <div class="wc"><h4 data-e>🟡 简历表达偏"执行"</h4><div class="wi" data-e>读起来像"做了什么"而非"解决了什么"</div><div class="wf" data-e><b>→</b> 每条经历加"为什么做→怎么判断→什么改变" · 补充数据思维</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ S5: FinPM ═══ -->
+<section class="sec" id="s5">
+<div class="sec-inner">
+  <div class="sec-tag">PART 5 · 重头戏</div>
+  <div class="sec-head" data-e>金融产品经理</div>
+
+  <div style="background:linear-gradient(135deg,#0c4a6e,#0f172a);border-radius:var(--radius);padding:48px;color:#fff;margin-bottom:40px;position:relative;overflow:hidden">
+    <h3 style="font-size:28px;font-weight:900;margin-bottom:16px" data-e>一句话理解金融PM</h3>
+    <div style="font-size:18px;line-height:1.8;max-width:650px" data-e><mark style="background:rgba(232,168,23,.35);color:#fff;padding:2px 8px;border-radius:4px">在合规、风控、资金的边界里，用产品方法解决金融场景下的用户问题。</mark><br><br>跟互联网PM最大的区别：你的"边界条件"不是服务器成本，而是<strong>监管、安全和风险</strong>。这恰恰是你有优势的地方——你在债券部见过真实的金融约束。</div>
+  </div>
+
+  <div class="cat-hint" data-e>👆 <span>点击卡片</span> 查看每个方向的日常工作、头部公司和真实岗位</div>
+
+  <!-- 6 Category Cards -->
+  <div class="cat-grid" id="catGrid">
+    <div class="cc" data-cat="payment"><div class="ci">💳</div><h4>支付产品</h4><div class="cex">支付宝 · 微信支付 · 跨境</div><div class="cf hi">⭐⭐⭐ 强</div><div class="cc-arrow">→</div></div>
+    <div class="cc reco" data-cat="credit"><div class="ci">🏠</div><h4>信贷产品 ⭐</h4><div class="cex">借呗 · 微粒贷 · 白条</div><div class="cf hi">⭐⭐⭐⭐⭐ 极强</div><div class="cc-arrow">→</div></div>
+    <div class="cc" data-cat="wealth"><div class="ci">📈</div><h4>财富理财</h4><div class="cex">余额宝 · 天天基金</div><div class="cf hi">⭐⭐⭐⭐ 强</div><div class="cc-arrow">→</div></div>
+    <div class="cc" data-cat="insurance"><div class="ci">🛡️</div><h4>保险科技</h4><div class="cex">众安 · 水滴</div><div class="cf mi">⭐⭐⭐ 中</div><div class="cc-arrow">→</div></div>
+    <div class="cc reco" data-cat="securities"><div class="ci">📊</div><h4>证券科技 ⭐</h4><div class="cex">华泰涨乐 · 富途</div><div class="cf hi">⭐⭐⭐⭐ 强</div><div class="cc-arrow">→</div></div>
+    <div class="cc" data-cat="supplychain"><div class="ci">🔗</div><h4>供应链金融</h4><div class="cex">蚂蚁链 · 京东供应链</div><div class="cf mi">⭐⭐⭐ 中</div><div class="cc-arrow">→</div></div>
+  </div>
+
+  <!-- Detail Panels -->
+  <div id="detailPanels"></div>
+
+  <!-- Global flow -->
+  <div class="flow-box">
+    <h4 data-e>信贷PM 日常工作流（以借呗为例）</h4>
+    <div class="flow-row">
+      <div class="fs"><div class="fsi">🔍</div><span data-e>需求分析</span><div class="fsd" data-e>运营说"提额功能"值不值得做？</div></div><div class="flow-arr">→</div>
+      <div class="fs"><div class="fsi">🎯</div><span data-e>策略设计</span><div class="fsd" data-e>谁提、提多少、什么节奏？</div></div><div class="flow-arr">→</div>
+      <div class="fs"><div class="fsi">🛡️</div><span data-e>风控协同</span><div class="fsd" data-e>跟风控团队对齐准入规则</div></div><div class="flow-arr">→</div>
+      <div class="fs"><div class="fsi">📊</div><span data-e>数据验证</span><div class="fsd" data-e>逾期率/通过率决定迭代</div></div><div class="flow-arr">→</div>
+      <div class="fs"><div class="fsi">📋</div><span data-e>合规沟通</span><div class="fsd" data-e>利率展示不能踩监管红线</div></div>
+    </div>
+  </div>
+
+  <!-- Company table -->
+  <table class="co-table">
+    <thead><tr><th>梯队</th><th>公司</th><th>方向</th><th>薪资</th><th>策略</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lvl lvl-1">第一梯队</span></td><td data-e>蚂蚁 · 微众 · 京东科技</td><td data-e>信贷PM</td><td>25-40k</td><td data-e>走内推，充分准备</td></tr>
+      <tr><td><span class="lvl lvl-1">第一梯队</span></td><td data-e>字节跳动（放心借）</td><td data-e>金融PM</td><td>25-40k</td><td data-e>面试强度大，后投</td></tr>
+      <tr><td><span class="lvl lvl-2">第二梯队</span></td><td data-e>度小满 · 马上 · 陆金所</td><td data-e>信贷PM</td><td>20-30k</td><td data-e>先投练手</td></tr>
+      <tr><td><span class="lvl lvl-2">第二梯队</span></td><td data-e>众安保险 · 水滴</td><td data-e>保险PM</td><td>20-28k</td><td data-e>选择性投</td></tr>
+      <tr><td><span class="lvl lvl-3">金融科技部</span></td><td data-e>华泰 · 中信 · 富途</td><td data-e>证券PM</td><td>22-35k</td><td data-e>债券经历加分</td></tr>
+      <tr><td><span class="lvl lvl-3">外资/出海</span></td><td data-e>Airwallex · Stripe</td><td data-e>跨境支付</td><td>25-40k</td><td data-e>英语优势最大化</td></tr>
+      <tr><td><span class="lvl lvl-2">银行科技</span></td><td data-e>招行 · 平安 · 网商银行</td><td data-e>互金PM</td><td>20-30k</td><td data-e>稳妥选项</td></tr>
+    </tbody>
+  </table>
+
+  <div class="match-box">
+    <h4 data-e>🔗 逐项对账：你有的 → 金融PM要的</h4>
+    <div class="match-row"><div class="my" data-e>债券执行经验</div><div class="mn" data-e>理解金融产品发行流程</div><div class="mw" data-e>募集说明书+申报材料+交易所反馈——这就是金融版"从设计到上线"</div></div>
+    <div class="match-row"><div class="my" data-e>财务与信用分析</div><div class="mn" data-e>信贷核心：评估借款人风险</div><div class="mw" data-e>你看发行人的财务分析，跟信贷PM看借款人是同一套方法论</div></div>
+    <div class="match-row"><div class="my" data-e>计量建模能力</div><div class="mn" data-e>金融策略的数据驱动</div><div class="mw" data-e>利率、额度、准入策略——你的Stata/Python直接能用</div></div>
+    <div class="match-row"><div class="my" data-e>AI工具实践</div><div class="mn" data-e>金融科技最热方向</div><div class="mw" data-e>既懂金融又懂AI——金融科技公司最缺的交叉人才</div></div>
+    <div class="match-row"><div class="my" data-e>英语近母语</div><div class="mn" data-e>跨境/出海金融PM</div><div class="mw" data-e>Airwallex、Stripe中国方向——英语是硬壁垒</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ S6 ═══ -->
+<section class="sec" id="s6" style="background:#fff;">
+<div class="sec-inner">
+  <div class="sec-tag">PART 6</div>
+  <div class="sec-head" data-e>4周行动计划</div>
+  <div class="tl">
+    <div class="tw cur"><h4 data-e>📅 第1周：方向确认</h4><div class="tt"><div class="ti"><div class="td"></div><span data-e>选信贷为主攻方向，深度研究3-5款产品</span></div><div class="ti"><div class="td"></div><span data-e>写一篇「XX金融产品竞品分析」文档</span></div><div class="ti"><div class="td"></div><span data-e>整理目标公司清单 + 投递截止日期</span></div><div class="ti"><div class="td"></div><span data-e>开始找远程产品实习/项目机会</span></div></div></div>
+    <div class="tw"><h4 data-e>📅 第2周：简历重写</h4><div class="tt"><div class="ti"><div class="td"></div><span data-e>按「为什么→怎么做→结果」重写简历</span></div><div class="ti"><div class="td"></div><span data-e>5段经历各写3分钟STAR脚本</span></div><div class="ti"><div class="td"></div><span data-e>模拟面试 ×1，练金融PM动机题</span></div><div class="ti"><div class="td"></div><span data-e>Side Project 补充数据思维段落</span></div></div></div>
+    <div class="tw"><h4 data-e>📅 第3周：投递练手</h4><div class="tt"><div class="ti"><div class="td"></div><span data-e>简历终稿 → 投第二梯队练手</span></div><div class="ti"><div class="td"></div><span data-e>准备金融PM五类高频题回答框架</span></div><div class="ti"><div class="td"></div><span data-e>至少完成2次真实面试</span></div><div class="ti"><div class="td"></div><span data-e>关注金融科技动态（36氪/央行政策）</span></div></div></div>
+    <div class="tw"><h4 data-e>📅 第4周：冲刺</h4><div class="tt"><div class="ti"><div class="td"></div><span data-e>投第一梯队，优先走内推</span></div><div class="ti"><div class="td"></div><span data-e>根据反馈调整表达策略</span></div><div class="ti"><div class="td"></div><span data-e>全真模拟面试 ×1</span></div><div class="ti"><div class="td"></div><span data-e>准备5个深度反问面试官的问题</span></div></div></div>
+  </div>
+</div>
+</section>
+
+<script>
+// ── Category detail data ──
+const catData = {
+  payment: {
+    icon:'💳',title:'支付产品',sub:'支付宝 · 微信支付 · 跨境支付',match:'强',
+    what:'支付PM负责设计和管理"钱怎么流动"——用户扫码付钱→钱经过清算→到商家账户，这条链路上的每个环节都需要产品设计。',
+    daily:[
+      {icon:'🔍',title:'交易链路优化',desc:'用户付钱要经过身份验证、风控判断、银行扣款、商户到账——每一步都可能失败。你的工作是提高支付成功率（从95%→99%）。'},
+      {icon:'💰',title:'费率与定价策略',desc:'不同商户类型（餐饮/电商/跨境）收费不同。你需要设计费率策略，兼顾平台收入和商户留存。'},
+      {icon:'🛡️',title:'风控规则配置',desc:'一笔转账突然要转5万？系统是拦截还是放行？你需要跟风控团队配置规则，在安全和体验之间找平衡。'},
+      {icon:'🌍',title:'跨境合规',desc:'一笔人民币转美元要经过外汇管理局报备。你需要确保产品流程符合各国的外汇和反洗钱规定。'}
+    ],
+    companies:[
+      {name:'支付宝（蚂蚁集团）',info:'全球最大移动支付平台，年活跃用户10亿+，覆盖200+国家和地区。支付业务是蚂蚁的"水电煤"，所有金融业务（花呗、借呗、余额宝）都长在支付底盘上。',salary:'校招PM 25-40k，一般16薪',jd:'负责支付核心链路（收银台/交易/清结算）的产品设计与迭代；推动支付成功率、转化率等核心指标提升；协调风控、合规、技术团队完成需求落地。',reco:true},
+      {name:'微信支付（腾讯）',info:'依托微信12亿+月活的社交支付生态，以"红包"和"收付款"为核心场景，线下覆盖8000万+商户。支付团队偏底层基础设施，校招PM岗位较少，社招为主。',salary:'校招PM 22-35k',jd:'负责微信支付商户端产品设计；优化商户入驻、费率配置、结算等流程；推动线下支付场景的产品创新。'},
+      {name:'Airwallex（空中云汇）',info:'澳洲独角兽，估值55亿美元，专注跨境支付与企业外汇管理。全球1200+员工，业务覆盖130+国家。中国团队在上海/深圳，英语工作环境——案例B候选人英语优势直接发挥。',salary:'校招PM 25-38k',jd:'负责跨境支付/收款产品线的需求分析与功能设计；与全球合规团队协作确保产品符合各地区的监管要求；定义支付成功率和结算时效等核心指标并推动优化。',reco:true}
+    ]
+  },
+  credit: {
+    icon:'🏠',title:'信贷产品 ⭐推荐',sub:'借呗 · 微粒贷 · 京东白条',match:'极强',
+    what:'信贷PM是金融科技里最核心、薪资最高的方向之一。你的工作围绕"谁可以借钱、借多少、利率多少、怎么还"展开——这些决策背后依赖信用模型和数据分析，跟你在债券部做的信用分析高度同源。',
+    daily:[
+      {icon:'📊',title:'准入与额度策略',desc:'用户的支付宝流水高但没信用卡记录，能给他多少额度？这个决策不是拍脑袋，而是要分析他的消费行为、还款能力、社交关系等多维数据。'},
+      {icon:'📉',title:'利率定价',desc:'日息万2还是万5？不是统一的——要根据用户风险等级差异化定价。你的经济学训练在这里直接发挥作用。'},
+      {icon:'⚠️',title:'贷后监控与催收',desc:'用户逾期7天、30天、90天，系统分别做什么动作？发短信提醒、冻结额度、还是委外催收？每个节点的策略都需要产品定义，同时必须合规。'},
+      {icon:'📋',title:'监管报送',desc:'每笔贷款都要向央行征信系统报送数据。你的产品流程如果漏报或错报，公司可能被罚款甚至吊销牌照。'}
+    ],
+    companies:[
+      {name:'蚂蚁集团（借呗/花呗）',info:'蚂蚁的信贷产品包括花呗（消费信贷，5亿+用户）和借呗（现金贷）。信贷业务贡献蚂蚁超40%的收入。校招PM会在花呗或借呗的产品团队，直接参与额度、利率、风控策略的产品设计。',salary:'校招PM 28-40k，16薪+期权',jd:'负责花呗/借呗核心产品策略设计与迭代；通过数据分析优化授信通过率、额度使用率等核心指标；协同风控团队制定准入规则与差异化定价策略。',reco:true},
+      {name:'微众银行（微粒贷）',info:'腾讯牵头发起，国内首家互联网银行。核心产品"微粒贷"预授信用户超3亿。技术基因极强，团队小而精，应届PM能接触到信贷全流程。深圳base——在你目标城市内。',salary:'校招PM 25-35k，15薪',jd:'负责微粒贷产品的用户增长与体验优化；通过AB测试验证产品假设，推动转化率提升；参与信贷决策引擎的产品化建设。'},
+      {name:'京东科技（京东白条/金条）',info:'京东数科更名而来，核心产品京东白条（消费分期）+金条（现金贷）。依托京东电商场景，有天然的交易数据优势。北京base，校招体系成熟。',salary:'校招PM 22-32k，14薪',jd:'负责京东白条产品策略与用户增长；分析用户消费行为数据，优化授信策略与分期转化；推动白条在京东站内及外部场景的渗透。',reco:true}
+    ]
+  },
+  wealth: {
+    icon:'📈',title:'财富理财',sub:'余额宝 · 天天基金 · 蚂蚁财富',match:'强',
+    what:'财富PM帮用户"钱生钱"——你设计的产品让用户从活期存钱（余额宝）到买基金（蚂蚁财富），每一步体验都要简单到让理财小白也能操作，但背后的金融规则毫不简单。',
+    daily:[
+      {icon:'💵',title:'产品上架与配置',desc:'一只新基金要上架蚂蚁财富，需要配置哪些信息？净值、风险等级、起购金额、赎回规则——这些字段每个都有监管依据，不能乱填。'},
+      {icon:'👥',title:'用户分层与推荐',desc:'月薪5000的应届生和年薪百万的高管，推荐的理财产品完全不同。你需要设计用户标签体系，让推荐算法有理有据。'},
+      {icon:'📋',title:'适当性管理',desc:'监管要求：风险测评C2的用户不能买R5的产品。你的产品流程必须强制校验这一点，否则就是合规事故。'},
+      {icon:'📊',title:'收益展示与披露',desc:'余额宝的"七日年化"怎么算、怎么展示？基金净值几点更新？每个数字的展示口径都受监管约束。'}
+    ],
+    companies:[
+      {name:'蚂蚁财富（蚂蚁集团）',info:'蚂蚁集团的财富管理平台，代销6000+只公募基金，平台AUM超4万亿。合作伙伴包括天弘基金等150+资管机构。杭州base。',salary:'校招PM 25-40k，16薪',jd:'负责蚂蚁财富平台的产品规划与迭代；优化基金申购、赎回、转换等核心交易流程；通过用户行为分析提升理财产品转化率与留存率。'},
+      {name:'天天基金（东方财富）',info:'东方财富旗下，国内最大的独立基金销售平台之一，代销基金数量和用户规模仅次于蚂蚁财富。上海base，产品团队偏互联网化。',salary:'校招PM 20-30k，14薪',jd:'负责天天基金App核心功能的产品设计与优化；推动基金交易链路的产品体验提升；通过数据分析驱动用户活跃与交易转化。'},
+      {name:'微众银行（财富管理）',info:'微众的"活期+"和理财业务依托微信生态，服务下沉市场用户。产品设计侧重点在"极简体验"——让从来没买过理财的人也能三分钟内完成首购。',salary:'校招PM 25-35k',jd:'负责微众银行理财产品的用户端产品设计；通过数据驱动优化理财产品的认知-决策-购买全链路转化；参与资产端产品配置策略的产品化。'}
+    ]
+  },
+  insurance: {
+    icon:'🛡️',title:'保险科技',sub:'众安保险 · 水滴保',match:'中',
+    what:'保险PM本质上是在设计"条款产品"——每个保险产品都是一份复杂的合同，你的工作是把这些条款翻译成用户能理解的交互，同时确保合规和精算逻辑不被破坏。对于案例B候选人，这个方向需要额外补课（保险精算常识），但不失为一个差异化选项。',
+    daily:[
+      {icon:'📝',title:'条款产品化',desc:'一份重疾险有100+条款，用户不可能全读。你的工作是把它抽象成几个关键决策点（保额、年限、免赔额），让用户能在手机上5分钟完成配置。'},
+      {icon:'💰',title:'定价与核保',desc:'30岁和50岁、吸烟和不吸烟——保费差几倍。你的产品逻辑需要对接精算模型，确保定价既合规又准确。'},
+      {icon:'🏥',title:'理赔流程设计',desc:'用户出险了，怎么报案、拍照上传、审核、打款？这个流程的设计决定用户对保险的信任。'},
+      {icon:'📋',title:'合规与信息披露',desc:'银保监会对保险产品的信息披露有严格要求。你的页面上的每个字、每个数字，都可能被监管抽查。'}
+    ],
+    companies:[
+      {name:'众安保险',info:'国内首家互联网保险公司（2013年，三马联合成立），港股上市。核心产品包括百万医疗险、退货运费险等。技术和产品驱动，团队偏互联网风格。上海base。',salary:'校招PM 22-30k，14薪',jd:'负责保险产品线上化设计，将复杂保险条款抽象为用户友好的产品交互；优化投保、续保、理赔等核心流程的产品体验；协同精算与合规团队完成产品上线。'},
+      {name:'水滴公司',info:'NYSE上市，从"水滴筹"起家，后拓展保险科技业务（水滴保）。核心模式是"筹款→保险意识→保险转化"。北京base，团队氛围偏互联网创业。',salary:'校招PM 20-28k',jd:'负责水滴保用户端产品设计与增长；通过AB测试和用户研究优化保险产品的转化漏斗；参与保险产品创新（如针对年轻人群的碎片化健康险）。'}
+    ]
+  },
+  securities: {
+    icon:'📊',title:'证券科技 ⭐推荐',sub:'华泰涨乐 · 富途 · 老虎证券',match:'强',
+    what:'证券PM设计的是"炒股软件"——从行情展示到下单交易到资产分析，每条链路都需要产品设计。你做的债券承做是证券的发行端，证券PM是交易端，虽然不同但同属证券大体系，对金融市场的理解是通用的。',
+    daily:[
+      {icon:'📈',title:'行情与交易体验',desc:'用户从看到一只股票到完成下单，中间经过什么步骤？行情更新延迟0.5秒用户就骂娘。你的工作是让交易既快又准又不出错。'},
+      {icon:'📊',title:'技术分析工具',desc:'K线图、MACD、布林带——这些专业工具的交互怎么设计，让小白也能看懂、老手觉得专业？'},
+      {icon:'🏦',title:'适当性管理',desc:'监管要求：开通科创板要50万资产+2年经验。你的产品流程必须强制校验，不能跳过——这是证券PM跟互联网PM最大的不同。'},
+      {icon:'📋',title:'清算与交割',desc:'T+0还是T+1？股票卖了的钱什么时候能用？这些规则背后是交易所和中国结算的体系，你必须理解清楚。'}
+    ],
+    companies:[
+      {name:'华泰证券（涨乐财富通）',info:'国内Top 5券商，涨乐财富通App月活超1000万，是券商App中体验最好、互联网化程度最高的。校招PM在南京/上海，跟传统券商的"稳"结合了互联网的"快"。',salary:'校招PM 22-30k，年终丰厚',jd:'负责涨乐财富通App核心交易链路的产品设计与优化；推动行情、交易、理财等功能模块的用户体验提升；协调IT、风控、合规团队完成产品迭代。',reco:true},
+      {name:'富途控股（Futu/moomoo）',info:'纳斯达克上市，腾讯战略投资。以互联网券商的极致体验闻名，moomoo在美国市场高速增长。深圳base，国际化团队，英语工作场景多——案例B候选人的英语和国际化背景很适配。',salary:'校招PM 22-35k，14薪+股票',jd:'负责富途牛牛/moomoo App的产品功能规划与迭代；关注交易转化率、用户留存等核心数据指标；参与国际化产品的本地化策略设计。',reco:true},
+      {name:'老虎证券',info:'纳斯达克上市，主打美港股交易。以社区+交易双引擎驱动，旗下"老虎社区"有活跃的投资讨论氛围。北京base，团队偏互联网创业文化。',salary:'校招PM 20-30k',jd:'负责老虎证券App的产品功能设计与用户体验优化；推动交易核心链路的产品指标提升；协同运营团队设计用户增长和活跃策略。'}
+    ]
+  },
+  supplychain: {
+    icon:'🔗',title:'供应链金融',sub:'蚂蚁链 · 京东供应链金融',match:'中',
+    what:'供应链金融PM设计的是"让企业更容易借到钱"的产品。核心场景：一家小供应商给大企业供货后要等90天才收到钱，供应链金融帮它提前拿到钱。这个方向偏B端，对你的数据分析能力是加分项，但对C端产品感的锻炼较少。',
+    daily:[
+      {icon:'🏭',title:'核心企业对接',desc:'京东的供应商都希望用供应链金融加速回款。你需要设计产品让供应商能在系统里一键把应收账款"变现"。'},
+      {icon:'📊',title:'信用评估模型',desc:'这家供应商的应收账款质量怎么样？核心企业会不会违约？你的产品需要对接评估模型，决定放款额度。'},
+      {icon:'🔗',title:'数据上链',desc:'蚂蚁链把核心企业和供应商的交易数据上链存证，确保应收账款的真实性。你的产品设计需要考虑哪些数据需要上链、什么时候上链。'},
+      {icon:'💰',title:'资金路由',desc:'账款从银行放款到供应商收款，中间经过什么账户？你的产品需要设计完整的清分路径。'}
+    ],
+    companies:[
+      {name:'蚂蚁链（蚂蚁集团）',info:'蚂蚁集团的区块链业务品牌，核心场景包括供应链金融、跨境贸易、数字版权等。技术驱动性强，团队偏B端和底层技术。杭州base。',salary:'校招PM 25-40k',jd:'负责蚂蚁链供应链金融平台的产品规划与设计；对接核心企业与金融机构，推动应收账款融资等场景的产品落地；参与区块链技术在金融场景的产品化探索。'},
+      {name:'京东供应链金融',info:'京东科技旗下的B端金融业务，依托京东商城的供应商和商家生态。产品包括京保贝（应收账款融资）、京小贷（小微企业贷款）等。北京base。',salary:'校招PM 22-30k',jd:'负责供应链金融产品的需求分析与功能设计；基于商家经营数据优化授信策略与风控模型的产品化；协作商务团队推动核心企业接入与产品落地。'}
+    ]
+  }
+};
+
+// ── Build detail panels ──
+function buildPanels(){
+  const container = document.getElementById('detailPanels');
+  Object.entries(catData).forEach(([key,d])=>{
+    const panel = document.createElement('div');
+    panel.className = 'detail-panel';
+    panel.id = 'panel-'+key;
+    let cosHTML = d.companies.map(c=>`
+      <div class="co-card ${c.reco?'reco-co':''}">
+        <div class="coname">${c.reco?'⭐ ':''}${c.name}</div>
+        <div class="coinfo">${c.coinfo}</div>
+        <div class="cosalary">💰 ${c.salary}</div>
+        <div class="cojd"><b>真实岗位方向：</b>${c.jd}</div>
+      </div>
+    `).join('');
+    panel.innerHTML = `
+      <div class="dp-header">
+        <div class="dph-icon">${d.icon}</div>
+        <div class="dph-info">
+          <h3>${d.title}</h3>
+          <div class="dph-sub">${d.sub} · 案例B候选人匹配度：${d.match}</div>
+        </div>
+        <button class="dp-close" onclick="closePanel('${key}')">✕ 收起</button>
+      </div>
+      <div class="dp-body">
+        <div class="dp-section">
+          <h4><span class="dps-icon">💡</span> 这个方向是做什么的？</h4>
+          <p style="font-size:15px;line-height:1.8;color:var(--slate);max-width:700px">${d.what}</p>
+        </div>
+        <div class="dp-section">
+          <h4><span class="dps-icon">📋</span> PM每天在做什么？</h4>
+          <div class="daily-cards">
+            ${d.daily.map(dk=>`
+              <div class="daily-card">
+                <div class="dk-icon">${dk.icon}</div>
+                <div class="dk-title">${dk.title}</div>
+                <div class="dk-desc">${dk.desc}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="dp-section">
+          <h4><span class="dps-icon">🏢</span> 头部公司与真实岗位</h4>
+          <div class="co-cards">${cosHTML}</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(panel);
+  });
+}
+buildPanels();
+
+// ── Card click handlers ──
+let activeCat = null;
+document.querySelectorAll('.cc').forEach(card=>{
+  card.addEventListener('click',function(){
+    const cat = this.dataset.cat;
+    if(activeCat===cat){closePanel(cat);return}
+    if(activeCat) closePanel(activeCat);
+    // Scroll to panel area
+    document.getElementById('detailPanels').scrollIntoView({behavior:'smooth',block:'start'});
+    // Brief delay for scroll then open
+    setTimeout(()=>{
+      const panel = document.getElementById('panel-'+cat);
+      if(panel) panel.classList.add('open');
+      document.querySelectorAll('.cc').forEach(c=>c.classList.remove('active'));
+      this.classList.add('active');
+      activeCat = cat;
+    },200);
+  });
+});
+
+function closePanel(cat){
+  const panel = document.getElementById('panel-'+cat);
+  if(panel) panel.classList.remove('open');
+  document.querySelector(`.cc[data-cat="${cat}"]`)?.classList.remove('active');
+  if(activeCat===cat) activeCat=null;
+}
+
+// ── Radar ──
+(function(){
+  const c=document.getElementById('rc'),x=c.getContext('2d'),w=280,h=280,cx=140,cy=140,r=100;
+  const lb=['学历','金融','英语','数据','经历','方法论','协作','面试'];
+  const sc=[5,4,5,4,3,2,2,2],n=lb.length;
+  for(let l=1;l<=5;l++){x.beginPath();for(let i=0;i<n;i++){const a=2*Math.PI/n*i-Math.PI/2,pr=r/5*l;if(i===0)x.moveTo(cx+pr*Math.cos(a),cy+pr*Math.sin(a));else x.lineTo(cx+pr*Math.cos(a),cy+pr*Math.sin(a))}x.closePath();x.strokeStyle='#e2e8f0';x.lineWidth=1;x.stroke();x.fillStyle=l===5?'#f8fafc':'transparent';x.fill()}
+  for(let i=0;i<n;i++){const a=2*Math.PI/n*i-Math.PI/2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));x.strokeStyle='#e2e8f0';x.stroke()}
+  x.beginPath();for(let i=0;i<n;i++){const a=2*Math.PI/n*i-Math.PI/2,pr=r/5*sc[i];if(i===0)x.moveTo(cx+pr*Math.cos(a),cy+pr*Math.sin(a));else x.lineTo(cx+pr*Math.cos(a),cy+pr*Math.sin(a))}x.closePath();x.fillStyle='rgba(37,99,235,.12)';x.fill();x.strokeStyle='#2563eb';x.lineWidth=2;x.stroke();
+  for(let i=0;i<n;i++){const a=2*Math.PI/n*i-Math.PI/2,pr=r/5*sc[i];x.beginPath();x.arc(cx+pr*Math.cos(a),cy+pr*Math.sin(a),4,0,2*Math.PI);x.fillStyle=sc[i]>=4?'#059669':sc[i]>=3?'#e8a817':'#e11d48';x.fill()}
+  x.fillStyle='#475569';x.font='600 11px -apple-system,"PingFang SC",sans-serif';x.textAlign='center';for(let i=0;i<n;i++){const a=2*Math.PI/n*i-Math.PI/2,lr=r+22;x.fillText(lb[i],cx+lr*Math.cos(a),cy+lr*Math.sin(a)+4)}
+})();
+
+// ── Edit ──
+let ed=false;
+function te(){ed=!ed;document.body.classList.toggle('ed',ed);document.getElementById('be').classList.toggle('on',ed);document.getElementById('be').textContent=ed?'编辑中':'✏️ 编辑';document.querySelectorAll('[data-e]').forEach(el=>el.contentEditable=ed?'true':'false')}
+function sv(){const cl=document.documentElement.cloneNode(true);cl.querySelectorAll('[data-e]').forEach(e=>e.removeAttribute('contenteditable'));cl.querySelectorAll('.etb,.eban,.toast').forEach(e=>e.remove());cl.body.classList.remove('ed');const b=new Blob(['<!DOCTYPE html>\n'+cl.outerHTML],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=new Date().toISOString().slice(0,10)+'_案例B候选人求职规划课.html';a.click();const t=document.getElementById('toast');t.textContent='✓ 已保存';t.classList.add('s');setTimeout(()=>t.classList.remove('s'),2000)}
+document.addEventListener('keydown',e=>{if(document.activeElement&&document.activeElement.contentEditable==='true')return;if(e.key==='e'&&!e.ctrlKey&&!e.metaKey)te();if(e.key==='Escape'&&ed)te()});
+
+const ns=document.querySelectorAll('.nav-links a'),ss=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{let cur='';ss.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id});ns.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))});
+</script>
+</body>
+</html>

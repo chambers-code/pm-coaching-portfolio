@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W4 产品需求文档PRD · 大众点评评价激励</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:#08090a;color:#d0d6e0;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+:root{
+  --bg-deep:#08090a;--bg-panel:#0f1011;--bg-surface:#191a1b;--bg-hover:#28282c;
+  --text-primary:#f7f8f8;--text-secondary:#d0d6e0;--text-tertiary:#8a8f98;--text-quaternary:#62666d;
+  --accent:#5e6ad2;--accent-bright:#7170ff;--accent-hover:#828fff;--accent-glow:rgba(94,106,210,0.2);
+  --green:#27a644;--green-bright:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --border-subtle:rgba(255,255,255,0.05);--border-standard:rgba(255,255,255,0.08);
+  --radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:22px;
+  --max-width:1100px;
+}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:600;letter-spacing:-0.04em;color:var(--text-primary);line-height:1.15}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);line-height:1.2}
+h3{font-size:1.2rem;font-weight:600;color:var(--text-primary)}
+.accent-text{color:var(--accent-bright)}
+.muted{color:var(--text-tertiary)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-quaternary)}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3rem,7vw,5rem) 0;position:relative}
+.section-divider{height:1px;background:var(--border-subtle);max-width:var(--max-width);margin:0 auto}
+.section-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;font-size:0.75rem;font-weight:500;color:var(--accent-bright);background:rgba(94,106,210,0.08);border:1px solid rgba(94,106,210,0.2);margin-bottom:1rem}
+.section-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-bright)}
+
+/* Hero */
+.hero-section{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(94,106,210,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-kicker{display:inline-block;padding:6px 16px;border-radius:9999px;font-size:0.8rem;font-weight:500;color:var(--accent-bright);background:rgba(94,106,210,0.1);border:1px solid rgba(94,106,210,0.2);margin-bottom:2rem}
+.hero-title{margin-bottom:1.5rem}
+.hero-subtitle{font-size:1.1rem;color:var(--text-tertiary);line-height:1.7;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-meta{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-size:0.85rem;color:var(--text-quaternary)}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:0.75rem;color:var(--text-quaternary);animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{opacity:0.4;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(8px)}}
+
+/* Blockquote */
+.blockquote{border-left:2px solid var(--accent);padding:1rem 1.5rem;margin:1.5rem 0;font-size:1.1rem;color:var(--text-secondary);line-height:1.7;background:rgba(94,106,210,0.04);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.blockquote strong{color:var(--accent-bright)}
+
+/* PRD Structure - Accordion */
+.prd-section{margin-top:2rem}
+.prd-item{margin-bottom:0.5rem}
+.prd-toggle{display:flex;align-items:center;gap:0.75rem;padding:0.9rem 1.25rem;background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;font-size:0.92rem;color:var(--text-secondary);width:100%;text-align:left;transition:all 0.2s}
+.prd-toggle:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.prd-toggle .prd-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:600;flex-shrink:0;background:rgba(94,106,210,0.1);color:var(--accent-bright)}
+.prd-toggle .arrow{transition:transform 0.3s;font-size:0.7rem;color:var(--text-quaternary);margin-left:auto}
+.prd-toggle.open .arrow{transform:rotate(90deg)}
+.prd-toggle.open{background:rgba(94,106,210,0.06);border-color:rgba(94,106,210,0.2)}
+.prd-body{max-height:0;overflow:hidden;padding:0 1.25rem 0 3.5rem;font-size:0.85rem;color:var(--text-tertiary);line-height:1.7;border-left:1px solid var(--border-subtle);margin-left:1.1rem;transition:max-height 0.4s ease,padding 0.4s ease,opacity 0.3s ease;opacity:0}
+.prd-body.open{max-height:600px;padding:1rem 1.25rem 1rem 3.5rem;opacity:1}
+
+/* PRD Good vs Bad */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+@media(max-width:768px){.compare-grid{grid-template-columns:1fr}}
+.compare-col{background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:1.75rem}
+.compare-col h3{margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;font-size:1rem}
+.prd-code{font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.8;color:var(--text-secondary);background:var(--bg-deep);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);white-space:pre-wrap;word-break:break-word}
+.good-prd .prd-code{border-color:rgba(39,166,68,0.2)}
+.bad-prd .prd-code{border-color:rgba(245,158,11,0.2)}
+.prd-highlight{color:var(--green-bright);font-weight:500}
+.prd-error{color:var(--amber);font-weight:500;text-decoration:line-through wavy rgba(245,158,11,0.4)}
+
+/* Scenario Challenge */
+.quiz-block{background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem;margin-top:1.5rem}
+.quiz-scenario{padding:1rem;background:rgba(94,106,210,0.05);border-radius:var(--radius-sm);margin-bottom:1.25rem;font-size:0.9rem;color:var(--text-secondary);line-height:1.7;border:1px solid rgba(94,106,210,0.12)}
+.quiz-options{display:flex;flex-direction:column;gap:0.65rem}
+.quiz-option{display:flex;align-items:center;gap:0.75rem;padding:0.9rem 1rem;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);cursor:pointer;transition:all 0.2s;background:transparent;font-family:inherit;font-size:0.9rem;color:var(--text-secondary);text-align:left;width:100%}
+.quiz-option:hover{background:rgba(255,255,255,0.03);border-color:var(--border-standard)}
+.quiz-option.selected{background:rgba(94,106,210,0.08);border-color:rgba(94,106,210,0.3);color:var(--text-primary)}
+.quiz-option .letter{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;border:1px solid var(--border-standard);color:var(--text-quaternary)}
+.quiz-option.selected .letter{background:var(--accent);border-color:var(--accent);color:#fff}
+.quiz-feedback{margin-top:1rem;padding:0.8rem 1rem;border-radius:var(--radius-sm);font-size:0.85rem;display:none;opacity:0;transform:translateY(-6px);transition:opacity 0.3s ease,transform 0.3s ease}
+.quiz-feedback.show{display:block;opacity:1;transform:translateY(0)}
+
+/* Homework */
+.homework-card{background:linear-gradient(135deg,rgba(94,106,210,0.08) 0%,rgba(94,106,210,0.02) 100%);border:1px solid rgba(94,106,210,0.15);border-radius:var(--radius-lg);padding:2rem;margin-top:2rem;position:relative;overflow:hidden}
+.homework-card::before{content:'';position:absolute;top:0;right:0;width:150px;height:150px;background:radial-gradient(circle,rgba(94,106,210,0.1) 0%,transparent 70%);pointer-events:none}
+.homework-card h3{display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;position:relative}
+.homework-card ul{list-style:none;position:relative}
+.homework-card li{padding:0.5rem 0 0.5rem 1.5rem;font-size:0.9rem;color:var(--text-secondary);position:relative}
+.homework-card li::before{content:'•';position:absolute;left:0;color:var(--accent-bright);font-weight:bold}
+
+/* Progress */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--accent-bright);z-index:300;transition:width 0.1s linear}
+
+/* Edit Toolbar */
+.edit-toolbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(15,16,17,0.95);backdrop-filter:blur(12px);border:1px solid var(--border-standard);border-radius:14px;padding:8px 16px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:border-color 0.3s,box-shadow 0.3s}
+.edit-toolbar.editing{border-color:rgba(245,158,11,0.4);box-shadow:0 8px 32px rgba(245,158,11,0.15)}
+.edit-toolbar .toolbar-label{font-size:13px;color:var(--text-quaternary);margin-right:4px}
+.edit-toolbar .toolbar-btn{padding:7px 16px;border-radius:8px;border:1px solid var(--border-standard);background:transparent;color:var(--text-tertiary);font-size:13px;font-family:inherit;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.edit-toolbar .toolbar-btn:hover{background:rgba(255,255,255,0.04);color:var(--text-primary);border-color:rgba(255,255,255,0.12)}
+.edit-toolbar .toolbar-btn.active{background:rgba(245,158,11,0.12);color:#fbbf24;border-color:rgba(245,158,11,0.35)}
+.edit-toolbar .toolbar-btn.save-btn{background:rgba(94,106,210,0.1);color:var(--accent-bright);border-color:rgba(94,106,210,0.25)}
+.edit-toolbar .toolbar-btn.save-btn:hover{background:rgba(94,106,210,0.18);border-color:rgba(94,106,210,0.4)}
+.edit-toolbar .toolbar-divider{width:1px;height:20px;background:var(--border-standard)}
+.edit-toolbar .save-toast{font-size:12px;color:var(--green-bright);opacity:0;transition:opacity 0.3s;white-space:nowrap}
+.edit-toolbar .save-toast.show{opacity:1}
+body.edit-mode [contenteditable="true"]{outline:1px dashed rgba(245,158,11,0.3);outline-offset:4px;border-radius:4px;cursor:text;transition:outline-color 0.2s,background 0.2s}
+body.edit-mode [contenteditable="true"]:hover{outline-color:rgba(245,158,11,0.6);background:rgba(245,158,11,0.03)}
+body.edit-mode [contenteditable="true"]:focus{outline:2px solid #f59e0b;outline-offset:4px;background:rgba(245,158,11,0.05)}
+
+.footer{text-align:center;padding:3rem 1rem;border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-quaternary)}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){.hero-meta{gap:1rem}.compare-grid{grid-template-columns:1fr}}
+
+/* PRD Rule Box */
+.rule-box{background:var(--bg-deep);border:1px solid var(--border-standard);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin:0.75rem 0}
+.rule-box .rule-title{font-size:0.75rem;font-weight:600;color:var(--accent-bright);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem}
+.rule-box code{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--text-secondary);display:block;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Edit Toolbar -->
+<div class="edit-toolbar" id="editToolbar">
+  <span class="toolbar-label">🛠</span>
+  <button class="toolbar-btn" id="editToggle" onclick="toggleEditMode()">
+    <span id="editIcon">✏️</span>
+    <span id="editText">编辑模式</span>
+  </button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn save-btn" onclick="saveHTML()">💾 另存为</button>
+  <span class="save-toast" id="saveToast">✓ 已保存</span>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero-section section">
+  <div class="hero-bg"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-kicker">📋 第4周 · 产品需求文档PRD</div>
+    <h1 class="hero-title">
+      PRD是<span class="accent-text">施工图纸</span><br>不是备忘录
+    </h1>
+    <p class="hero-subtitle">
+      研发不需要知道你的调研过程，他们需要精确地知道：<br>
+      <strong style="color:var(--text-primary)">数据怎么变、逻辑怎么走、边界在哪。</strong>
+    </p>
+    <div class="hero-meta">
+      <span>📅 周日 19:00-21:00</span>
+      <span>⏰ 120 分钟</span>
+      <span>🎯 PRD撰写能力</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ 开始探索 ↓</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 1: PRD写给谁看 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 1 · 15分钟</div>
+    <h2>PRD是写给谁看的？</h2>
+    <div class="blockquote fade-in">
+      <strong>PRD = Product Requirements Document</strong> —— 产品需求文档。<br>
+      它的读者是<strong>研发、测试、运营</strong>，不是你自己。<br><br>
+      一个好PRD的标准：<strong>研发拿着它可以直接开始写代码，不需要再来问你"这个情况怎么办"。</strong>
+    </div>
+    <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-tertiary)">PRD的质量不取决于你写了多少正常流程，而取决于<strong style="color:var(--accent-bright)">你覆盖了多少边界条件。</strong></p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 2: PRD七部分结构 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 2 · 40分钟</div>
+    <h2>PRD七部分结构<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">点击每一项展开，看具体内容要求</span></h2>
+
+    <div class="prd-section fade-in">
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">1</span><strong>改动范围</strong>：改哪些页面/模块/接口<span class="arrow">▶</span></button>
+        <div class="prd-body">列出本次需求涉及的所有改动点。用清单方式，让研发一看就知道要改哪些地方。"评价发布页、个人主页贡献值模块、等级计算定时任务"——精确到模块名。</div>
+      </div>
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">2</span><strong>数据变更</strong>：数据库要加什么字段/表<span class="arrow">▶</span></button>
+        <div class="prd-body">新增字段：user_contribution_value（用户贡献值）、contribution_level（贡献等级）。字段类型、默认值、是否可空，都要写清楚。研发不猜，你也不该让他们猜。</div>
+      </div>
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">3</span><strong>业务规则</strong>：用户行为的"如果…那么…"<span class="arrow">▶</span></button>
+        <div class="prd-body">这是PRD最核心的部分。正向规则（什么情况加分/升级）、反向规则（什么情况扣分/降级/惩罚）、边界规则（刷评价、恶意差评、商家报复）。每一条规则都是"如果[条件]，那么[结果]"。见下文的精确写法示范。</div>
+      </div>
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">4</span><strong>状态流转</strong>：用户等级/贡献值的变化路径<span class="arrow">▶</span></button>
+        <div class="prd-body">画出状态机：从"新用户"到"美食猎人Lv.1"到"美食猎人Lv.5"的状态变化条件。什么条件升级？什么条件降级？是否有冷却期？——用Mermaid或表格直观表达。</div>
+      </div>
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">5</span><strong>前端交互说明</strong>：关键页面的行为描述<span class="arrow">▶</span></button>
+        <div class="prd-body">不用画UI，用文字描述。例如："用户点击提交评价后，出现一个loading状态（不超过2秒），然后弹出toast显示'评价成功！已帮助127位用户'，同时贡献值数字做一次+10的飞入动画。"——研发和UI设计师各取所需。</div>
+      </div>
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">6</span><strong>测试关注点</strong>：哪些场景容易出bug<span class="arrow">▶</span></button>
+        <div class="prd-body">主动帮测试列出高风险场景：并发点赞贡献值计算、用户删除评价后等级回退的UI表现、边缘网络下提交评价的数据一致性……产品经理应该预判哪些地方容易出问题。</div>
+      </div>
+      <div class="prd-item">
+        <button class="prd-toggle" onclick="togglePrd(this)"><span class="prd-num">7</span><strong>待确认事项</strong>：标注不确定的部分<span class="arrow">▶</span></button>
+        <div class="prd-body">诚实标注你拿不准的地方。例如："等级回退后勋章是否回收？建议与运营确认用户体感后再定。"——不标注≠不存在。敢于标注不确定，是好PM的标志。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 3: 好PRD vs 烂PRD ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 3 · 25分钟</div>
+    <h2>业务规则精确写法示范<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">左边是研发看了想离职的，右边是研发看了能直接写代码的</span></h2>
+
+    <div class="compare-grid fade-in">
+      <div class="compare-col bad-prd">
+        <h3>❌ 烂PRD</h3>
+        <div class="prd-code">## 评价贡献值规则
+
+<span class="prd-error">用户写完评价后，
+根据评价质量给贡献值。
+质量高的给多一些，
+质量低的给少一些。</span>
+
+<span class="prd-error">如果用户经常写评价，
+可以升级，享受更多权益。</span>
+
+<span class="prd-error">刷评价的要惩罚。</span></div>
+        <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--amber)">
+          ⚠️ "质量高"是多少？"经常"是多久？"惩罚"是什么？<br>研发：？？？
+        </p>
+      </div>
+      <div class="compare-col good-prd">
+        <h3>✅ 好PRD</h3>
+        <div class="prd-code">## 业务规则：评价贡献值计算
+
+### 基础分
+- <span class="prd-highlight">打星+文字评价(≥15字)</span>：+10贡献值
+- <span class="prd-highlight">仅打星无文字</span>：+2贡献值
+- <span class="prd-highlight">文字≥100字</span>：额外+5贡献值
+- <span class="prd-highlight">上传图片</span>：每张+3，上限+15
+
+### 质量加权
+- 评价被赞：每次+1（日上限20）
+- 被举报并核实违规：<span class="prd-highlight">扣减本次全部+额外-20</span>
+- 系统判定"优质评价"
+  （≥3张图+≥200字+有菜品描述）
+  ：额外+30
+
+### 边界规则
+- <span class="prd-highlight">同一商户24h内多次评价</span>，
+  仅首次计入贡献值
+- 删除评价：<span class="prd-highlight">扣减所有获得值</span>
+  （等级可能回退）
+- 30天内对同一商户评价>3次：
+  <span class="prd-highlight">第4次起贡献值减半</span></div>
+        <p style="margin-top:0.75rem;font-size:0.8rem;color:var(--green-bright)">
+          ✅ 每条规则都可直接转换为代码。<br>研发：开始写代码。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ PART 4: 边界条件训练 ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>Part 4 · 25分钟</div>
+    <h2>边界条件训练<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">产品经理的核心能力——预见「如果...怎么办」</span></h2>
+
+    <div class="quiz-block fade-in" id="boundaryQuiz">
+      <h3>🎬 场景挑战：PRD里怎么写？</h3>
+      <div class="quiz-scenario" id="scenario">
+        <p><strong style="color:var(--text-primary)">场景：</strong>你设计了评价贡献值体系——用户写评价获得贡献值，贡献值累积到一定数量升级。现在你需要写PRD中的边界条件。</p>
+        <p style="margin-top:0.75rem"><strong style="color:var(--accent-bright)">挑战：</strong>一个商家用小号给自己刷了20条好评，PRD里怎么防？以下哪个方案最精确？</p>
+      </div>
+
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="selectBoundary(this,0)">
+          <span class="letter">A</span> "系统应该识别并删除刷的评价"
+        </button>
+        <button class="quiz-option" onclick="selectBoundary(this,1)">
+          <span class="letter">B</span> "同一用户对同一商户24小时内仅第1次评价计入贡献值；同一设备/同一IP对同一商户每日评价超3次触发人工审核"
+        </button>
+        <button class="quiz-option" onclick="selectBoundary(this,2)">
+          <span class="letter">C</span> "对刷评价行为进行严厉打击"
+        </button>
+        <button class="quiz-option" onclick="selectBoundary(this,3)">
+          <span class="letter">D</span> "增加验证码，防止机器刷评价"
+        </button>
+      </div>
+      <div class="quiz-feedback info" id="boundaryFb"></div>
+
+      <div id="boundaryExtra" style="display:none;margin-top:1rem;">
+        <div class="blockquote" style="margin:0">
+          <strong>🔑 PRD边界条件心法：</strong><br>
+          ① 每条规则都需要<strong>精确的触发条件</strong>和<strong>精确的执行结果</strong><br>
+          ② 边界条件要覆盖：安全（刷评价）、并发（同时操作）、数据一致性（删除回退）、异常（网络故障）<br>
+          ③ 一个边界条件没写清楚 = 一个潜在的线上事故
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════ HOMEWORK ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>本周作业</div>
+    <h2>课后实战任务</h2>
+
+    <div class="homework-card fade-in">
+      <h3>📝 PRD作业（权重最高）</h3>
+      <ul>
+        <li><strong>完成一份完整PRD</strong>（参考课堂7部分结构），重点要求：</li>
+        <li>① 业务规则必须精确——如果研发拿到你的PRD能直接写代码，才算合格</li>
+        <li>② 边界条件至少覆盖<strong>5个异常场景</strong>（安全/并发/反作弊/数据一致性/极端行为）</li>
+        <li>③ 标注至少<strong>3个「待确认事项」</strong>（你拿不准的、需要跟导师讨论的）</li>
+        <li>④ 全文不得出现"我觉得""应该是"——换成精确的数值、条件、逻辑</li>
+        <li>截止：周六中午12:00前提交，周六晚19:00一对一评审</li>
+      </ul>
+    </div>
+
+    <div class="homework-card fade-in" style="margin-top:1rem;background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,rgba(245,158,11,0.01) 100%);border-color:rgba(245,158,11,0.15)">
+      <h3>🔍 下周预告：项目复盘与求职应用</h3>
+      <p style="font-size:0.9rem;color:var(--text-secondary);position:relative">最后一周！周六晚上我们有3小时40分钟——前半场项目复盘，后半场简历精修和面试准备。带上你5周的所有产出，准备把它们变成面试武器！</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>互联派 · 产品经理求职训练营 · 大众点评评价激励项目</p>
+    <p class="muted" style="margin-top:0.25rem">第4周 / 共5周 · Chenbo 制作</p>
+  </div>
+</footer>
+
+<script>
+/* Progress */
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width=(st/sh)*100+'%';
+});
+
+/* Fade */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelector('.hero-content').classList.add('visible'),100);
+
+/* PRD Toggle */
+function togglePrd(btn){
+  btn.classList.toggle('open');
+  const body=btn.nextElementSibling;
+  if(body)body.classList.toggle('open');
+  const arrow=btn.querySelector('.arrow');
+  if(arrow)arrow.textContent=btn.classList.contains('open')?'▼':'▶';
+}
+
+/* Boundary Challenge */
+function selectBoundary(el,idx){
+  const parent=el.parentElement;
+  parent.querySelectorAll('.quiz-option').forEach(o=>{o.classList.remove('selected')});
+  el.classList.add('selected');
+  const fb=document.getElementById('boundaryFb');
+  const extra=document.getElementById('boundaryExtra');
+  if(idx===1){
+    fb.className='quiz-feedback show';
+    fb.innerHTML='<span style="color:var(--green-bright)">✅ <strong>正确！</strong></span> B方案最精确——给出了具体的触发条件（24h内/同一商户）和执行结果（仅首次计入/人工审核）。研发可以直接转成代码逻辑。<br><small style="color:var(--text-quaternary)">💡 你可以随时改选其他选项</small>';
+    fb.style.background='rgba(39,166,68,0.08)';fb.style.border='1px solid rgba(39,166,68,0.2)';
+  }else{
+    fb.className='quiz-feedback show';
+    fb.innerHTML='<span style="color:var(--amber)">⚠️</span> 这个方案太模糊了。"识别并删除""严厉打击""防止"——这些词没有给研发任何可执行的指令。PRD需要精确的触发条件和执行结果。B方案才是产品经理该写的。<br><small style="color:var(--text-quaternary)">💡 你可以随时改选其他选项</small>';
+    fb.style.background='rgba(245,158,11,0.06)';fb.style.border='1px solid rgba(245,158,11,0.15)';
+  }
+  extra.style.display='block';
+}
+
+/* Edit Mode */
+let editMode=false;
+const editableSelectors='h1, h2, h3, p, .prd-body, .prd-code, .blockquote, .hero-kicker, .homework-card li, .homework-card p, .footer p, .footer .muted, .toolbar-label, .section-badge, .hero-scroll, .hero-meta span, .rule-box code, .rule-title';
+
+function toggleEditMode(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  document.getElementById('editToolbar').classList.toggle('editing',editMode);
+  document.getElementById('editToggle').classList.toggle('active',editMode);
+  document.getElementById('editIcon').textContent=editMode?'✅':'✏️';
+  document.getElementById('editText').textContent=editMode?'退出编辑':'编辑模式';
+  document.querySelectorAll(editableSelectors).forEach(el=>{
+    if(editMode)el.setAttribute('contenteditable','true');
+    else el.removeAttribute('contenteditable');
+  });
+  if(editMode)document.activeElement.blur();
+}
+
+function saveHTML(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  clone.body.classList.remove('edit-mode');
+  const tb=clone.querySelector('#editToolbar');
+  if(tb)tb.classList.remove('editing');
+  const tg=clone.querySelector('#editToggle');
+  if(tg)tg.classList.remove('active');
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const now=new Date();
+  const ts=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  a.href=url;a.download=`${ts}_W4_产品需求文档PRD_已编辑.html`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  document.getElementById('saveToast').classList.add('show');
+  setTimeout(()=>document.getElementById('saveToast').classList.remove('show'),2000);
+}
+
+document.addEventListener('keydown',e=>{
+  if((e.key==='e'||e.key==='E')&&!editMode&&document.activeElement.contentEditable!=='true'){e.preventDefault();toggleEditMode();}
+  if(e.key==='Escape'&&editMode){editMode=false;toggleEditMode();}
+});
+</script>
+</body>
+</html>

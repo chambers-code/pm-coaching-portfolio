@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>建筑设计背景为什么适合产品岗</title>
+  <style>
+    :root {
+      --ink: #182230;
+      --muted: #667085;
+      --paper: #fff8eb;
+      --card: #fffdf8;
+      --line: #26364a;
+      --blue: #2f6fd6;
+      --green: #3f8f5b;
+      --orange: #ed8a31;
+      --yellow: #f7c948;
+      --soft-blue: #e4f0ff;
+      --soft-green: #e4f5e8;
+      --soft-orange: #ffe9d8;
+      --shadow: 8px 8px 0 rgba(38, 54, 74, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; background: #efe2cf; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background:
+        linear-gradient(rgba(38,54,74,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38,54,74,0.035) 1px, transparent 1px),
+        radial-gradient(circle at 18% 8%, rgba(47,111,214,0.14), transparent 26rem),
+        radial-gradient(circle at 88% 7%, rgba(237,138,49,0.14), transparent 24rem),
+        var(--paper);
+      background-size: 28px 28px, 28px 28px, auto, auto, auto;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid rgba(38,54,74,0.16);
+      border-radius: 16px;
+      background: rgba(255,253,248,0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(38,54,74,0.14);
+    }
+
+    button {
+      min-height: 34px;
+      border: 0;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .toggle, .save {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid rgba(38,54,74,0.18);
+      color: var(--ink);
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #cbd3df;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7);
+    }
+
+    body.editing .dot { background: var(--green); }
+    .export { background: var(--line); color: #fff; }
+
+    .wrap {
+      width: min(1160px, calc(100vw - 42px));
+      margin: 0 auto;
+      padding: 92px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.97fr);
+      gap: 36px;
+      align-items: center;
+      min-height: 82vh;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 12px;
+      border: 1px solid rgba(38,54,74,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      margin-top: 18px;
+      max-width: 900px;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-top: 24px;
+      max-width: 780px;
+      color: #344255;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.65;
+      font-weight: 720;
+    }
+
+    .comfort {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-left: 8px solid var(--orange);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.88);
+      box-shadow: 0 12px 28px rgba(38,54,74,0.08);
+      font-size: 19px;
+      line-height: 1.65;
+      font-weight: 850;
+    }
+
+    .blueprint {
+      position: relative;
+      min-height: 500px;
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        #2f6fd6;
+      background-size: 24px 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 34px;
+    }
+
+    .blueprint-inner {
+      height: 100%;
+      min-height: 430px;
+      border: 3px solid rgba(255,255,255,0.9);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+      padding: 22px;
+    }
+
+    .bp-room {
+      border: 3px solid rgba(255,255,255,0.9);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 950;
+    }
+
+    .center-note {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      width: 170px;
+      min-height: 104px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      border: 3px solid var(--line);
+      border-radius: 18px;
+      background: #fff1b8;
+      box-shadow: 7px 7px 0 rgba(0,0,0,0.16);
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 950;
+    }
+
+    .section-head {
+      margin-top: 54px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.5vw, 56px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 720;
+    }
+
+    .mapping {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .map-card {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 18px;
+      min-height: 260px;
+      padding: 20px;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: #f2eadb;
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      padding: 12px;
+    }
+
+    .mini {
+      width: 86px;
+      min-height: 120px;
+      display: grid;
+      gap: 8px;
+      align-content: center;
+    }
+
+    .pill, .line, .node {
+      border: 2px solid var(--line);
+      background: #fff;
+    }
+
+    .pill {
+      min-height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .line {
+      height: 12px;
+      border-radius: 999px;
+      background: #dce8ff;
+    }
+
+    .node {
+      min-height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .content {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .content h3 {
+      font-size: 26px;
+      line-height: 1.16;
+    }
+
+    .tagline {
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 950;
+      line-height: 1.45;
+    }
+
+    .content p {
+      color: #425066;
+      font-size: 16px;
+      line-height: 1.72;
+      font-weight: 700;
+    }
+
+    .proof {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #e8f3ff;
+      color: #334155;
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 760;
+    }
+
+    .confidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .confidence-card {
+      min-height: 260px;
+      padding: 22px;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .confidence-card:nth-child(1) { background: #fff4cc; }
+    .confidence-card:nth-child(2) { background: #e4f0ff; }
+    .confidence-card:nth-child(3) { background: #e4f5e8; }
+
+    .confidence-card h3 {
+      font-size: 27px;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .confidence-card p {
+      color: #425066;
+      font-size: 17px;
+      line-height: 1.72;
+      font-weight: 720;
+    }
+
+    .speak {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 20px;
+    }
+
+    .panel {
+      padding: 24px;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 27px;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .panel p, .panel li {
+      color: #425066;
+      font-size: 17px;
+      line-height: 1.76;
+      font-weight: 720;
+    }
+
+    .panel ul {
+      margin: 12px 0 0;
+      padding-left: 22px;
+    }
+
+    .quote {
+      padding: 18px;
+      border-radius: 18px;
+      background: #f4eedf;
+      color: #26364a;
+      font-size: 18px;
+      line-height: 1.8;
+      font-weight: 800;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed rgba(47,111,214,0.42);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:focus {
+      outline-color: var(--blue);
+      background: rgba(47,111,214,0.06);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 30;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(24,34,48,0.94);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 850;
+      opacity: 0;
+      transform: translate(-50%, 70px);
+      transition: 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .mapping { grid-template-columns: 1fr; }
+      .confidence-grid { grid-template-columns: 1fr; }
+      .speak { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+        right: auto;
+        border-radius: 0 0 16px 16px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .wrap {
+        width: min(100vw - 26px, 560px);
+        padding-top: 42px;
+      }
+      h1 { font-size: 36px; }
+      h2 { font-size: 30px; }
+      .lead { font-size: 17px; }
+      .blueprint { min-height: 360px; padding: 22px; }
+      .blueprint-inner { min-height: 308px; gap: 12px; padding: 14px; }
+      .bp-room { font-size: 14px; }
+      .center-note { width: 130px; min-height: 84px; font-size: 14px; }
+      .map-card { grid-template-columns: 1fr; }
+      .icon-box { min-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" data-no-edit>
+    <button class="toggle" id="editToggle" type="button" aria-pressed="false"><span class="dot"></span><span>编辑模式</span></button>
+    <button class="save" id="saveBtn" type="button">一键保存</button>
+    <button class="export" id="exportBtn" type="button">导出新 HTML</button>
+  </div>
+
+  <main class="wrap" id="content">
+    <section class="hero">
+      <div>
+        <div class="eyebrow" data-editable>给建筑设计背景学生看的转产品信心页</div>
+        <h1 data-editable>你不是不适合产品岗，你是在换一种方式做设计</h1>
+        <p class="lead" data-editable>建筑设计训练的不是“只会画图”，而是理解真实使用者、拆解复杂约束、表达方案、协调落地。产品岗需要的底层能力，很多正是这些。</p>
+        <div class="comfort" data-editable>产品不是纯技术岗，也不是只属于互联网专业。产品更需要一种能力：把人的需求看懂，把问题拆清楚，把方案推进到真正可用。</div>
+      </div>
+
+      <div class="blueprint" aria-label="建筑能力迁移到产品能力">
+        <div class="blueprint-inner">
+          <div class="bp-room" data-editable>客户需求<br>→ 用户需求</div>
+          <div class="bp-room" data-editable>空间动线<br>→ 用户流程</div>
+          <div class="bp-room" data-editable>图纸表达<br>→ 原型 / PRD</div>
+          <div class="bp-room" data-editable>现场跟进<br>→ 落地协同</div>
+        </div>
+        <div class="center-note" data-editable>能力没有浪费<br>只是换了载体</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-editable>建筑设计能力，怎么迁移到产品岗？</h2>
+        <p data-editable>不要把自己理解成“零基础转行”。更准确的说法是：你已经有设计和项目经验，现在需要把它翻译成产品岗位听得懂的语言。</p>
+      </div>
+
+      <div class="mapping">
+        <article class="map-card">
+          <div class="icon-box"><div class="mini"><div class="pill">业主</div><div class="pill">家人</div><div class="pill">施工方</div></div></div>
+          <div class="content">
+            <h3 data-editable>你会理解不同角色的需求</h3>
+            <div class="tagline" data-editable>建筑里叫客户沟通，产品里叫用户需求。</div>
+            <p data-editable>建筑项目里，业主、家庭成员、施工方、物业的关注点都不同。产品工作也一样，要理解用户、业务、研发、运营各自真正想解决什么。</p>
+            <div class="proof" data-editable>可以对应到产品岗：用户访谈、需求梳理、需求优先级判断。</div>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <div class="icon-box"><div class="mini"><div class="node">玄关</div><div class="node">客厅</div><div class="node">厨房</div></div></div>
+          <div class="content">
+            <h3 data-editable>你会从场景和动线看问题</h3>
+            <div class="tagline" data-editable>建筑里叫空间动线，产品里叫用户路径。</div>
+            <p data-editable>建筑设计会关注人怎么走、在哪里停留、哪里不方便。产品也要看用户从进入页面到完成任务，中间有没有绕路、卡顿或放弃。</p>
+            <div class="proof" data-editable>可以对应到产品岗：流程梳理、交互原型、体验优化。</div>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <div class="icon-box"><div class="mini"><div class="line"></div><div class="line"></div><div class="line"></div><div class="pill">方案</div></div></div>
+          <div class="content">
+            <h3 data-editable>你会把抽象想法表达成方案</h3>
+            <div class="tagline" data-editable>建筑里叫图纸表达，产品里叫 PRD 和原型。</div>
+            <p data-editable>客户说“想要更好住”是模糊的，你需要变成平面图、功能区、材料和施工说明。产品里也是，把模糊需求变成页面、规则、文档和验收标准。</p>
+            <div class="proof" data-editable>可以对应到产品岗：PRD、原型、规则说明、验收口径。</div>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <div class="icon-box"><div class="mini"><div class="pill">预算</div><div class="pill">工期</div><div class="pill">限制</div></div></div>
+          <div class="content">
+            <h3 data-editable>你习惯在约束里做取舍</h3>
+            <div class="tagline" data-editable>建筑里叫预算 / 工期 / 结构限制，产品里叫成本 / 排期 / 技术边界。</div>
+            <p data-editable>建筑方案不能只追求好看，还要考虑预算、施工、结构和审批。产品方案也不能只想功能完整，还要考虑研发成本、业务价值和上线节奏。</p>
+            <div class="proof" data-editable>可以对应到产品岗：需求优先级、MVP、风险依赖、成本收益判断。</div>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <div class="icon-box"><div class="mini"><div class="node">设计</div><div class="node">施工</div><div class="node">现场</div></div></div>
+          <div class="content">
+            <h3 data-editable>你知道方案不是画完就结束</h3>
+            <div class="tagline" data-editable>建筑里叫现场跟进，产品里叫项目推进。</div>
+            <p data-editable>建筑项目会遇到现场问题、材料变化、施工理解偏差。产品上线也会遇到研发理解、测试问题、运营反馈。真正重要的是持续沟通和推进。</p>
+            <div class="proof" data-editable>可以对应到产品岗：跨团队协作、评审、测试、上线跟进。</div>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <div class="icon-box"><div class="mini"><div class="pill">入住</div><div class="pill">反馈</div><div class="pill">优化</div></div></div>
+          <div class="content">
+            <h3 data-editable>你能理解复盘和持续优化</h3>
+            <div class="tagline" data-editable>建筑里叫入住反馈，产品里叫数据和用户反馈。</div>
+            <p data-editable>一个空间是否好，不是图纸上说了算，而是住进去后是否方便。产品也是，上线后要看用户是否真的使用、哪里还不顺、下一版怎么改。</p>
+            <div class="proof" data-editable>可以对应到产品岗：数据验证、用户反馈、迭代优化。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-editable>她适合产品岗的三个理由</h2>
+        <p data-editable>这不是说她已经是成熟产品经理，而是说明她具备产品岗的底层土壤。剩下要补的是产品工具、互联网项目表达和面试话术。</p>
+      </div>
+
+      <div class="confidence-grid">
+        <article class="confidence-card">
+          <h3 data-editable>1. 她不是从零开始</h3>
+          <p data-editable>建筑设计已经训练了她从需求出发做方案，而不是只执行任务。产品岗最怕的是只会接活不会思考，她过去的训练恰好能帮助她理解“为什么做”。</p>
+        </article>
+        <article class="confidence-card">
+          <h3 data-editable>2. 她有真实项目经验</h3>
+          <p data-editable>她经历过客户沟通、图纸表达、现场问题跟进，这些都是真实世界里的复杂协作。产品工作也不是坐着想功能，而是持续对齐需求、方案和落地。</p>
+        </article>
+        <article class="confidence-card">
+          <h3 data-editable>3. 她已经补上产品相关经历</h3>
+          <p data-editable>编程猫和网易云项目能证明她不是只停留在建筑背景，而是已经接触需求文档、AI 工作流、用户调研、竞品分析和 PRD 输出。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 data-editable>面试时应该怎么说？</h2>
+        <p data-editable>她不需要把自己包装成技术专家，也不需要否定建筑背景。更好的口径是：我有设计项目底层能力，现在把它迁移到数字产品里。</p>
+      </div>
+
+      <div class="speak">
+        <div class="panel">
+          <h3 data-editable>总口径</h3>
+          <div class="quote" data-editable>我不是完全从零转产品。建筑设计让我很早接触真实客户、复杂约束和方案落地；后来我通过 AI 产品实习和产品项目，把这种能力迁移到需求分析、原型表达、规则验证和跨团队推进中。</div>
+        </div>
+        <div class="panel">
+          <h3 data-editable>不要说成这样</h3>
+          <ul>
+            <li data-editable>不要说“我不想做建筑了，所以转产品”。</li>
+            <li data-editable>不要说“我已经完全掌握 AI 产品”。</li>
+            <li data-editable>不要说“建筑和产品完全一样”。</li>
+          </ul>
+          <h3 style="margin-top:18px;" data-editable>可以说成这样</h3>
+          <ul>
+            <li data-editable>“我更喜欢前期理解需求、拆解问题和设计方案的部分。”</li>
+            <li data-editable>“我目前偏产品助理 / 实习阶段，优势是能理解需求、整理规则、推进协作。”</li>
+            <li data-editable>“建筑给了我很好的设计和落地训练，产品是新的应用场景。”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" data-no-edit>已保存</div>
+
+  <script>
+    (function () {
+      var content = document.getElementById('content');
+      var editToggle = document.getElementById('editToggle');
+      var saveBtn = document.getElementById('saveBtn');
+      var exportBtn = document.getElementById('exportBtn');
+      var toast = document.getElementById('toast');
+      var storageKey = 'architecture-to-product-confidence-' + location.pathname;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 1600);
+      }
+
+      function editableNodes() {
+        return content.querySelectorAll('[data-editable]');
+      }
+
+      function setEditing(on) {
+        document.body.classList.toggle('editing', on);
+        editToggle.setAttribute('aria-pressed', String(on));
+        editableNodes().forEach(function (node) {
+          if (on) node.setAttribute('contenteditable', 'true');
+          else node.removeAttribute('contenteditable');
+        });
+        showToast(on ? '编辑模式已开启' : '编辑模式已关闭');
+      }
+
+      function saveContent() {
+        localStorage.setItem(storageKey, content.innerHTML);
+        showToast('已保存到当前浏览器');
+      }
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function stamp() {
+        var d = new Date();
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+      }
+
+      function exportHtml() {
+        setEditing(false);
+        var cloned = document.documentElement.cloneNode(true);
+        cloned.querySelectorAll('[contenteditable]').forEach(function (node) {
+          node.removeAttribute('contenteditable');
+        });
+        cloned.querySelector('body').classList.remove('editing');
+        var html = '<!doctype html>\\n' + cloned.outerHTML;
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '建筑设计背景为什么适合产品岗-' + stamp() + '.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已导出新的 HTML');
+      }
+
+      var saved = localStorage.getItem(storageKey);
+      if (saved) content.innerHTML = saved;
+
+      editToggle.addEventListener('click', function () {
+        setEditing(!document.body.classList.contains('editing'));
+      });
+      saveBtn.addEventListener('click', saveContent);
+      exportBtn.addEventListener('click', exportHtml);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品经理入门课 · 交互课件</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════ RESET & ROOT ═══════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:#08090a;color:#d0d6e0;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════ CSS VARIABLES ═══════════════════════════════ */
+:root{
+  --bg-deep:#08090a;--bg-panel:#0f1011;--bg-surface:#191a1b;--bg-hover:#28282c;
+  --text-primary:#f7f8f8;--text-secondary:#d0d6e0;--text-tertiary:#8a8f98;--text-quaternary:#62666d;
+  --accent:#5e6ad2;--accent-bright:#7170ff;--accent-hover:#828fff;--accent-glow:rgba(94,106,210,0.2);
+  --green:#27a644;--green-bright:#10b981;--amber:#f59e0b;
+  --border-subtle:rgba(255,255,255,0.05);--border-standard:rgba(255,255,255,0.08);
+  --radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:22px;
+  --shadow-card:0 0 0 1px rgba(255,255,255,0.05);
+  --max-width:1200px;
+}
+
+/* ═══════════════════════════════ TYPOGRAPHY ═══════════════════════════════ */
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:600;letter-spacing:-0.04em;color:var(--text-primary);line-height:1.15}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);line-height:1.2}
+h3{font-size:1.25rem;font-weight:600;letter-spacing:-0.01em;color:var(--text-primary);line-height:1.3}
+.accent-text{color:var(--accent-bright)}
+.muted{color:var(--text-tertiary)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;color:var(--text-quaternary)}
+
+/* ═══════════════════════════════ LAYOUT ═══════════════════════════════ */
+.container{max-width:var(--max-width);margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3rem,8vw,6rem) 0;position:relative}
+.section-divider{height:1px;background:var(--border-subtle);max-width:var(--max-width);margin:0 auto}
+
+/* ═══════════════════════════════ SECTION BADGE ═══════════════════════════════ */
+.section-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:9999px;
+  font-size:0.75rem;font-weight:500;color:var(--accent-bright);
+  background:rgba(94,106,210,0.08);border:1px solid rgba(94,106,210,0.2);
+  margin-bottom:1rem;
+}
+.section-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-bright)}
+
+/* ═══════════════════════════════ HERO ═══════════════════════════════ */
+.hero-section{
+  min-height:90vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+}
+.hero-bg-effect{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;background:radial-gradient(circle,rgba(94,106,210,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-kicker{
+  display:inline-block;padding:6px 16px;border-radius:9999px;
+  font-size:0.8rem;font-weight:500;color:var(--accent-bright);
+  background:rgba(94,106,210,0.1);border:1px solid rgba(94,106,210,0.2);
+  margin-bottom:2rem;letter-spacing:0.02em;
+}
+.hero-title{margin-bottom:1.5rem}
+.hero-subtitle{
+  font-size:1.1rem;color:var(--text-tertiary);line-height:1.7;
+  margin-bottom:2.5rem;max-width:600px;margin-left:auto;margin-right:auto;
+}
+.hero-meta{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+  font-size:0.85rem;color:var(--text-quaternary);
+}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-size:0.75rem;color:var(--text-quaternary);
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{0%,100%{opacity:0.4;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(8px)}}
+
+/* ═══════════════════════════════ VALUE PREVIEW ═══════════════════════════════ */
+.value-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1rem;margin-top:2rem;
+}
+.value-card{
+  background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-md);padding:1.5rem;
+  transition:background 0.2s,border-color 0.2s;
+}
+.value-card:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.value-card .icon{font-size:1.5rem;margin-bottom:0.75rem}
+.value-card h3{font-size:1rem;font-weight:600;margin-bottom:0.5rem}
+.value-card p{font-size:0.85rem;color:var(--text-tertiary);line-height:1.6}
+
+/* ═══════════════════════════════ FLIP CARDS ═══════════════════════════════ */
+.card-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.25rem;margin-top:2rem;perspective:2000px;
+}
+.flip-card{height:320px;cursor:pointer}
+.flip-card-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d;
+}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}
+.flip-card-front,.flip-card-back{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:var(--radius-lg);border:1px solid var(--border-subtle);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:1.75rem;
+}
+.flip-card-front{
+  background:rgba(255,255,255,0.02);
+  transition:background 0.2s,border-color 0.2s;
+}
+.flip-card-front:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.flip-card-back{
+  background:rgba(94,106,210,0.06);border-color:rgba(94,106,210,0.15);
+  transform:rotateY(180deg);
+}
+.flip-card .card-number{
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+  color:var(--accent-bright);margin-bottom:1rem;letter-spacing:0.05em;
+}
+.flip-card h3{font-size:1.1rem;margin-bottom:0.75rem}
+.flip-card p{font-size:0.88rem;color:var(--text-tertiary);line-height:1.65}
+.flip-card .flip-hint{
+  position:absolute;bottom:1.25rem;right:1.25rem;
+  font-size:0.7rem;color:var(--text-quaternary);
+  display:flex;align-items:center;gap:4px;
+}
+.flip-card-back .card-example{
+  font-size:0.82rem;color:var(--accent-bright);margin-top:0.75rem;
+  padding:0.75rem;background:rgba(94,106,210,0.08);
+  border-radius:var(--radius-sm);line-height:1.5;
+}
+.flip-card-back .card-label{
+  font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;
+  color:var(--text-quaternary);margin-bottom:0.25rem;
+}
+
+/* ═══════════════════════════════ TIMELINE ═══════════════════════════════ */
+.timeline{position:relative;margin-top:2.5rem;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:var(--border-subtle);
+}
+.timeline-item{position:relative;margin-bottom:1.5rem;padding-left:2rem}
+.timeline-item::before{
+  content:'';position:absolute;left:-2.5rem;top:0.3rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--bg-deep);border:2px solid var(--border-standard);
+  transition:background 0.2s,border-color 0.2s;
+}
+.timeline-item.week-active::before{
+  background:var(--accent);border-color:var(--accent-bright);
+  box-shadow:0 0 12px var(--accent-glow);
+}
+.timeline-item .week-badge{
+  display:inline-block;padding:3px 10px;border-radius:9999px;
+  font-size:0.72rem;font-weight:600;color:var(--accent-bright);
+  background:rgba(94,106,210,0.1);margin-bottom:0.5rem;
+}
+.timeline-item h3{font-size:1.05rem;margin-bottom:0.35rem}
+.timeline-item p{font-size:0.85rem;color:var(--text-tertiary)}
+.timeline-item .deliverable{
+  margin-top:0.6rem;padding:0.6rem 0.75rem;background:rgba(255,255,255,0.02);
+  border-radius:var(--radius-sm);border:1px solid var(--border-subtle);
+  font-size:0.8rem;color:var(--text-secondary);
+}
+.timeline-item .deliverable strong{color:var(--green-bright)}
+.timeline-expand{
+  text-align:center;margin-top:1rem;
+}
+.timeline-expand button{
+  background:transparent;border:1px solid var(--border-standard);
+  color:var(--text-tertiary);padding:8px 20px;border-radius:var(--radius-sm);
+  font-family:inherit;font-size:0.85rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.timeline-expand button:hover{background:rgba(255,255,255,0.04);color:var(--text-primary)}
+.timeline-item{display:block}
+.timeline-item.hidden-week{display:none}
+
+/* ═══════════════════════════════ QUIZ ═══════════════════════════════ */
+.quiz-block{
+  background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);padding:2rem;margin-top:1.5rem;
+}
+.quiz-block h3{font-size:1.1rem;margin-bottom:1.25rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.65rem}
+.quiz-option{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.9rem 1rem;border:1px solid var(--border-subtle);
+  border-radius:var(--radius-sm);cursor:pointer;
+  transition:all 0.2s;background:transparent;
+  font-family:inherit;font-size:0.9rem;color:var(--text-secondary);
+  text-align:left;width:100%;
+}
+.quiz-option:hover{background:rgba(255,255,255,0.03);border-color:var(--border-standard)}
+.quiz-option.selected{background:rgba(94,106,210,0.08);border-color:rgba(94,106,210,0.3);color:var(--text-primary)}
+.quiz-option.correct{background:rgba(39,166,68,0.1);border-color:rgba(39,166,68,0.3);color:var(--green-bright)}
+.quiz-option.wrong{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.25);color:var(--amber)}
+.quiz-option .letter{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:600;flex-shrink:0;
+  border:1px solid var(--border-standard);color:var(--text-quaternary);
+}
+.quiz-option.selected .letter{background:var(--accent);border-color:var(--accent);color:#fff}
+.quiz-option.correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+.quiz-option.wrong .letter{background:var(--amber);border-color:var(--amber);color:#000}
+.quiz-feedback{
+  margin-top:1rem;padding:0.8rem 1rem;border-radius:var(--radius-sm);
+  font-size:0.85rem;display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct-fb{background:rgba(39,166,68,0.08);border:1px solid rgba(39,166,68,0.2);color:var(--green-bright)}
+.quiz-feedback.wrong-fb{background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15);color:var(--amber)}
+
+/* ═══════════════════════════════ COURSE STRUCTURE ═══════════════════════════════ */
+.structure-timeline{
+  display:flex;flex-direction:column;gap:1rem;margin-top:2rem;max-width:700px;
+}
+.structure-item{
+  display:flex;gap:1.25rem;padding:1.25rem;
+  background:rgba(255,255,255,0.02);border:1px solid var(--border-subtle);
+  border-radius:var(--radius-md);transition:background 0.2s;
+}
+.structure-item:hover{background:rgba(255,255,255,0.04)}
+.structure-time{
+  font-family:'JetBrains Mono',monospace;font-size:0.85rem;
+  color:var(--accent-bright);white-space:nowrap;padding-top:2px;
+  min-width:80px;
+}
+.structure-content h4{font-size:0.95rem;font-weight:600;margin-bottom:0.25rem;color:var(--text-primary)}
+.structure-content p{font-size:0.8rem;color:var(--text-tertiary)}
+
+/* ═══════════════════════════════ CHECKLIST ═══════════════════════════════ */
+.checklist{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.5rem;max-width:650px}
+.checklist-item{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  padding:0.9rem 1rem;background:rgba(255,255,255,0.02);
+  border:1px solid var(--border-subtle);border-radius:var(--radius-sm);
+  cursor:pointer;transition:all 0.2s;
+}
+.checklist-item:hover{background:rgba(255,255,255,0.04);border-color:var(--border-standard)}
+.checklist-item.done{opacity:0.6}
+.checklist-item.done .check-text{text-decoration:line-through;color:var(--text-quaternary)}
+.check-box{
+  width:22px;height:22px;border-radius:4px;flex-shrink:0;
+  border:1.5px solid var(--border-standard);
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;margin-top:1px;
+}
+.checklist-item.done .check-box{
+  background:var(--green);border-color:var(--green);
+}
+.check-box svg{display:none;width:14px;height:14px}
+.checklist-item.done .check-box svg{display:block}
+.check-text{font-size:0.9rem;line-height:1.5}
+
+/* ═══════════════════════════════ NAV DOTS ═══════════════════════════════ */
+.nav-dots{
+  position:fixed;right:1.5rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:0.75rem;z-index:100;
+}
+.nav-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--border-standard);transition:all 0.3s;
+  cursor:pointer;border:none;
+}
+.nav-dot:hover{background:var(--text-tertiary)}
+.nav-dot.active{background:var(--accent-bright);box-shadow:0 0 8px var(--accent-glow)}
+
+/* ═══════════════════════════════ FOOTER ═══════════════════════════════ */
+.footer{
+  text-align:center;padding:2rem 1rem;
+  border-top:1px solid var(--border-subtle);
+  font-size:0.8rem;color:var(--text-quaternary);
+}
+
+/* ═══════════════════════════════ ANIMATIONS ═══════════════════════════════ */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════ RESPONSIVE ═══════════════════════════════ */
+@media(max-width:768px){
+  .nav-dots{display:none}
+  .hero-meta{gap:1rem}
+  .card-grid{grid-template-columns:1fr}
+  .flip-card{height:280px}
+  .structure-item{flex-direction:column;gap:0.5rem}
+  .structure-time{min-width:auto}
+  .value-grid{grid-template-columns:1fr}
+}
+
+/* ═══════════════════════════════ EDIT MODE ═══════════════════════════════ */
+.edit-toolbar{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;
+  background:rgba(15,16,17,0.95);backdrop-filter:blur(12px);
+  border:1px solid var(--border-standard);border-radius:14px;
+  padding:8px 16px;z-index:200;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.edit-toolbar.editing{
+  border-color:rgba(245,158,11,0.4);
+  box-shadow:0 8px 32px rgba(245,158,11,0.15);
+}
+.edit-toolbar .toolbar-label{font-size:13px;color:var(--text-quaternary);margin-right:4px}
+.edit-toolbar .toolbar-btn{
+  padding:7px 16px;border-radius:8px;
+  border:1px solid var(--border-standard);
+  background:transparent;color:var(--text-tertiary);
+  font-size:13px;font-family:inherit;font-weight:500;
+  cursor:pointer;transition:all 0.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.edit-toolbar .toolbar-btn:hover{
+  background:rgba(255,255,255,0.04);color:var(--text-primary);
+  border-color:rgba(255,255,255,0.12);
+}
+.edit-toolbar .toolbar-btn.active{
+  background:rgba(245,158,11,0.12);color:#fbbf24;
+  border-color:rgba(245,158,11,0.35);
+}
+.edit-toolbar .toolbar-btn.save-btn{
+  background:rgba(94,106,210,0.1);color:var(--accent-bright);
+  border-color:rgba(94,106,210,0.25);
+}
+.edit-toolbar .toolbar-btn.save-btn:hover{
+  background:rgba(94,106,210,0.18);border-color:rgba(94,106,210,0.4);
+}
+.edit-toolbar .toolbar-divider{width:1px;height:20px;background:var(--border-standard)}
+.edit-toolbar .save-toast{
+  font-size:12px;color:var(--green-bright);opacity:0;transition:opacity 0.3s;white-space:nowrap;
+}
+.edit-toolbar .save-toast.show{opacity:1}
+body.edit-mode [contenteditable="true"]{
+  outline:1px dashed rgba(245,158,11,0.3);outline-offset:4px;border-radius:4px;
+  cursor:text;transition:outline-color 0.2s,background 0.2s;
+}
+body.edit-mode [contenteditable="true"]:hover{
+  outline-color:rgba(245,158,11,0.6);background:rgba(245,158,11,0.03);
+}
+body.edit-mode [contenteditable="true"]:focus{
+  outline:2px solid #f59e0b;outline-offset:4px;background:rgba(245,158,11,0.05);
+}
+body.edit-mode .edit-banner{display:flex}
+.edit-banner{
+  display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+  background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);
+  border-radius:10px;padding:8px 20px;font-size:13px;color:#fbbf24;
+  z-index:150;align-items:center;gap:8px;
+  backdrop-filter:blur(8px);pointer-events:none;
+}
+
+/* Scroll driven timeline progress */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;background:var(--accent-bright);
+  z-index:300;transition:width 0.1s linear;
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Edit Toolbar -->
+<div class="edit-toolbar" id="editToolbar">
+  <span class="toolbar-label">🛠</span>
+  <button class="toolbar-btn" id="editToggle" onclick="toggleEditMode()">
+    <span id="editIcon">✏️</span>
+    <span id="editText">编辑模式</span>
+  </button>
+  <div class="toolbar-divider"></div>
+  <button class="toolbar-btn save-btn" onclick="saveHTML()">
+    💾 另存为
+  </button>
+  <span class="save-toast" id="saveToast">✓ 已保存</span>
+</div>
+<div class="edit-banner" id="editBanner">
+  ✏️ 编辑模式已开启 — 点击任意文字即可修改 · 按 Esc 退出
+</div>
+
+<!-- Nav Dots -->
+<nav class="nav-dots" id="navDots" aria-label="页面导航"></nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero-section section" id="sec-hero">
+  <div class="hero-bg-effect"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-kicker">🚀 互联派 · 产品经理入门课</div>
+    <h1 class="hero-title">
+      你以为产品经理<br>就是<span class="accent-text">画原型</span>？
+    </h1>
+    <p class="hero-subtitle">
+      这节课不会教你用 Axure，也不会让你抄竞品。<br>
+      我们会用<strong style="color:var(--text-primary)">大众点评真实的评价激励项目</strong>，<br>
+      让你在 5 周内，做出一份面试官看了想发 offer 的作品。
+    </p>
+    <div class="hero-meta">
+      <span>📅 10月1日 周六</span>
+      <span>⏰ 19:00 – 20:00</span>
+      <span>⏱️ 60 分钟</span>
+      <span>🎯 应届产品求职</span>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">↓ 向下探索 ↓</div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════ VALUE PREVIEW ═══════════════════════════════ -->
+<section class="section" id="sec-value">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>你将收获</div>
+    <h2>这节课不画饼，只给你<strong class="accent-text">真实武器</strong></h2>
+    <div class="value-grid">
+      <div class="value-card fade-in">
+        <div class="icon">🧠</div>
+        <h3>PM 岗位通识</h3>
+        <p>搞清楚产品经理到底做什么、和谁协作、用什么工具——不再凭想象投简历</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="icon">🔬</div>
+        <h3>真实项目拆解</h3>
+        <p>大众点评「评价贡献激励体系」的真实优化案例，看一个需求如何从 0 到 1</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="icon">📋</div>
+        <h3>5 周实战路线图</h3>
+        <p>从用户调研到方案落地，5 周后你将拥有一份写在简历上的项目经历</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="icon">🎤</div>
+        <h3>面试话术库</h3>
+        <p>每个阶段的产出都能直接转化为面试回答——"你做过什么项目？"不再词穷</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════ FLIP CARDS: PM 做什么 ═══════════════════════════════ -->
+<section class="section" id="sec-cards">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>核心认知</div>
+    <h2>产品经理到底在做什么？<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">点击卡片翻转，看真实场景</span></h2>
+
+    <div class="card-grid">
+      <!-- Card 1 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">01</div>
+            <h3>发现「真问题」</h3>
+            <p>不是老板说做什么就做什么。PM 需要通过数据、用户反馈、竞品分析，找到真正值得解决的问题。</p>
+            <div class="flip-hint">👆 点击翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-label">大众点评场景</div>
+            <h3>发现「真问题」</h3>
+            <p>我们发现：每天有 200 万条评价，但只有 3% 的用户会持续贡献。为什么用户不愿意再写？</p>
+            <div class="card-example">
+              💡 <strong>PM 做的事：</strong>分析评价漏斗数据 → 访谈高频/沉默用户 → 定位「写完没有正反馈」是核心痛点
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">02</div>
+            <h3>定义「做什么」</h3>
+            <p>不是列需求清单。PM 要决定先做什么、为什么做、做到什么程度算成功。</p>
+            <div class="flip-hint">👆 点击翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-label">大众点评场景</div>
+            <h3>定义「做什么」</h3>
+            <p>方案 A：给积分奖励。方案 B：做评价达人勋章。方案 C：写完后展示影响力数据。选哪个？</p>
+            <div class="card-example">
+              💡 <strong>PM 做的事：</strong>画方案对比矩阵 → 评估开发成本 vs 预期收益 → 优先做「评价后即时正反馈」
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">03</div>
+            <h3>推动「做出来」</h3>
+            <p>不是写好文档就结束。PM 要和设计师、工程师、运营反复对齐，确保方案真的能落地。</p>
+            <div class="flip-hint">👆 点击翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-label">大众点评场景</div>
+            <h3>推动「做出来」</h3>
+            <p>你画完了激励体系的交互稿，但开发说"这个动画效果需要 3 周"。怎么办？</p>
+            <div class="card-example">
+              💡 <strong>PM 做的事：</strong>判断核心体验 vs 锦上添花 → 和开发协商 MVP 版本 → 说服设计师接受渐进式交付
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="flip-card fade-in" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="card-number">04</div>
+            <h3>验证「做对了」</h3>
+            <p>不是上线就完事。PM 要追踪数据、收集反馈，用结果证明方案有效——或者快速修正。</p>
+            <div class="flip-hint">👆 点击翻转 →</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="card-label">大众点评场景</div>
+            <h3>验证「做对了」</h3>
+            <p>激励体系上线 2 周，评价贡献率从 3% 涨到 4.2%。这算成功吗？</p>
+            <div class="card-example">
+              💡 <strong>PM 做的事：</strong>拆解数据——新用户贡献提升 80%、老用户仅提升 5% → 下一轮迭代重点攻克老用户留存
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════ TIMELINE: 5 周项目 ═══════════════════════════════ -->
+<section class="section" id="sec-timeline">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>实战项目</div>
+    <h2>5 周，从 0 到 1 做真实项目<br><span style="font-size:1rem;font-weight:400;color:var(--text-tertiary)">大众点评评价激励体系优化</span></h2>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-item week-active fade-in">
+        <div class="week-badge">第 1 周 · 10/3 – 10/9</div>
+        <h3>用户调研 & 问题定义</h3>
+        <p>学习用户访谈方法，访谈 3-5 个真实用户，输出用户痛点地图</p>
+        <div class="deliverable">📦 <strong>产出：</strong>用户调研报告（含访谈记录、用户画像、核心痛点排序）</div>
+      </div>
+      <div class="timeline-item week-active fade-in">
+        <div class="week-badge">第 2 周 · 10/10 – 10/16</div>
+        <h3>竞品分析 & 方案构思</h3>
+        <p>拆解小红书、淘宝等竞品的评价激励策略，构思 3 个备选方案</p>
+        <div class="deliverable">📦 <strong>产出：</strong>竞品分析报告 + 方案对比矩阵（含成本/收益评估）</div>
+      </div>
+      <div class="timeline-item week-active fade-in">
+        <div class="week-badge">第 3 周 · 10/17 – 10/23</div>
+        <h3>产品设计 & 原型制作</h3>
+        <p>选定最优方案，设计交互流程，用 Figma 完成高保真原型</p>
+        <div class="deliverable">📦 <strong>产出：</strong>PRD 文档 + 交互原型（Figma）+ 设计评审记录</div>
+      </div>
+      <div class="timeline-item hidden-week fade-in">
+        <div class="week-badge">第 4 周 · 10/24 – 10/30</div>
+        <h3>数据埋点 & 上线策略</h3>
+        <p>定义核心指标，设计 A/B 实验方案，准备灰度发布计划</p>
+        <div class="deliverable">📦 <strong>产出：</strong>数据埋点文档 + A/B 实验方案 + 上线 Checklist</div>
+      </div>
+      <div class="timeline-item hidden-week fade-in">
+        <div class="week-badge">第 5 周 · 10/31 – 11/6</div>
+        <h3>数据复盘 & 面试作品整理</h3>
+        <p>分析实验数据，撰写复盘报告，包装成面试作品集</p>
+        <div class="deliverable">📦 <strong>产出：</strong>项目复盘报告 + 面试作品集（含 STAR 法则话术）</div>
+      </div>
+    </div>
+    <div class="timeline-expand">
+      <button id="timelineExpandBtn" onclick="toggleTimeline()">展开全部 5 周 →</button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════ QUIZ ═══════════════════════════════ -->
+<section class="section" id="sec-quiz">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>互动提问</div>
+    <h2>测一测你的 PM 直觉</h2>
+
+    <!-- Quiz 1 -->
+    <div class="quiz-block fade-in" id="quiz1">
+      <h3>Q1 · 以下哪个<strong style="color:var(--accent-bright)">不是</strong>产品经理的核心工作？</h3>
+      <div class="quiz-options">
+        <button class="quiz-option" data-quiz="1" data-correct="false" onclick="selectQuizOption(this,'quiz1')">
+          <span class="letter">A</span> 分析用户数据，发现产品问题
+        </button>
+        <button class="quiz-option" data-quiz="1" data-correct="false" onclick="selectQuizOption(this,'quiz1')">
+          <span class="letter">B</span> 和工程师沟通需求，推动方案落地
+        </button>
+        <button class="quiz-option" data-quiz="1" data-correct="true" onclick="selectQuizOption(this,'quiz1')">
+          <span class="letter">C</span> 亲自写代码实现产品功能
+        </button>
+        <button class="quiz-option" data-quiz="1" data-correct="false" onclick="selectQuizOption(this,'quiz1')">
+          <span class="letter">D</span> 定义产品成功指标并追踪效果
+        </button>
+      </div>
+      <div class="quiz-feedback" id="quiz1-fb"></div>
+      <div class="quiz-feedback correct-fb" id="quiz1-correct" style="display:none">
+        ✅ <strong>正确！</strong>PM 不需要亲自写代码，但需要理解技术可行性。写代码是工程师的工作，PM 负责定义「做什么」和「为什么做」。
+      </div>
+      <div class="quiz-feedback wrong-fb" id="quiz1-wrong" style="display:none">
+        ⚠️ <strong>再想想~</strong> 产品经理的核心是定义问题和推动方案，而不是亲自写代码。虽然懂技术的 PM 有优势，但写代码不是 PM 的本职。
+      </div>
+    </div>
+
+    <!-- Quiz 2 -->
+    <div class="quiz-block fade-in" id="quiz2" style="margin-top:1.5rem">
+      <h3>Q2 · 大众点评的用户写完评价后，「评价贡献率」很低，你觉得<strong style="color:var(--accent-bright)">最优先</strong>应该做什么？</h3>
+      <div class="quiz-options">
+        <button class="quiz-option" data-quiz="2" data-correct="false" onclick="selectQuizOption(this,'quiz2')">
+          <span class="letter">A</span> 增加更多评价模板，让用户写起来更快
+        </button>
+        <button class="quiz-option" data-quiz="2" data-correct="true" onclick="selectQuizOption(this,'quiz2')">
+          <span class="letter">B</span> 先搞清楚「为什么不写」——访谈用户，分析数据漏斗
+        </button>
+        <button class="quiz-option" data-quiz="2" data-correct="false" onclick="selectQuizOption(this,'quiz2')">
+          <span class="letter">C</span> 给写评价的用户发优惠券作为奖励
+        </button>
+        <button class="quiz-option" data-quiz="2" data-correct="false" onclick="selectQuizOption(this,'quiz2')">
+          <span class="letter">D</span> 模仿小红书的评价界面重新设计
+        </button>
+      </div>
+      <div class="quiz-feedback" id="quiz2-fb"></div>
+      <div class="quiz-feedback correct-fb" id="quiz2-correct" style="display:none">
+        ✅ <strong>正确！</strong>PM 的第一原则：先诊断，再开药。不知道用户为什么不写就做方案，就像不知道病因就开药方。先做用户调研和数据漏斗分析，找到根因再动手。
+      </div>
+      <div class="quiz-feedback wrong-fb" id="quiz2-wrong" style="display:none">
+        ⚠️ <strong>这些方案可能都有用，但顺序不对。</strong>在做任何方案之前，PM 必须先搞清楚「用户为什么不写」。这是产品思维的核心——诊断先于治疗。5 周项目的第一周就是干这个！
+      </div>
+    </div>
+
+    <!-- Quiz 3 -->
+    <div class="quiz-block fade-in" id="quiz3" style="margin-top:1.5rem">
+      <h3>Q3 · 面试官问「你有产品经验吗？」——学完这门课，你<strong style="color:var(--accent-bright)">最好的回答</strong>是什么？</h3>
+      <div class="quiz-options">
+        <button class="quiz-option" data-quiz="3" data-correct="false" onclick="selectQuizOption(this,'quiz3')">
+          <span class="letter">A</span> 我学过 Axure 和 Figma，能画原型
+        </button>
+        <button class="quiz-option" data-quiz="3" data-correct="false" onclick="selectQuizOption(this,'quiz3')">
+          <span class="letter">B</span> 我看过很多产品经理的书和课程
+        </button>
+        <button class="quiz-option" data-quiz="3" data-correct="true" onclick="selectQuizOption(this,'quiz3')">
+          <span class="letter">C</span> 我用 5 周完整做过大众点评评价激励的优化项目，从调研到方案落地，最终贡献率提升了 X%
+        </button>
+        <button class="quiz-option" data-quiz="3" data-correct="false" onclick="selectQuizOption(this,'quiz3')">
+          <span class="letter">D</span> 我对产品经理很有热情，希望能得到这个机会
+        </button>
+      </div>
+      <div class="quiz-feedback" id="quiz3-fb"></div>
+      <div class="quiz-feedback correct-fb" id="quiz3-correct" style="display:none">
+        ✅ <strong>没错！</strong>面试官想听的是「你做了什么」而不是「你学过什么」。5 周项目最大的价值就是给你一个可以具体讲述的完整案例——有背景、有过程、有数据、有思考。
+      </div>
+      <div class="quiz-feedback wrong-fb" id="quiz3-wrong" style="display:none">
+        ⚠️ <strong>这些回答太虚了。</strong>工具、理论、热情——每个候选人都这么说。但如果你能讲出一个完整的项目故事：「我发现了什么问题 → 怎么分析的 → 做了什么方案 → 结果如何」，面试官会眼前一亮。
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════ COURSE STRUCTURE ═══════════════════════════════ -->
+<section class="section" id="sec-structure">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>课程安排</div>
+    <h2>60 分钟节奏</h2>
+    <div class="structure-timeline">
+      <div class="structure-item fade-in">
+        <div class="structure-time">19:00 – 19:10</div>
+        <div class="structure-content">
+          <h4>🗺️ PM 岗位全景图</h4>
+          <p>PM 的定义、分类（B端/C端/策略/增长）、日常一天、协作关系网</p>
+        </div>
+      </div>
+      <div class="structure-item fade-in">
+        <div class="structure-time">19:10 – 19:25</div>
+        <div class="structure-content">
+          <h4>🔬 项目拆解：大众点评评价激励</h4>
+          <p>为什么选这个项目、背景是什么、我们要解决什么问题</p>
+        </div>
+      </div>
+      <div class="structure-item fade-in">
+        <div class="structure-time">19:25 – 19:40</div>
+        <div class="structure-content">
+          <h4>📋 5 周实战路线图</h4>
+          <p>每周做什么、产出什么、面试时怎么讲——完整时间线</p>
+        </div>
+      </div>
+      <div class="structure-item fade-in">
+        <div class="structure-time">19:40 – 19:50</div>
+        <div class="structure-content">
+          <h4>💬 互动讨论 & Q&A</h4>
+          <p>现场投票、选择题互动、解答你对 PM 求职的疑问</p>
+        </div>
+      </div>
+      <div class="structure-item fade-in">
+        <div class="structure-time">19:50 – 20:00</div>
+        <div class="structure-content">
+          <h4>✅ 行动清单 & 下周预告</h4>
+          <p>课后任务、工具准备、下节课预告——「用户调研实战」</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════ CHECKLIST ═══════════════════════════════ -->
+<section class="section" id="sec-checklist">
+  <div class="container">
+    <div class="section-badge"><span class="dot"></span>课后行动</div>
+    <h2>To-Do：现在就开始</h2>
+    <p style="color:var(--text-tertiary);margin-top:0.5rem">点击每一项标记完成，进度自动保存</p>
+
+    <div class="checklist" id="checklist">
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">下载并安装 <strong>Figma</strong>（免费版即可），下周原型实战要用</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">打开大众点评 App，写一条评价，记录你的完整体验（感受、卡点、惊喜点）</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">找 2-3 个朋友聊聊他们写评价的习惯，录音并整理成简单的访谈笔记</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">准备一个 Notion/飞书文档，作为你的「项目日志」——以后面试作品就从这里来</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="check-text">把「大众点评评价激励优化」加到你的简历草稿里——标注「进行中」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>互联派 · 产品经理求职训练营 · 第 1 课</p>
+    <p class="muted" style="margin-top:0.25rem">Chenbo 制作 · 10月1日</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════ SCROLL PROGRESS ═══════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  const scrollTop=document.documentElement.scrollTop;
+  const scrollHeight=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  const progress=(scrollTop/scrollHeight)*100;
+  document.getElementById('progressBar').style.width=progress+'%';
+});
+
+/* ═══════════════════════════════ FADE IN ON SCROLL ═══════════════════════════════ */
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+/* ═══════════════════════════════ NAV DOTS ═══════════════════════════════ */
+const sections=document.querySelectorAll('.section[id]');
+const navDots=document.getElementById('navDots');
+
+sections.forEach((sec,i)=>{
+  const dot=document.createElement('button');
+  dot.className='nav-dot';
+  dot.setAttribute('aria-label','跳转到第'+(i+1)+'部分');
+  dot.onclick=()=>sec.scrollIntoView({behavior:'smooth'});
+  navDots.appendChild(dot);
+});
+
+const dots=document.querySelectorAll('.nav-dot');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(sec=>{
+    const top=sec.getBoundingClientRect().top;
+    if(top<window.innerHeight*0.4)current=sec.id;
+  });
+  dots.forEach((dot,i)=>{
+    dot.classList.toggle('active',sections[i].id===current);
+  });
+});
+
+/* ═══════════════════════════════ TIMELINE EXPAND ═══════════════════════════════ */
+let timelineExpanded=false;
+function toggleTimeline(){
+  timelineExpanded=!timelineExpanded;
+  const hidden=document.querySelectorAll('.hidden-week');
+  hidden.forEach(el=>el.style.display=timelineExpanded?'block':'none');
+  const btn=document.getElementById('timelineExpandBtn');
+  btn.textContent=timelineExpanded?'收起 ←':'展开全部 5 周 →';
+  // Show with animation
+  if(timelineExpanded){
+    hidden.forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('visible'),i*100);
+    });
+  }
+}
+
+/* ═══════════════════════════════ QUIZ ═══════════════════════════════ */
+function selectQuizOption(el,quizId){
+  const parent=el.parentElement;
+  const options=parent.querySelectorAll('.quiz-option');
+  const isCorrect=el.dataset.correct==='true';
+  const quizNum=el.dataset.quiz;
+
+  // Disable all options after selection
+  if(parent.dataset.answered)return;
+  parent.dataset.answered='true';
+
+  // Mark selected
+  options.forEach(opt=>{
+    opt.style.pointerEvents='none';
+    if(opt===el){
+      opt.classList.add(isCorrect?'correct':'wrong');
+    }else if(opt.dataset.correct==='true'){
+      opt.classList.add('correct'); // show correct answer
+    }
+  });
+
+  // Show feedback
+  const correctFb=document.getElementById(quizId+'-correct');
+  const wrongFb=document.getElementById(quizId+'-wrong');
+  if(isCorrect){
+    correctFb.style.display='block';
+  }else{
+    wrongFb.style.display='block';
+  }
+}
+
+/* ═══════════════════════════════ CHECKLIST ═══════════════════════════════ */
+function toggleCheck(el){
+  el.classList.toggle('done');
+  saveChecklistState();
+}
+
+function saveChecklistState(){
+  const items=document.querySelectorAll('.checklist-item');
+  const state=[];
+  items.forEach((item,i)=>{state.push(item.classList.contains('done'))});
+  localStorage.setItem('pm-course-checklist',JSON.stringify(state));
+}
+
+function loadChecklistState(){
+  const saved=localStorage.getItem('pm-course-checklist');
+  if(!saved)return;
+  const state=JSON.parse(saved);
+  const items=document.querySelectorAll('.checklist-item');
+  items.forEach((item,i)=>{
+    if(state[i])item.classList.add('done');
+  });
+}
+
+loadChecklistState();
+
+/* ═══════════════════════════════ FLIP CARDS - Keyboard ═══════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement.contentEditable==='true')return;
+  if(e.key===' '||e.code==='Space'){
+    const focused=document.activeElement;
+    if(focused&&focused.closest('.flip-card')){
+      e.preventDefault();
+      focused.closest('.flip-card').classList.toggle('flipped');
+    }
+  }
+});
+
+/* ═══════════════════════════════ EDIT MODE ═══════════════════════════════ */
+let editMode=false;
+const editableSelectors='h1, h2, h3, h4, p, .check-text, .structure-time, .card-example, .hero-kicker, .hero-meta span, .week-badge, .deliverable, .card-number, .card-label, .toolbar-label, .section-badge, .flip-hint, .hero-scroll-hint, .save-toast';
+
+function toggleEditMode(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  document.getElementById('editToolbar').classList.toggle('editing',editMode);
+  document.getElementById('editToggle').classList.toggle('active',editMode);
+  document.getElementById('editIcon').textContent=editMode?'✅':'✏️';
+  document.getElementById('editText').textContent=editMode?'退出编辑':'编辑模式';
+
+  document.querySelectorAll(editableSelectors).forEach(el=>{
+    if(editMode)el.setAttribute('contenteditable','true');
+    else el.removeAttribute('contenteditable');
+  });
+  if(editMode)document.activeElement.blur();
+}
+
+function saveHTML(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  clone.body.classList.remove('edit-mode');
+  const tb=clone.querySelector('#editToolbar');
+  if(tb)tb.classList.remove('editing');
+  const tg=clone.querySelector('#editToggle');
+  if(tg)tg.classList.remove('active');
+  // Fix checkbox state in clone
+  clone.querySelectorAll('.checklist-item.done').forEach(el=>el.classList.remove('done'));
+
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const now=new Date();
+  const ts=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  a.href=url;a.download=`${ts}_PM介绍_交互课件_已编辑.html`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  const toast=document.getElementById('saveToast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),2000);
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  if((e.key==='e'||e.key==='E')&&!editMode&&document.activeElement.contentEditable!=='true'){
+    e.preventDefault();toggleEditMode();
+  }
+  if(e.key==='Escape'&&editMode){editMode=false;toggleEditMode();}
+});
+
+/* ═══════════════════════════════ INIT ═══════════════════════════════ */
+// Trigger first fade-in immediately
+setTimeout(()=>{
+  document.querySelector('.hero-content').classList.add('visible');
+},100);
+</script>
+</body>
+</html>

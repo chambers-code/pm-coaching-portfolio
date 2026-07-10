@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产品岗简历改写对照表</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f0f1f4;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  /* ====== 左侧目录 ====== */
+  .sidebar {
+    width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 30px;
+    flex-shrink: 0;
+  }
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 20px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 8px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-item:hover {
+    background: #f8f5ff;
+    color: #5e6ad2;
+    border-left-color: #5e6ad2;
+  }
+  .sidebar-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #888;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .sidebar-item:hover .sidebar-num {
+    background: #5e6ad2;
+    color: #fff;
+  }
+
+  /* ====== 右侧主内容 ====== */
+  .container {
+    width: 680px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .header {
+    background: linear-gradient(135deg, #5e6ad2, #7c3aed);
+    color: #fff;
+    padding: 32px 36px;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .header p { font-size: 14px; opacity: 0.85; }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .card {
+    padding: 28px 36px;
+    border-bottom: 1px solid #f0f0f0;
+    scroll-margin-top: 20px;
+  }
+  .card:last-child { border-bottom: none; }
+  .card-num {
+    display: inline-block;
+    background: #5e6ad2;
+    color: #fff;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    display: inline;
+  }
+  .card-subtitle {
+    font-size: 13px;
+    color: #999;
+    margin: 4px 0 14px 38px;
+  }
+  .label-bad {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .label-good {
+    display: inline-block;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin: 12px 0 6px 0;
+  }
+  .bad-text {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+    padding-left: 12px;
+    border-left: 3px solid #fca5a5;
+  }
+  .good-text {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.7;
+    padding-left: 12px;
+    border-left: 3px solid #86efac;
+  }
+  .tip {
+    background: #fefce8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0 0 0;
+    font-size: 13px;
+    color: #92400e;
+  }
+  .tip::before { content: "💡 改写要点："; font-weight: 600; }
+  .footer {
+    background: #fafafa;
+    padding: 24px 36px;
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+  }
+  .footer strong { color: #5e6ad2; }
+
+  /* ====== 响应式：窄屏隐藏侧栏 ====== */
+  @media (max-width: 960px) {
+    .sidebar { display: none; }
+    .container { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== 左侧目录 ====== -->
+<nav class="sidebar">
+  <div class="sidebar-title">📋 10 个模板</div>
+  <a href="#t1" class="sidebar-item"><span class="sidebar-num">1</span>课程大作业→产品项目</a>
+  <a href="#t2" class="sidebar-item"><span class="sidebar-num">2</span>社团活动→活动运营</a>
+  <a href="#t3" class="sidebar-item"><span class="sidebar-num">3</span>兼职客服→反馈分析</a>
+  <a href="#t4" class="sidebar-item"><span class="sidebar-num">4</span>毕业论文→用户研究</a>
+  <a href="#t5" class="sidebar-item"><span class="sidebar-num">5</span>学生会→跨部门协作</a>
+  <a href="#t6" class="sidebar-item"><span class="sidebar-num">6</span>校园大使→用户增长</a>
+  <a href="#t7" class="sidebar-item"><span class="sidebar-num">7</span>志愿者→社区运营</a>
+  <a href="#t8" class="sidebar-item"><span class="sidebar-num">8</span>课堂汇报→方案陈述</a>
+  <a href="#t9" class="sidebar-item"><span class="sidebar-num">9</span>自学技能→工具应用</a>
+  <a href="#t10" class="sidebar-item"><span class="sidebar-num">10</span>实验室助研→数据分析</a>
+</nav>
+
+<!-- ====== 右侧主内容 ====== -->
+<div class="container">
+
+<div class="header">
+  <h1>产品岗简历改写对照表</h1>
+  <p>10个常见校园经历 · 学生版 vs 产品版写法 · 看完就会改</p>
+  <span class="tag">📋 应届产品求职教练 出品</span>
+</div>
+
+<!-- 1 -->
+<div class="card" id="t1">
+  <span class="card-num">1</span><span class="card-title">课程大作业 → 产品设计项目</span>
+  <div class="card-subtitle">适用范围：软件工程/数据库/UI设计等课程设计</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">参与校园二手交易平台课程设计，使用Axure完成原型设计，项目获得优秀成绩。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">为解决校内闲置物品流转效率低的问题，设计了C2C二手交易小程序。访谈15位在校生发现信任缺失是核心障碍，据此设计了信用分+互评机制，5人可用性测试后任务完成率从60%提升至90%。</div>
+  <div class="tip">从"做了什么作业"变成"解决了什么问题"，补研究方法+验证结果。</div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="t2">
+  <span class="card-num">2</span><span class="card-title">社团活动组织 → 活动运营</span>
+  <div class="card-subtitle">适用范围：社团/学生会活动策划执行</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">负责组织校园歌手大赛，协调场地、设备和参赛人员，活动参与人数200+。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">策划并执行校园歌手大赛（参与200+人）。通过问卷调研了解学生参与意愿低的3个原因（赛制长、报名门槛高、宣传弱），据此将赛制从3轮压缩为2轮+线上预选，报名人数较往届提升60%。</div>
+  <div class="tip">把"做了什么"升级为"发现问题→调整方案→量化结果"。</div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="t3">
+  <span class="card-num">3</span><span class="card-title">兼职客服 → 用户反馈分析</span>
+  <div class="card-subtitle">适用范围：线上/线下客服、销售助理等兼职</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">在某电商平台担任兼职客服，日均处理80+条用户咨询，服务满意度95%。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">在某电商平台客服岗期间，累计处理2400+条用户咨询。将用户反馈按类型分为6大类，发现退货流程复杂是投诉Top1（占38%），整理分析报告提交运营团队后被采纳，退货页面改版后投诉量下降25%。</div>
+  <div class="tip">客服不只是"接电话"——你是离用户最近的产品信息源。</div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="t4">
+  <span class="card-num">4</span><span class="card-title">毕业论文 → 用户研究项目</span>
+  <div class="card-subtitle">适用范围：涉及问卷/访谈/数据分析的论文</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">毕业论文《短视频平台用户使用行为研究》，通过问卷收集300份数据，使用SPSS进行统计分析。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">针对短视频平台用户留存率下滑问题，设计并执行用户行为研究。发放300份问卷+深度访谈12人，发现"内容同质化"是流失主因（63%受访者提及），输出5条产品改进建议，答辩获优秀论文。</div>
+  <div class="tip">论文题目本身就是问题，你的研究就是找答案的过程。</div>
+</div>
+
+<!-- 5 -->
+<div class="card" id="t5">
+  <span class="card-num">5</span><span class="card-title">学生会干事 → 跨部门协作</span>
+  <div class="card-subtitle">适用范围：学生会/团委/班委等</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">担任学生会外联部干事，负责与校外商家洽谈赞助合作，为学院活动拉到3家赞助商。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">负责学院活动对外合作，梳理了往届赞助商反馈，发现商家最关注的是"曝光转化效果"而非"活动现场露出"，据此重新设计了赞助方案（增加线上推文+社群触达），合作转化率从30%提升至60%，拉到3家赞助商。</div>
+  <div class="tip">学生会经历=需求理解+方案设计+多方协调+结果交付。</div>
+</div>
+
+<!-- 6 -->
+<div class="card" id="t6">
+  <span class="card-num">6</span><span class="card-title">校园大使/推广 → 用户增长</span>
+  <div class="card-subtitle">适用范围：品牌校园大使、App地推、社群拉新</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">担任某App校园大使，通过朋友圈和社群推广，3个月拉新200+用户。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">负责某App校园用户增长。测试了3种拉新渠道（朋友圈/社群/食堂地推），发现"社群+限时福利"组合转化率最高（12%），据此将资源集中投放，3个月获客200+，获客成本较平均低40%。</div>
+  <div class="tip">增长不是"发了多少广告"，而是"测试渠道→找到最优解→放大"。</div>
+</div>
+
+<!-- 7 -->
+<div class="card" id="t7">
+  <span class="card-num">7</span><span class="card-title">志愿者活动 → 社区运营</span>
+  <div class="card-subtitle">适用范围：支教、公益、社区服务等志愿经历</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">参加暑期支教活动，为山区小学生辅导语文和数学，为期2周。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">在支教中发现低年级学生注意力分散是教学最大障碍（观察+教师访谈），调整授课方式为"游戏化教学"（每节课设3个互动关卡），2周后学生课堂参与度明显提升，该方法被支教团队收录为标准化教案。</div>
+  <div class="tip">发现问题→设计方案→验证效果→可复制化——这就是产品全流程。</div>
+</div>
+
+<!-- 8 -->
+<div class="card" id="t8">
+  <span class="card-num">8</span><span class="card-title">课堂展示/汇报 → 需求方案陈述</span>
+  <div class="card-subtitle">适用范围：课程汇报、案例分析、答辩</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">在某课程中完成XX案例分析和PPT汇报，获得老师好评。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">对XX产品进行竞品分析，从功能/用户体验/商业模式3个维度对比了5款竞品，发现该产品核心问题不是功能缺失而是新用户引导路径过长，据此提出了"首屏简化+分步引导"的优化方案，汇报获班级第一名。</div>
+  <div class="tip">分析+诊断+方案=产品经理的核心输出。</div>
+</div>
+
+<!-- 9 -->
+<div class="card" id="t9">
+  <span class="card-num">9</span><span class="card-title">自学技能 → 产品工具应用</span>
+  <div class="card-subtitle">适用范围：自学Axure/SQL/Python/数据分析等</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">熟练掌握Axure、SQL、Excel数据分析，自学Python基础。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">为分析某App的用户行为，自学SQL后从公开数据集中提取10万条用户日志，按用户类型分组分析了3个关键行为指标（留存/使用时长/核心功能触达），输出一份数据分析报告并还原了用户旅程地图。</div>
+  <div class="tip">工具不是列表，是"我用这个工具解决了什么问题"。</div>
+</div>
+
+<!-- 10 -->
+<div class="card" id="t10">
+  <span class="card-num">10</span><span class="card-title">实验室助研 → 数据分析项目</span>
+  <div class="card-subtitle">适用范围：科研助理、实验室助研</div>
+  <div class="label-bad">❌ 学生版</div>
+  <div class="bad-text">担任XX实验室研究助理，协助导师进行实验数据收集和整理，使用Excel处理实验数据。</div>
+  <div class="label-good">✅ 产品版</div>
+  <div class="good-text">在XX实验室负责实验数据的采集与分析，设计了标准化数据收集模板，将原本需要3天的手动录入流程缩短至半天，数据处理效率提升6倍。过程中发现了2处数据异常并及时修正，保证了实验结论的准确性。</div>
+  <div class="tip">提效+发现异常+保障质量=数据驱动思维。</div>
+</div>
+
+<div class="footer">
+  <strong>产品岗简历改写对照表</strong> · 应届产品求职教练 出品<br>
+  完整版可私信"对照表"领取
+</div>
+
+</div>
+</body>
+</html>
